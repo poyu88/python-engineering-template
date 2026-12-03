@@ -9,8 +9,9 @@
 | Baseline（本輪演進起點） | `9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704` |
 | Accepted Product／Governance Candidate | `e66b23b8c623c9783ea14ca0884bdd1078e54fa1`（PR [#3](https://github.com/poyu88/python-engineering-template/pull/3)；Feature CI `46828348144` SUCCESS） |
 | Owner Final Acceptance | **2026-12-03 正式接受**（Independent CR PASS WITH NOTES；Governance Scenarios 12／12；§7.3 矩陣 8／8；Notes 維持 ACCEPTED／OPEN） |
-| Merge status（1.2） | **待 Merge**（本文件 tip 僅紀錄性同步；Merge／master CI／Tag／Release SHA 於完成後追加，不得預填） |
-| Tag／Release（1.2） | **尚未**建立；預定 annotated Tag **`v1.2.0`** 指向「結案合併後且該 SHA master CI 通過」之正式 Commit；完成後追加紀錄 |
+| Merge status（1.2） | **MERGED**；Merge Commit `9a2aa8f2a0061558d1c2e63f1aa3790e48e48426`；master CI Run `47050204632` SUCCESS（`headSha`＝Merge） |
+| Closeout tip（1.2） | 本文件為 Merge／CI 後紀錄性 Closeout tip（**不得**於此 Commit 預填自身 SHA）；其 master CI SUCCESS 後建立 Tag |
+| Tag／Release（1.2） | **尚未**建立；授權 annotated Tag **`v1.2.0`** 指向本 Closeout tip（須該 tip 自身 master CI SUCCESS）；Release Notes 以 CHANGELOG 為準 |
 | Still PENDING | VP-002-D（Manifest 外部相容）；VP-003（Hooks Cursor runtime） |
 | Historical | 1.1 合併／CI／CR 證據見 CHANGELOG；原 Phase 3 Independent CR = **FAIL**（保留，不覆寫） |
 | Source repository（初始提取） | `https://github.com/poyu88/trading_report` |

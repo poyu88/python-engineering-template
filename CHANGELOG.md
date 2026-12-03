@@ -1,13 +1,20 @@
 # Changelog
 
-## 1.2.0-template — 2026-12-02／03（Owner Final Acceptance；待 Merge／Tag）
+## 1.2.0-template — 2026-12-02／03（已 Merge；Closeout／Tag 進行中）
 
-### Owner Final Acceptance（2026-12-03；追加）
+### Merge 與 master CI（2026-12-03）
+
+- PR [#3](https://github.com/poyu88/python-engineering-template/pull/3) **MERGED**（merge commit；非 squash／rebase／auto-merge）。  
+- Merge Commit：`9a2aa8f2a0061558d1c2e63f1aa3790e48e48426`。  
+- master push CI Run [`47050204632`](https://github.com/poyu88/python-engineering-template/actions/runs/47050204632) **SUCCESS**（`headSha`＝Merge Commit；ruff／mypy／pytest 皆 SUCCESS）。  
+- Accepted Candidate：`e66b23b8c623c9783ea14ca0884bdd1078e54fa1`；Feature CI `46828348144` SUCCESS；Final Acceptance tip：`67581306ff425348aa1bcac9bc5ddad11f0fa36e`（CI `47049865129` SUCCESS）。  
+- 本節為 Closeout 紀錄性同步；**不得**預填本 Closeout tip 自身 SHA。Tag／Release 於本 tip 的 master CI SUCCESS 後建立。
+
+### Owner Final Acceptance（2026-12-03）
 
 - Owner 正式接受 Governance Gap Review、Development CR／Owner Review PASS WITH NOTES、Candidate Freeze／PR／CI、Independent CR PASS WITH NOTES、Governance Acceptance Scenarios **12／12**、§7.3 等價矩陣 **8／8**、Independent Quality Gate **26 passed／100% cover**。  
 - Notes（DEV-GOV-N1～N3、OR-GOV-N1～N3、ICR-GOV-N1～N3）維持 **ACCEPTED／OPEN／非阻擋**（≠ RESOLVED）。  
-- Accepted Candidate：`e66b23b8c623c9783ea14ca0884bdd1078e54fa1`；PR [#3](https://github.com/poyu88/python-engineering-template/pull/3)；Feature CI `46828348144` SUCCESS。  
-- Merge／Tag `v1.2.0`／Release／Closeout：本節追加時尚 **PENDING**（授權執行後另記，不得預填）。
+- Upstream Template Evolution Phase 1：**待 Tag／Release 後 CLOSED**；stock_analysis／trading_report Adoption：**尚未授權**；EB-TR-001 維持 **DEFERRED**。
 
 ### 治理內容（ENG-GOV-ISO-LIFECYCLE Phase 1）
 
@@ -17,7 +24,7 @@
 - **文件與 SHA 追溯**：新增 §2.11（Implementation／Reviewed／Candidate／CI／Merge／Closeout SHA；禁自指循環；文件-only tip 可追溯）。  
 - **AGENTS.md／檢查表**：指針至 §7／§2.10／§2.11；Closeout 增加 Temp Cleanup 完成／N/A。  
 - **不**新增階段性清理、自動清理引擎、固定 Closeout 頻率條文；**不**放寬 Git／Owner 授權或歷史 Temp 權限。  
-- **版本**：文件規範 → `1.2.0-template`；預定 Tag **`v1.2.0`**（待後續授權；**本輪不建 Tag／不發布**）。  
+- **版本**：文件規範 → `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（本 tip CI 通過後建立；指向本 Closeout tip）。  
 - **Adoption**：consuming projects 各自授權採用；建議 stock_analysis 優先、trading_report 延後；EB-TR-001／ENG-GOV 共用上游成果但各自保留 Adoption 驗收義務。  
 - Baseline：`9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704`（`v1.1.0`）。
 

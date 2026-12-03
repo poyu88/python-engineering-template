@@ -1,6 +1,6 @@
 # Python Engineering Governance Template
 
-可重用的 Python 工程治理母版（**1.2.0-template**：成熟規範＋成熟工具＋四態驗收＋Temp Lifecycle 方案 B；非交易系統。1.2 待 Owner Review／Merge；**尚未**打 `v1.2.0` Tag）。
+可重用的 Python 工程治理母版（**1.2.0-template**：成熟規範＋成熟工具＋四態驗收＋Temp Lifecycle 方案 B；非交易系統。PR #3 已 Merge；annotated Tag **`v1.2.0`** 於 Closeout tip CI 後建立）。
 
 | 項目 | 值 |
 |---|---|
