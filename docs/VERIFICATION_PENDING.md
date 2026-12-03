@@ -136,6 +136,24 @@
 
 ---
 
+## Stage D — Template 1.2 Merge／Closeout（2026-12-03）
+
+> **來源**：Owner Final Acceptance 後 Merge PR #3／Closeout（ENG-GOV-ISO-LIFECYCLE Phase 1）。  
+> **範圍**：僅登錄 1.2 Merge／master CI；**不**改 VP-002-D／VP-003；**不**因上游發布宣告 consuming Adoption PASS。
+
+| 欄位 | 內容 |
+|---|---|
+| PR | [#3](https://github.com/poyu88/python-engineering-template/pull/3) **MERGED**（`mergedAt` 2026-12-03T06:27:45Z） |
+| Accepted Candidate | `e66b23b8c623c9783ea14ca0884bdd1078e54fa1`；Feature CI [`46828348144`](https://github.com/poyu88/python-engineering-template/actions/runs/46828348144) SUCCESS |
+| Final Acceptance tip | `67581306ff425348aa1bcac9bc5ddad11f0fa36e`；PR tip CI [`47049865129`](https://github.com/poyu88/python-engineering-template/actions/runs/47049865129) SUCCESS |
+| Merge Commit（master） | `9a2aa8f2a0061558d1c2e63f1aa3790e48e48426` |
+| master CI（Merge） | run [`47050204632`](https://github.com/poyu88/python-engineering-template/actions/runs/47050204632)；event=`push`；conclusion=`success`；`headSha`=`9a2aa8f…` |
+| 仍 PENDING | **VP-002-D**、**VP-003**（不變） |
+| Tag／Release | Closeout tip CI SUCCESS 後建立 annotated Tag **`v1.2.0`**；不得套用 Merge CI 至未建立之 Closeout tip |
+| Adoption | stock_analysis／trading_report：**尚未授權**；EB-TR-001 維持 DEFERRED |
+
+---
+
 ## 登記示例（範本列，非本輪主張已驗證）
 
 | ID | Requirement | Acceptance Criteria | Status | Reason | Evidence | Next Action |
