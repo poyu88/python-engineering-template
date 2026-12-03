@@ -149,7 +149,7 @@
 | Merge Commit（master） | `9a2aa8f2a0061558d1c2e63f1aa3790e48e48426` |
 | master CI（Merge） | run [`47050204632`](https://github.com/poyu88/python-engineering-template/actions/runs/47050204632)；event=`push`；conclusion=`success`；`headSha`=`9a2aa8f…` |
 | 仍 PENDING | **VP-002-D**、**VP-003**（不變） |
-| Tag／Release | Closeout tip CI SUCCESS 後建立 annotated Tag **`v1.2.0`**；不得套用 Merge CI 至未建立之 Closeout tip |
+| Tag／Release | annotated Tag **`v1.2.0`**（Object `65439cee…` → peeled `0d85473…`）；Release https://github.com/poyu88/python-engineering-template/releases/tag/v1.2.0；Closeout CI `47050574954` SUCCESS |
 | Adoption | stock_analysis／trading_report：**尚未授權**；EB-TR-001 維持 DEFERRED |
 
 ---

@@ -10,8 +10,8 @@
 | Accepted Product／Governance Candidate | `e66b23b8c623c9783ea14ca0884bdd1078e54fa1`（PR [#3](https://github.com/poyu88/python-engineering-template/pull/3)；Feature CI `46828348144` SUCCESS） |
 | Owner Final Acceptance | **2026-12-03 正式接受**（Independent CR PASS WITH NOTES；Governance Scenarios 12／12；§7.3 矩陣 8／8；Notes 維持 ACCEPTED／OPEN） |
 | Merge status（1.2） | **MERGED**；Merge Commit `9a2aa8f2a0061558d1c2e63f1aa3790e48e48426`；master CI Run `47050204632` SUCCESS（`headSha`＝Merge） |
-| Closeout tip（1.2） | 本文件為 Merge／CI 後紀錄性 Closeout tip（**不得**於此 Commit 預填自身 SHA）；其 master CI SUCCESS 後建立 Tag |
-| Tag／Release（1.2） | **尚未**建立；授權 annotated Tag **`v1.2.0`** 指向本 Closeout tip（須該 tip 自身 master CI SUCCESS）；Release Notes 以 CHANGELOG 為準 |
+| Closeout／Release target（1.2） | `0d854731875fd058874e884b0bc94b7561ef0fcb`（PR [#4](https://github.com/poyu88/python-engineering-template/pull/4) Merge；master CI `47050574954` SUCCESS） |
+| Tag／Release（1.2） | annotated Tag **`v1.2.0`**（Tag Object `65439ceea65f7e04d3af849b4836564874465bd2` → peeled `0d854731875fd058874e884b0bc94b7561ef0fcb`）；Release：https://github.com/poyu88/python-engineering-template/releases/tag/v1.2.0 |
 | Still PENDING | VP-002-D（Manifest 外部相容）；VP-003（Hooks Cursor runtime） |
 | Historical | 1.1 合併／CI／CR 證據見 CHANGELOG；原 Phase 3 Independent CR = **FAIL**（保留，不覆寫） |
 | Source repository（初始提取） | `https://github.com/poyu88/trading_report` |

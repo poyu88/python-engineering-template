@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.2.0-template — 2026-12-02／03（已 Merge；Closeout／Tag 進行中）
+## 1.2.0-template — 2026-12-02／03（已 Merge；Tag `v1.2.0`）
+
+### Tag／Release（2026-12-03）
+
+- annotated Tag **`v1.2.0`**：Tag Object `65439ceea65f7e04d3af849b4836564874465bd2` → peeled Commit `0d854731875fd058874e884b0bc94b7561ef0fcb`。  
+- Closeout master CI Run [`47050574954`](https://github.com/poyu88/python-engineering-template/actions/runs/47050574954) **SUCCESS**（`headSha`＝peeled Commit）。  
+- GitHub Release：https://github.com/poyu88/python-engineering-template/releases/tag/v1.2.0  
+- Upstream Template Evolution Phase 1：**CLOSED**；stock_analysis／trading_report Adoption：**尚未授權**；EB-TR-001 維持 **DEFERRED**。
 
 ### Merge 與 master CI（2026-12-03）
 
@@ -8,13 +15,12 @@
 - Merge Commit：`9a2aa8f2a0061558d1c2e63f1aa3790e48e48426`。  
 - master push CI Run [`47050204632`](https://github.com/poyu88/python-engineering-template/actions/runs/47050204632) **SUCCESS**（`headSha`＝Merge Commit；ruff／mypy／pytest 皆 SUCCESS）。  
 - Accepted Candidate：`e66b23b8c623c9783ea14ca0884bdd1078e54fa1`；Feature CI `46828348144` SUCCESS；Final Acceptance tip：`67581306ff425348aa1bcac9bc5ddad11f0fa36e`（CI `47049865129` SUCCESS）。  
-- 本節為 Closeout 紀錄性同步；**不得**預填本 Closeout tip 自身 SHA。Tag／Release 於本 tip 的 master CI SUCCESS 後建立。
+- Closeout 紀錄 PR [#4](https://github.com/poyu88/python-engineering-template/pull/4) Merge＝Tag peeled target `0d85473…`。
 
 ### Owner Final Acceptance（2026-12-03）
 
 - Owner 正式接受 Governance Gap Review、Development CR／Owner Review PASS WITH NOTES、Candidate Freeze／PR／CI、Independent CR PASS WITH NOTES、Governance Acceptance Scenarios **12／12**、§7.3 等價矩陣 **8／8**、Independent Quality Gate **26 passed／100% cover**。  
-- Notes（DEV-GOV-N1～N3、OR-GOV-N1～N3、ICR-GOV-N1～N3）維持 **ACCEPTED／OPEN／非阻擋**（≠ RESOLVED）。  
-- Upstream Template Evolution Phase 1：**待 Tag／Release 後 CLOSED**；stock_analysis／trading_report Adoption：**尚未授權**；EB-TR-001 維持 **DEFERRED**。
+- Notes（DEV-GOV-N1～N3、OR-GOV-N1～N3、ICR-GOV-N1～N3）維持 **ACCEPTED／OPEN／非阻擋**（≠ RESOLVED）。
 
 ### 治理內容（ENG-GOV-ISO-LIFECYCLE Phase 1）
 
@@ -24,7 +30,7 @@
 - **文件與 SHA 追溯**：新增 §2.11（Implementation／Reviewed／Candidate／CI／Merge／Closeout SHA；禁自指循環；文件-only tip 可追溯）。  
 - **AGENTS.md／檢查表**：指針至 §7／§2.10／§2.11；Closeout 增加 Temp Cleanup 完成／N/A。  
 - **不**新增階段性清理、自動清理引擎、固定 Closeout 頻率條文；**不**放寬 Git／Owner 授權或歷史 Temp 權限。  
-- **版本**：文件規範 → `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（本 tip CI 通過後建立；指向本 Closeout tip）。  
+- **版本**：文件規範 → `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）。  
 - **Adoption**：consuming projects 各自授權採用；建議 stock_analysis 優先、trading_report 延後；EB-TR-001／ENG-GOV 共用上游成果但各自保留 Adoption 驗收義務。  
 - Baseline：`9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704`（`v1.1.0`）。
 
