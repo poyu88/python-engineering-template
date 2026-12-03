@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.2.0-template — 2026-12-02（本機演進；待 Owner Review／Merge／Tag）
+## 1.2.0-template — 2026-12-02／03（Owner Final Acceptance；待 Merge／Tag）
+
+### Owner Final Acceptance（2026-12-03；追加）
+
+- Owner 正式接受 Governance Gap Review、Development CR／Owner Review PASS WITH NOTES、Candidate Freeze／PR／CI、Independent CR PASS WITH NOTES、Governance Acceptance Scenarios **12／12**、§7.3 等價矩陣 **8／8**、Independent Quality Gate **26 passed／100% cover**。  
+- Notes（DEV-GOV-N1～N3、OR-GOV-N1～N3、ICR-GOV-N1～N3）維持 **ACCEPTED／OPEN／非阻擋**（≠ RESOLVED）。  
+- Accepted Candidate：`e66b23b8c623c9783ea14ca0884bdd1078e54fa1`；PR [#3](https://github.com/poyu88/python-engineering-template/pull/3)；Feature CI `46828348144` SUCCESS。  
+- Merge／Tag `v1.2.0`／Release／Closeout：本節追加時尚 **PENDING**（授權執行後另記，不得預填）。
 
 ### 治理內容（ENG-GOV-ISO-LIFECYCLE Phase 1）
 

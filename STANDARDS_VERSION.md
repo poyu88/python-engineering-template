@@ -7,8 +7,10 @@
 | Positioning | **v1.2 Engineering Standards Template** — 四態驗收／待驗證登記／風險導向隔離／Temp Lifecycle 方案 B／文件與 SHA 追溯 |
 | Prior Version | `1.1.0-template`（tag `v1.1.0` → `9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704`） |
 | Baseline（本輪演進起點） | `9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704` |
-| Merge status（1.2） | **尚未**合併；本輪僅本機文件演進，待 Owner Review／後續授權 |
-| Tag／Release（1.2） | **尚未**建立；Owner 預定未來 Tag 名為 **`v1.2.0`**（延續 `v1.0.0`／`v1.1.0` 命名），指向「結案 PR 合併且該 SHA 之 master CI 通過」後的正式 Commit；**本輪不建 Tag／不發布 Release** |
+| Accepted Product／Governance Candidate | `e66b23b8c623c9783ea14ca0884bdd1078e54fa1`（PR [#3](https://github.com/poyu88/python-engineering-template/pull/3)；Feature CI `46828348144` SUCCESS） |
+| Owner Final Acceptance | **2026-12-03 正式接受**（Independent CR PASS WITH NOTES；Governance Scenarios 12／12；§7.3 矩陣 8／8；Notes 維持 ACCEPTED／OPEN） |
+| Merge status（1.2） | **待 Merge**（本文件 tip 僅紀錄性同步；Merge／master CI／Tag／Release SHA 於完成後追加，不得預填） |
+| Tag／Release（1.2） | **尚未**建立；預定 annotated Tag **`v1.2.0`** 指向「結案合併後且該 SHA master CI 通過」之正式 Commit；完成後追加紀錄 |
 | Still PENDING | VP-002-D（Manifest 外部相容）；VP-003（Hooks Cursor runtime） |
 | Historical | 1.1 合併／CI／CR 證據見 CHANGELOG；原 Phase 3 Independent CR = **FAIL**（保留，不覆寫） |
 | Source repository（初始提取） | `https://github.com/poyu88/trading_report` |
