@@ -1,6 +1,27 @@
 # Changelog
 
-## 1.1.0-template — 2026-11-27／28（已 Merge；尚未 Tag／正式發布）
+## 1.2.0-template — 2026-12-02／03（Owner Final Acceptance；待 Merge／Tag）
+
+### Owner Final Acceptance（2026-12-03；追加）
+
+- Owner 正式接受 Governance Gap Review、Development CR／Owner Review PASS WITH NOTES、Candidate Freeze／PR／CI、Independent CR PASS WITH NOTES、Governance Acceptance Scenarios **12／12**、§7.3 等價矩陣 **8／8**、Independent Quality Gate **26 passed／100% cover**。  
+- Notes（DEV-GOV-N1～N3、OR-GOV-N1～N3、ICR-GOV-N1～N3）維持 **ACCEPTED／OPEN／非阻擋**（≠ RESOLVED）。  
+- Accepted Candidate：`e66b23b8c623c9783ea14ca0884bdd1078e54fa1`；PR [#3](https://github.com/poyu88/python-engineering-template/pull/3)；Feature CI `46828348144` SUCCESS。  
+- Merge／Tag `v1.2.0`／Release／Closeout：本節追加時尚 **PENDING**（授權執行後另記，不得預填）。
+
+### 治理內容（ENG-GOV-ISO-LIFECYCLE Phase 1）
+
+- **Temp Lifecycle 方案 B**：`BACKUP_AND_ARTIFACT_POLICY` 新增 §7（例行 Temp 預授權、§7.3 安全條件、清理紀錄、歷史清單授權）；§1–6 交叉引用對齊，消除「一律逐次刪除授權」與例行預授權之衝突。  
+- **授權分層／容量誠實／Closeout Cleanup**：吸收 consuming 專案已成熟之共通原則（例行暫存 vs 歷史私人；邏輯大小 ≠ Free Space Delta；Evidence 封存後不無理由保留整套可重建環境）。  
+- **Risk-based Isolation**：`DEVELOPMENT_WORKFLOW` §2.10 強化（Final Independent CR＝shallow Clean Clone＋獨立 `.venv`＋可共用 uv Cache；不得為省空間降低 CR／UAT 獨立性）。  
+- **文件與 SHA 追溯**：新增 §2.11（Implementation／Reviewed／Candidate／CI／Merge／Closeout SHA；禁自指循環；文件-only tip 可追溯）。  
+- **AGENTS.md／檢查表**：指針至 §7／§2.10／§2.11；Closeout 增加 Temp Cleanup 完成／N/A。  
+- **不**新增階段性清理、自動清理引擎、固定 Closeout 頻率條文；**不**放寬 Git／Owner 授權或歷史 Temp 權限。  
+- **版本**：文件規範 → `1.2.0-template`；預定 Tag **`v1.2.0`**（待後續授權；**本輪不建 Tag／不發布**）。  
+- **Adoption**：consuming projects 各自授權採用；建議 stock_analysis 優先、trading_report 延後；EB-TR-001／ENG-GOV 共用上游成果但各自保留 Adoption 驗收義務。  
+- Baseline：`9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704`（`v1.1.0`）。
+
+## 1.1.0-template — 2026-11-27／28（已 Merge；Tag `v1.1.0`）
 
 ### 合併與 CI 結案（Stage C.6）
 

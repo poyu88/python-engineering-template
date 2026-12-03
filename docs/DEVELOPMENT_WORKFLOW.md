@@ -14,7 +14,7 @@ Phase 3 Independent CR：**FAIL**（自訂 Quality Gate 已移出 v1.0 發布範
 | `docs/VERIFICATION_PENDING.md` | 持久化待驗證事項與後續增補／重驗條件 |
 | `docs/ENGINEERING_BACKLOG.md` | DEFERRED／EXPERIMENTAL 技術債 |
 | `docs/KNOWN_LIMITATIONS.md` | 已知限制 |
-| `docs/BACKUP_AND_ARTIFACT_POLICY.md` | 永久備份／暫存產物分類與 INDEX |
+| `docs/BACKUP_AND_ARTIFACT_POLICY.md` | 永久備份／暫存產物分類與 INDEX；**Temp Lifecycle 方案 B（§7 唯一權威）** |
 | `docs/prd/PRD.md` | 產品需求（專案填寫） |
 | `docs/spec/SPEC.md` | 技術規格（專案填寫） |
 | `docs/test/TDD.md` | TDD 方法 |
@@ -95,25 +95,50 @@ UAT 個別項目結果使用工程四態；整體結論欄位語意見 UAT 範�
 
 ### 2.10 風險導向獨立驗收環境（Isolated Verification）
 
-依**風險**選擇隔離程度；**不**預設一律 Worktree／Clean Clone。
-UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/UAT_TEMPLATE.md)；TDD 測資見 [`test/TDD.md`](test/TDD.md)；備份／產物分類見 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md)。
+依**風險**選擇隔離程度；**不**預設一律 Full Clean Clone。  
+UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/UAT_TEMPLATE.md)；TDD 測資見 [`test/TDD.md`](test/TDD.md)；Temp／Backup／清理權威見 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md)（含 **§7 方案 B**；本檔不重寫清理正文）。
 
-| 情境 | 隔離選擇 |
-|---|---|
-| 日常 TDD | **不強制**每次建立獨立 Clone；可用工作區＋`tmp_path`／合成測資 |
-| CI | 遠端 Job 各自環境**不代表**本機已完成安全隔離；本機仍須自行檢查路徑／venv／DB |
-| 平行開發 | Git Worktree 可用（仍 ≠ OS 沙箱） |
-| 正式版本驗收（含持久化／敏感／DB 寫入） | **優先 Clean Clone** 或其他適當隔離環境 |
-| 真實資料 UAT | 僅用**經授權**之必要測資＋隔離產出／資料路徑（§2.8）；**不得**直接操作正式資料 |
-| Database Migration 驗收 | 使用**獨立資料庫**、可重建測試庫，或**經核准**的 DB 副本；**禁止**未授權對正式 DB 執行 Migration |
-| 高風險（破壞性、權限擴大、不可逆） | 評估 Container／VM／權限隔離 |
+| 驗證目的 | 建議隔離 | 必要內容 | 明確限制 |
+|---|---|---|---|
+| 日常 Development／TDD／局部 RED–GREEN | 開發工作區＋`tmp_path`／合成測資 | 受測程式＋測試 | ≠ Independent CR／正式 UAT |
+| Development CR／局部診斷 | 輕量抽出、Targeted Copy，或 Worktree | 相關路徑＋鎖定依賴版本 | 不可冒充 Full Independent CR |
+| 本機完整工具回歸（非 CR） | Worktree 或 clone；獨立 `.venv`；**可**共用 uv Cache | 全樹必要原始碼＋`uv.lock`＋成熟工具 | 須記錄 SHA；≠ 遠端 CI |
+| **Final Independent CR** | **優先 Clean Clone**（允許 **shallow** @ Candidate）；獨立 `.venv`；共用 uv Cache 可接受 | 完整必要程式／測試／文件／鎖定依賴；Base→Candidate 比對；與 CI Head 核對 | **局部抽樣 ≠ Full CR**；不得與正式專案共用正在使用的 venv |
+| Formal／真實資料 UAT | 隔離環境＋**經授權**之必要測資；產出進 Backup 或既有 UAT 隔離路徑（§2.8） | 受驗 SHA、獨立預期／oracle、報告、Manifest | **不得**直接操作正式資料；不得把私人／敏感測資提交 PUBLIC repo |
+| CI | 遠端 Job 各自環境 | 以 YAML 為準 | **不代表**本機已完成安全隔離 |
+| 平行開發 | Git Worktree | 共享 `.git` 物件 | ≠ OS 沙箱；正式 CR 仍宜另建 Clean Clone |
+| Database Migration／高風險 | 獨立 DB／Container／VM 等 | 經授權之隔離目標 | **禁止**未授權碰正式 DB；評估破壞性／權限擴大 |
 
 共通強制：
 
-- Worktree／Clean Clone **≠** OS 安全沙箱。
-- **禁止**未授權讀寫正式／敏感生產資料庫或正式資料路徑；**禁止**未授權對正式 DB 執行 Migration。
-- 驗收前檢查：外部路徑、環境變數、私人測資位置、獨立 venv、DB／產出路徑是否指向隔離位置。
-- 缺環境或權限時，相關驗收項標 **`PENDING`**，登記於 [`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md)；不停止其他已具備條件的工作。
+- Worktree／Clean Clone／Temp **≠** OS 安全沙箱。  
+- **禁止**未授權讀寫正式／敏感生產資料庫或正式資料路徑；**禁止**未授權對正式 DB 執行 Migration。  
+- 驗收前檢查：外部路徑、環境變數、私人測資、獨立 venv、DB／產出路徑是否隔離。  
+- 空間成本主要常在 `.venv`：優先用共用 uv Cache＋驗後依 Backup Policy §7 清理 Temp；**不得**為省少量原始碼而降低正式 CR／UAT 範圍或獨立性，或增加無益複雜度。  
+- 邏輯目錄大小加總（尤 hardlink）**≠** 可釋放實際磁碟空間（見 Backup Policy §7.4）。  
+- 缺環境或權限 → 相關項 **`PENDING`**（[`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md)）；不停止其他可完成工作。  
+- 局部驗證 **不得**冒充完整 Regression、Independent CR 或正式 UAT。
+
+### 2.11 任務現況摘要、版本識別與文件同步
+
+跨任務共通規則（通用治理；不含產品業務內容）：
+
+1. **現況摘要一致性**：任務／TDD／CR 現況摘要須反映**最新已驗證**之工程狀態（含通過數、覆蓋率、任務狀態、是否已 Commit／Push／PR）。過時摘要不得假裝為當前狀態。  
+2. **歷史證據保留**：RED／FAIL／CR／UAT／修復紀錄採**追加**；不得以最新 PASS 覆寫或刪除歷史 FAIL／證據列。  
+3. **階段同步**：授權完成 Commit、Push、PR、Merge 時，應同步相關任務與驗收文件；缺同步則文件層標不一致並於報告中明示。  
+4. **版本識別（用語）**｜適用時點：  
+   - **Implementation SHA**：實作（含必要修復）已落地之 Commit。  
+   - **Reviewed SHA**：Independent CR／Owner 明確指定之受審 Commit。  
+   - **Candidate HEAD**／**Candidate SHA**：準備送審／開 PR／正式驗收之分支 tip（可含後續文件 Closeout tip；須與受驗產品 Candidate 區分）。  
+   - **CI Head SHA**：遠端 CI 實際建置之 `headSha`（須與 Candidate／PR Head 核對）。  
+   - **Merge SHA**：合併進預設分支後之 Merge Commit。  
+   - **Final master／Closeout SHA**（適用時）：Closeout 文件同步後之 master tip（≠ 自動等於受驗產品 Candidate）。  
+5. **正式驗收追溯**：Independent CR／UAT／產品驗收證據須能指向實際受驗版本（通常為 Candidate／Reviewed／CI Head）；本機通過或 Development CR **≠** 上述正式驗收完成。不得將不同 Candidate 的驗證結果混用。  
+6. **避免自指循環**：文件**不得**要求在「即將建立的同一 Commit」內容中預填該 Commit 自身 SHA。可先記錄既有 Implementation／Reviewed SHA；Candidate／Closeout SHA 於 Commit 完成後以 PR、後續附記或報告登錄。  
+7. **文件-only tip**：相對已受驗產品 Candidate 之 diff 應可證明僅含授權文件／追溯差異；不得夾帶未審查產品變更。
+
+任務規劃宜以**具獨立交付價值、可獨立驗收**的範圍拆分；完成必要驗收後**適時 Closeout**，再依 Backup Policy §7 清理可重建 Temp。  
+**禁止**為釋放硬碟而提前宣告 CLOSED；**不**強制固定每日／每週 Closeout 次數。
 
 ---
 
@@ -131,6 +156,8 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 | 啟動 DEFERRED Backlog | **禁止** | Owner 明確授權 |
 | 讀寫正式／敏感生產資料 | **禁止** | 使用者明確本機驗收指示 |
 | 自行建立 Git Tag／冒充 Independent CR | **禁止** | Owner 明確授權（CR 另指派） |
+| 例行清理可重建 Temp | **禁止**（預設） | 僅當 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md) §7 條件**全部**滿足（方案 B 預授權） |
+| 清理 Backup／歷史 Temp／他專案 | **禁止** | Owner 明示授權（歷史 Temp 須清單授權） |
 
 ---
 
@@ -155,6 +182,7 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 7. [ ] `TDD_STATUS.md` 已更新真實結果
 8. [ ] 無法完成的驗證已寫入 `VERIFICATION_PENDING.md`
 9. [ ] 使用者授權後才 Commit／Push／PR／Merge
+10. [ ] **Temp Cleanup**（Closeout／Completion 適用時）：已依 Backup Policy §7 完成例行清理，或標 **`N/A`** 並說明原因（例如任務未 CLOSED、證據未封存、非本輪自建 Temp）
 
 ---
 

@@ -3,17 +3,27 @@
 | 欄位 | 值 |
 |---|---|
 | Template name | Python Engineering Governance Template |
-| Version（文件規範） | `1.1.0-template`（文件內版本字串；**不**因日後打 Tag 而改此欄） |
-| Positioning | **v1.1 Engineering Standards Template** — 四態驗收／待驗證登記／風險導向隔離 |
-| Merge status | **已合併**至 `master`：PR [#1](https://github.com/poyu88/python-engineering-template/pull/1)；Merge Commit `a86ba5d369b00fcb800a824e0975572864ee7e65` |
-| Historical CI evidence | PR CI run `46028699714`（`headSha`=`d71f302d…`）SUCCESS；master push CI run `46030784881`（`headSha`=`a86ba5d…`）SUCCESS。詳見 `docs/VERIFICATION_PENDING.md` Stage C.6。**僅**證明該等 SHA；不得套用至尚未建立的結案／Tag Commit |
-| Independent CR | Stage B／B.2 = **PASS WITH NOTES**（F-CR-01～06 複審 PASS；VP-004 **PASS**） |
-| Tag／Release（當前） | **尚未**建立；既有 tag 僅 `v1.0.0`。Owner 預定未來 Tag 名為 **`v1.1.0`**（延續 `v1.0.0` 命名），指向「結案 PR 合併且該 SHA 之 master CI 通過」後的正式 Commit；**本輪不建 Tag** |
+| Version（文件規範） | `1.2.0-template`（文件內版本字串；**不**因日後打 Tag 而改此欄） |
+| Positioning | **v1.2 Engineering Standards Template** — 四態驗收／待驗證登記／風險導向隔離／Temp Lifecycle 方案 B／文件與 SHA 追溯 |
+| Prior Version | `1.1.0-template`（tag `v1.1.0` → `9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704`） |
+| Baseline（本輪演進起點） | `9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704` |
+| Accepted Product／Governance Candidate | `e66b23b8c623c9783ea14ca0884bdd1078e54fa1`（PR [#3](https://github.com/poyu88/python-engineering-template/pull/3)；Feature CI `46828348144` SUCCESS） |
+| Owner Final Acceptance | **2026-12-03 正式接受**（Independent CR PASS WITH NOTES；Governance Scenarios 12／12；§7.3 矩陣 8／8；Notes 維持 ACCEPTED／OPEN） |
+| Merge status（1.2） | **待 Merge**（本文件 tip 僅紀錄性同步；Merge／master CI／Tag／Release SHA 於完成後追加，不得預填） |
+| Tag／Release（1.2） | **尚未**建立；預定 annotated Tag **`v1.2.0`** 指向「結案合併後且該 SHA master CI 通過」之正式 Commit；完成後追加紀錄 |
 | Still PENDING | VP-002-D（Manifest 外部相容）；VP-003（Hooks Cursor runtime） |
-| Historical | 原 Phase 3 Independent CR = **FAIL**（保留，不覆寫） |
-| Source repository | `https://github.com/poyu88/trading_report` |
-| Source commit SHA | `0c0a65d2adc0362ccccf54cf7050750b702d3607` |
+| Historical | 1.1 合併／CI／CR 證據見 CHANGELOG；原 Phase 3 Independent CR = **FAIL**（保留，不覆寫） |
+| Source repository（初始提取） | `https://github.com/poyu88/trading_report` |
+| Source commit SHA（初始提取） | `0c0a65d2adc0362ccccf54cf7050750b702d3607` |
 | Python baseline | **3.11** |
-| Prior release | `1.0.0-template`（tag `v1.0.0`） |
+| Prior release | `1.1.0-template`（tag `v1.1.0`）；更早 `1.0.0-template`（tag `v1.0.0`） |
+
+## 1.2 相容性與 Adoption（摘要）
+
+- **相容增補**：Temp Lifecycle 方案 B、§2.10 隔離矩陣強化、§2.11 文件／SHA 追溯、Closeout Temp Cleanup 檢查項。  
+- **不削弱**：工程四態、Independent CR 角色分離、Owner Git 授權、DB／高風險邊界、成熟工具門檻。  
+- **Consuming projects**：須各自授權 Adoption（更新 Adopted SHA／Tag／交叉引用）；**不得**因本母版演進自動宣告已採用。  
+  - 建議順序（Owner 裁示）：Template → **stock_analysis 優先** → trading_report 於適當任務交界／Closeout 後另授。  
+- 已 pin `1.1.0-template` 之專案可維持 pin，直至完成 Adoption；Local Amendment／Local Extension 於 Adoption 時對照收斂，避免雙權威。
 
 見 [`CHANGELOG.md`](CHANGELOG.md)、[`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md)、[`docs/ENGINEERING_BACKLOG.md`](docs/ENGINEERING_BACKLOG.md)、[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)。

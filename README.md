@@ -1,10 +1,10 @@
 # Python Engineering Governance Template
 
-可重用的 Python 工程治理母版（**1.1.0-template 候選**：成熟規範＋成熟工具＋四態驗收；非交易系統。尚未正式發布／無新 Tag）。
+可重用的 Python 工程治理母版（**1.2.0-template**：成熟規範＋成熟工具＋四態驗收＋Temp Lifecycle 方案 B；非交易系統。1.2 待 Owner Review／Merge；**尚未**打 `v1.2.0` Tag）。
 
 | 項目 | 值 |
 |---|---|
-| Version | 見 [`STANDARDS_VERSION.md`](STANDARDS_VERSION.md)（候選 `1.1.0-template`） |
+| Version | 見 [`STANDARDS_VERSION.md`](STANDARDS_VERSION.md)（`1.2.0-template`） |
 | Source | `https://github.com/poyu88/trading_report` |
 | Source SHA | `0c0a65d2adc0362ccccf54cf7050750b702d3607` |
 | Python | **3.11**（已驗證基準） |
