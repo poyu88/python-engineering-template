@@ -8,34 +8,46 @@
 
 | 需求 | 權威文件 |
 |---|---|
-| 流程／權限／CR／UAT／Merge／隔離 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) |
+| 流程／權限／Code Review／使用者驗收（UAT）／合併／隔離 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) |
 | 風格／Docstring／Ruff／Mypy | [`docs/CODING_STANDARDS.md`](docs/CODING_STANDARDS.md) |
-| TDD 方法 | [`docs/test/TDD.md`](docs/test/TDD.md) |
-| 驗收誠信／四態／anti-gaming | [`docs/AGENT_INTEGRITY.md`](docs/AGENT_INTEGRITY.md) |
-| 待驗證登記 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) |
+| 測試驅動開發（TDD）方法 | [`docs/test/TDD.md`](docs/test/TDD.md) |
+| 測試與驗收結果的如實記錄原則、工程驗證結果的四種狀態、禁止以不正當方式讓測試或驗收通過 | [`docs/AGENT_INTEGRITY.md`](docs/AGENT_INTEGRITY.md) |
+| 待驗證事項登記 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) |
 | 技術債／成熟度 | [`docs/ENGINEERING_BACKLOG.md`](docs/ENGINEERING_BACKLOG.md)、[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) |
-| 備份／產物分類／Temp Lifecycle 方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md)（§7 唯一權威） |
+| 備份／產物分類／暫存環境的管理與清理方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md)（§7 唯一權威） |
 | 風險導向隔離／文件與 SHA 追溯 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §2.10／§2.11 |
 | 產品需求 | [`docs/prd/PRD.md`](docs/prd/PRD.md) |
 | 技術契約 | [`docs/spec/SPEC.md`](docs/spec/SPEC.md) |
 | 工具與依賴 | `pyproject.toml`／`uv.lock` |
 | CI 實際行為 | [`.github/workflows/pytest.yml`](.github/workflows/pytest.yml) |
 | 規範版本 | [`STANDARDS_VERSION.md`](STANDARDS_VERSION.md) |
+| 母版導覽／交接入口 | [`README.md`](README.md)（導覽用；不取代上表權威文件） |
 
 Cursor Rules（`.cursor/rules/*.mdc`）與 [`BUGBOT.md`](.cursor/BUGBOT.md) 僅為精簡指針。
 
+## 中文品質與 README 維護（長期要求）
+
+本節為共通文件與對外文字的長期要求；細節仍以各權威文件為準，**不**另立第二套驗收制度。
+
+1. **用語**：使用自然、流暢、符合台灣用語的繁體中文，避免英文逐字直譯。
+2. **專有名詞**：必要時採「自然中文說明（English Term）」；區分通用專業術語（如 Code Review、pytest）與母版自行定義的制度名稱（如工程驗證結果的四種狀態、待驗證事項）。
+3. **適用範圍**：圖形介面（GUI）、命令列介面（CLI）、確認訊息、README、使用手冊、架構說明、工程報告、待辦事項及使用者驗收（UAT）指南均適用。
+4. **README 角色**：根目錄 [`README.md`](README.md) 應兼具使用手冊、架構導覽與工程交接用途，讓使用者與 Agent 能理解並接續整套工程制度。
+5. **何時更新 README**：重要功能完成、正式結案、架構變更及階段性交接時，應核對並更新 README 的功能說明、工程進度、待辦與下一次接續位置。
+6. **權威邊界**：README **不**取代本檔或其他權威文件。README 與權威來源／證據的**文字不一致**時，應先列為**待確認事項**，**不得**擅自改變正式驗收狀態（`PASS`／`FAIL`／`PENDING`／`N/A`），也**不得**覆寫歷史驗收結果。狀態分類、規則語意、正式檔名與程式識別名稱須保留；僅改善難懂用語時，不得削弱既有約束。
+
 ## 核心禁止事項（強制）
 
-1. **禁止**虛構測試結果、RED／GREEN 歷史、CI／UAT／驗收證據，或虛構驗證規則／預期結果／PASS。
+1. **禁止**虛構測試結果、RED／GREEN 歷史、CI／使用者驗收（UAT）／驗收證據，或虛構驗證規則／預期結果／`PASS`。
 2. **禁止**弱化測試斷言、刪除／skip／xfail 必要驗證，或擅自降低 Coverage／型別／Lint 門檻。
-3. **禁止**未經 Owner 明確授權執行 Commit、Push、建立／合併 PR、Merge、Tag。
+3. **禁止**未經 Owner 明確授權執行 Commit、Push、建立／合併 Pull Request（PR）、Merge、Tag。
 4. **禁止** Force Push 或改寫遠端 Git 歷史（**無例外**；Agent 永不執行）。
-5. **禁止**在規範衝突時自行選擇較寬鬆的規則；必須回報並以較嚴格／權威文件為準；衝突未決時工程驗收標 `PENDING`。
+5. **禁止**在規範衝突時自行選擇較寬鬆的規則；必須回報並以較嚴格／權威文件為準。規範衝突導致**當前**驗證無法完成時，該項工程驗證結果標 `PENDING`；**禁止**藉此覆寫已完成的歷史驗收結果，也**禁止**以 `PENDING` 掩蓋已證實的 `FAIL`。
 6. **禁止**使用無理由的 `Any`、全域 `ignore_missing_imports`、無理由 `type: ignore`／`noqa`、Coverage 排除或 `continue-on-error` 逃避驗收。
-7. **禁止**為滿足規格完整性而強行實作缺乏需求／契約／案例的驗證機制，或製造假性 PASS。
+7. **禁止**為滿足規格完整性而強行實作缺乏需求／契約／案例的驗證機制，或製造假性 `PASS`。
 8. **禁止**未經 Owner 授權擅自啟動 `ENGINEERING_BACKLOG` 中的 DEFERRED 項目。
-9. **禁止**擅自建立其他永久備份根；永久／暫存根由 Owner 指定。**禁止**刪除 Backup／正式 Repository／共用 Cache／他專案；可重建 Temp 之例行清理僅在 Backup Policy **§7** 條件全滿足時適用 Owner 預授權（方案 B），否則不得刪。細節見該檔（**不**在本入口重抄 §7 全文）。
-10. **禁止**以自我檢查冒充 Independent CR；禁止新建 Overall PASS 聚合器；禁止盲目全庫替換狀態字串。
+9. **禁止**擅自建立其他永久備份根；永久／暫存根由 Owner 指定。**禁止**刪除 Backup／正式 Repository／共用 Cache／他專案；可重建暫存（Temp）之例行清理僅在 Backup Policy **§7** 條件全滿足時適用 Owner 預授權（方案 B），否則不得刪。細節見該檔（**不**在本入口重抄 §7 全文）。
+10. **禁止**以自我檢查冒充獨立 Code Review（Independent CR）；禁止新建 Overall PASS 聚合器；禁止盲目全庫替換狀態字串。
 11. 開發前必須閱讀與本次變更相關的權威文件；不得假定未記載的政策。通用工程要求以本檔與權威文件為準；任務 Prompt 應**引用**而非重複抄寫完整治理全文。
 12. 缺規則／資料／環境／權限時標 `PENDING` 並登記 [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md)；不停止其他可完成工作。
 
@@ -48,19 +60,25 @@ Cursor Rules（`.cursor/rules/*.mdc`）與 [`BUGBOT.md`](.cursor/BUGBOT.md) 僅�
 | Rule vs TDD.md | `docs/test/TDD.md` |
 | 文件表格 vs CI YAML | `.github/workflows/pytest.yml` |
 | 依賴清單 | `pyproject.toml`／`uv.lock` |
-| 誠信／工程驗收四態 | `docs/AGENT_INTEGRITY.md` |
+| 測試與驗收結果的如實記錄原則／工程驗證結果的四種狀態 | `docs/AGENT_INTEGRITY.md` |
 | 待驗證事項 | `docs/VERIFICATION_PENDING.md` |
+| README 導覽 vs 權威文件 | 各權威文件（README 僅導覽） |
 
-發現不一致：回報衝突，工程驗收層標 **`PENDING`**，不得靜默採寬鬆解釋。
+發現規範衝突：回報衝突；若因此導致**當前**驗證無法完成，該項標 **`PENDING`**，不得靜默採寬鬆解釋。README 純文字不一致先列待確認，不得擅自改正式狀態或覆寫歷史結果。
 
-## 工程驗收四態（摘要）
+## 工程驗證結果的四種狀態（摘要）
 
-僅：`PASS`｜`FAIL`｜`PENDING`｜`N/A`。細節與映射見 Integrity。
-工具採用 `NOT_ADOPTED` **不是**四態之一，不得直接等同 `N/A`。
+個別工程檢查結果僅能使用：`PASS`｜`FAIL`｜`PENDING`｜`N/A`。意義與對照見 [`docs/AGENT_INTEGRITY.md`](docs/AGENT_INTEGRITY.md)。
 
-## Executable Quality Controls（L1 ENFORCED）
+- 缺規則／資料／環境／權限，或規範衝突致當前無法完成可信驗證 → 可標 `PENDING`。
+- 已證實不符合 → 必須 `FAIL`；**禁止**以 `PENDING` 掩蓋。
+- 已完成的歷史驗收結果**不得**擅自覆寫。
 
-本機與 CI 共用同一組**成熟工具**必要檢查（各自獨立執行與記錄 exit code；**無**自訂 Overall PASS 聚合器）：
+工具是否採用（例如 `NOT_ADOPTED`）是**採用資訊**，**不是**上述四種狀態之一，不得直接等同 `N/A`。
+
+## 必要品質檢查（L1，成熟工具強制）
+
+本機與 CI 共用同一組成熟工具必要檢查（各自獨立執行與記錄 exit code；**無**自訂 Overall PASS 聚合器）：
 
 ```powershell
 uv sync --locked --dev
@@ -75,4 +93,4 @@ uv run --locked pytest
 - pytest
 - Branch Coverage（`src/app`，門檻 80%）
 
-Cursor 敏感 Hooks 為 **L3 輔助警示**，非正式安全驗收唯一依據；其原生 `detection_status` 字串不得當工程四態替換。
+Cursor 敏感 Hooks 為 **L3 輔助警示**，非正式安全驗收唯一依據；其原生 `detection_status` 字串不得當工程驗證結果的四種狀態替換。
