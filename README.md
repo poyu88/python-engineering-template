@@ -185,15 +185,16 @@ flowchart LR
 
 ### 5.3 各階段授權（強制）
 
-| 動作 | Agent 預設 | 需要 |
+| 動作 | Agent 預設 | 需要／邊界 |
 |---|---|---|
 | 修改任務範圍內程式／測試／文件 | 可 | 不得放寬門檻或契約 |
 | Commit | **禁止** | Owner 明確授權 |
 | Push／開 PR／Merge／Tag | **禁止** | Owner 明確授權 |
 | Force Push／改寫遠端歷史 | **禁止** | **無例外** |
 | 啟動 DEFERRED Backlog | **禁止** | Owner 明確授權 |
-| 例行清理可重建 Temp | **禁止**（預設） | Backup Policy §7 條件**全部**滿足（暫存環境的管理與清理方案 B） |
-| 刪 Backup／正式 repo／他專案 | **禁止** | Owner 明示授權 |
+| 永久工程備份、正式驗收證據、歷史紀錄（含 Backup Root 歸檔證據、`BACKUP_INDEX`、歷史 FAIL） | **禁止刪除** | 強制保留；僅可依 Backup Policy 授權更新 INDEX 狀態欄。**不得**將 Owner 一般授權解讀為可解除此禁令 |
+| 正式 Repository／工作區、共用 Cache（如 uv Cache）、其他專案路徑 | **禁止**搬移／刪除 | 不在方案 B 預授權範圍；受 Backup Policy §2／§6／§7.2 保護。**不得**以一般授權放寬既有強制禁令 |
+| 例行清理可重建 Temp | **禁止**（預設） | 僅當對象為 Agent 自建、位於已核准 Temp Root、INDEX 標為可重建，且 Backup Policy §7.3 **全部**條件滿足時，適用暫存環境的管理與清理方案 B 預授權；歷史／用途不明 Temp 須另列清單授權（§7.5）。方案 B **不得**覆蓋對 Backup／正式資料／共用 Cache／他專案之限制 |
 
 ### 5.4 驗收方式（本機）
 
