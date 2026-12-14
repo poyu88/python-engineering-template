@@ -159,9 +159,13 @@ flowchart LR
   Push --> PR[Pull Request]
   PR --> CI[GitHub CI]
   CI --> CR[Independent Code Review]
-  CR --> UAT[使用者驗收 UAT]
-  UAT --> Merge[Merge]
-  Merge --> Close[Closeout / Tag]
+  CR --> UAT[UAT／治理情境]
+  UAT --> FA[Owner Final Acceptance]
+  FA --> Merge[Merge]
+  Merge --> MCI[master CI]
+  MCI --> Close[Closeout]
+  Close --> Arch[永久封存／INDEX]
+  Arch --> TempClean[Temp 清理]
 ```
 
 **三種「通過」不可互相取代：**
@@ -172,16 +176,19 @@ flowchart LR
 | GitHub CI Success | YAML 必要 Job 皆過 | 不代表 UAT、不代表可自動 Merge |
 | 人工 UAT | 使用者驗收並留證據 | 不因工具全綠自動成立 |
 
+另：**Merge ≠ Closeout ≠ 永久封存 ≠ Temp 清理**。封存非每個 PR Merge 強制前置；未完成封存與 §7.3 核對前不得清理相關 Temp。
+
 ### 5.2 角色與責任（摘要）
 
 | 角色 | 責任 |
 |---|---|
-| **Owner** | 授權範圍、Commit／Push／PR／Merge／Tag、啟動 DEFERRED、指定備份／暫存根、正式結案 |
-| **實作 Agent／開發者** | 依 TDD 與任務範圍實作；誠實標示四態；不越權 Git／不冒充 Independent CR |
-| **Independent Code Reviewer** | 非實作者審查；結論 `PASS`／`PASS WITH NOTES`／`FAIL`；未授權不得改碼或 Merge |
+| **Owner** | Final Acceptance、風險裁決、Commit／Push／PR／Merge／Tag 授權、啟動 DEFERRED、指定備份／暫存根與可信環境 |
+| **Implementation Agent** | 依 TDD 實作；誠實標示四態；授權下 Git；Closeout（含封存／清理狀態）；證據輸出至授權 Temp；提出清理清單 |
+| **Independent CR Agent** | 非實作者審查；隔離驗證；報告與 Evidence Index／SHA-256；證據移交 Temp；未授權不得改碼或 Merge |
+| **Owner Archive Agent** | 永久封存、SHA-256／INDEX、§7 結案 Temp 清理與清理紀錄（**執行角色，非決策**） |
 | **UAT 執行者** | 依範本做使用者場景驗收；產出進隔離路徑；不得寫正式資料路徑 |
 
-細節與檢查表見 [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md)。
+細節見 [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §1.1／§2.12。Implementation／Independent CR **不得**自行結案 Temp 清理或寫私人 Backup。
 
 ### 5.3 各階段授權（強制）
 
@@ -192,9 +199,9 @@ flowchart LR
 | Push／開 PR／Merge／Tag | **禁止** | Owner 明確授權 |
 | Force Push／改寫遠端歷史 | **禁止** | **無例外** |
 | 啟動 DEFERRED Backlog | **禁止** | Owner 明確授權 |
-| 永久工程備份、正式驗收證據、歷史紀錄（含 Backup Root 歸檔證據、`BACKUP_INDEX`、歷史 FAIL） | **禁止刪除** | 強制保留；僅可依 Backup Policy 授權更新 INDEX 狀態欄。**不得**將 Owner 一般授權解讀為可解除此禁令 |
+| 永久工程備份、正式驗收證據、歷史紀錄（含 Backup Root 歸檔證據、`BACKUP_INDEX`、歷史 FAIL） | **禁止刪除** | 強制保留；僅可依 Backup Policy 由 Owner／Owner Archive Agent 授權更新 INDEX 狀態欄。**不得**將 Owner 一般授權解讀為可解除此禁令 |
 | 正式 Repository／工作區、共用 Cache（如 uv Cache）、其他專案路徑 | **禁止**搬移／刪除 | 不在方案 B 預授權範圍；受 Backup Policy §2／§6／§7.2 保護。**不得**以一般授權放寬既有強制禁令 |
-| 例行清理可重建 Temp | **禁止**（預設） | 僅當對象為 Agent 自建、位於已核准 Temp Root、INDEX 標為可重建，且 Backup Policy §7.3 **全部**條件滿足時，適用暫存環境的管理與清理方案 B 預授權；歷史／用途不明 Temp 須另列清單授權（§7.5）。方案 B **不得**覆蓋對 Backup／正式資料／共用 Cache／他專案之限制 |
+| 例行清理可重建 Temp | **禁止**（Implementation／Independent CR） | 僅 **Owner** 或 **Owner Archive Agent**，且對象位於已核准 Temp Root、INDEX 標為可重建，Backup Policy §7.3 **全部**條件滿足。歷史／用途不明 Temp 須另列清單授權（§7.5）。方案 B **不得**覆蓋對 Backup／正式資料／共用 Cache／他專案之限制 |
 
 ### 5.4 驗收方式（本機）
 
@@ -298,8 +305,11 @@ doc：建立品質開發流程主文件
 | 主題 | 要點 |
 |---|---|
 | 唯一根 | Owner 指定**唯一**永久備份根與暫存根；Agent 不得擅自另建永久備份根 |
+| 長期授權 Temp 工作區 | Temp Root 下可設長期工作區；各專案專案子目錄再依任務建子目錄；免每次重申請目錄權限 |
 | 永久 vs 可重建 | Backup／正式 repo／共用 Cache／他專案 ≠ 可重建 Temp |
-| 暫存環境的管理與清理方案 B | 僅當 §7.3 **全部**條件滿足時，Agent 自建、已登錄的可重建 Temp 得於 Closeout 例行清理 |
+| 證據移交 | Implementation／Independent CR → 授權 Temp；Owner／Owner Archive Agent → Backup＋`BACKUP_INDEX` |
+| 暫存環境的管理與清理方案 B | 僅當 §7.3 **全部**條件滿足時，由 **Owner** 或 **Owner Archive Agent** 對已登錄可重建 Temp 例行清理；Impl／ICR 只交清理清單 |
+| 集中封存 | 封存非每個 PR Merge 強制前置；可 Merge 後集中；未封存與 INDEX 核對前不得清相關 Temp |
 | 歷史 Temp | 須另列清單並經 Owner 授權；核准方案 B ≠ 核准清歷史 |
 | 隔離 | 依風險選擇；Worktree／Clone ≠ OS 沙箱；禁未授權碰正式 DB／正式資料路徑 |
 | 清理紀錄 | 寫入 Backup（不得只留在即將刪除的 Temp） |
@@ -348,6 +358,7 @@ doc：建立品質開發流程主文件
 - Independent CR／Owner Final Acceptance（2026-12-03）；Merge 與 master CI 證據已登錄。
 - 正式 Tag／Release **`v1.2.0`**。
 - 遠端 CI 實跑結案（VP-001 **PASS**）；Independent CR 閉環（VP-004 **PASS**）。
+- 共通資安治理（PR #7）：Owner Final Acceptance 後已 **MERGED**；master CI SUCCESS（見 §11.4）。
 
 ### 11.2 仍待驗證／已知限制（摘要）
 
@@ -361,17 +372,22 @@ doc：建立品質開發流程主文件
 
 ### 11.3 下一次接續位置（建議）
 
-1. 依 [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) 辦理候選版本遠端提交、CI、Independent Code Review 與 Owner Final Acceptance（均須另授權）。
-2. 待驗證事項依 [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) 繼續（含 VP-002-D、VP-003）。
-3. 正式驗收完成前，不得宣稱 Release 或下游 Adoption 已完成；消費專案 Adoption 另授權，本母版 Agent 不逕改他庫。
+1. 本分支 `docs/role-separation-governance`：角色分工／封存清理規範文件實作待 Owner 審查與 Commit／Push／PR 授權。
+2. PR #7 永久證據封存與相關 Temp 清理：待 Owner／Owner Archive Agent（**PENDING**；非 Merge 阻擋項）。
+3. 待驗證事項依 [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) 繼續（含 VP-002-D、VP-003）。
+4. 正式 Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。
 
-### 11.4 資安治理文件實作進度
+### 11.4 Closeout 與工程進度（實際）
 
 | 項目 | 狀態 |
 |---|---|
 | PR #6 文件變更 | 已合併於 master |
-| 共通資安治理（`docs/SECURITY_POLICY.md` 及相關交叉引用） | **本機文件實作已完成**（見權威索引） |
-| 正式驗收／Release／下游 Adoption | **尚未完成** |
+| PR #7 資安政策（Candidate `7f4a332`） | **MERGED**；Merge Commit 見 Git／`origin/master`；Independent CR PASS WITH NOTES；遠端 CI SUCCESS |
+| PR #7 master CI | Run `49236745788` SUCCESS（headSha＝Merge Commit） |
+| 永久封存（PR #7 ICR／Acceptance 證據） | **PENDING**（待 Owner Archive Agent；未完成前相關 Temp 不清理） |
+| 暫存清理（PR #7 相關） | **PENDING**（須封存與 §7.3 核對後） |
+| 角色分工規範文件實作 | 本機候選分支進行中（尚未授權 Commit） |
+| 正式 Release／下游 Adoption | **尚未完成** |
 
 ---
 
