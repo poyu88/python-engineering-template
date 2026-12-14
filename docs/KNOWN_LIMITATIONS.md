@@ -17,7 +17,7 @@
 | Phase 3 CR | 結論 **FAIL**；報告與證據不得改寫為 PASS | Evidence ID：`EV-P3-CR-FAIL`（私人稽核） |
 | 歷史執行 Log | 母版不附帶上一輪 Self-check／Hook 原始 Log；新專案不得繼承母版 PASS 作自身驗收 | Release Hygiene；`EV-SR-SELFCHECK-LOGS`／`EV-F09-CLI-LOGS` |
 | Manifest `overall` | 欄位保留且 **DEPRECATED**；不得作工程驗收聚合 | VP-002；ENG-004 |
-| Node.js 20 deprecation（Actions runner） | pinned `actions/checkout@11d5960a326750d5838078e36cf38b85af677262`（v4.4.0）於 PR #10／master CI 出現 Node 20 deprecated／forced Node 24 annotation；**不阻擋**本次 Merge（NOTE-ICR-02 **ACCEPTED／OPEN**）；另案處理；本輪**不**升級 Actions 或 Runtime | NOTE-ICR-02；PR #10 |
+| Node.js 20 deprecation（Actions runner） | **CLOSED（NOTE-ICR-02）**。歷史：PR #10 時期 pinned `actions/checkout@11d5960a…`（v4.4.0／Node.js 20）於 CI 出現 deprecation／forced Node 24 annotation（當時 **ACCEPTED／OPEN**、不阻擋 #10）。修訂：PR #14 升級為 `actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09`（v5.1.0／Node.js 24）；Merge `db314709588d72caaaba574d8d12f4c6ee6ca44e`；master CI [`49325439269`](https://github.com/poyu88/python-engineering-template/actions/runs/49325439269) SUCCESS（ruff／mypy／pytest）；annotations 為零、Job logs 未再出現 Node.js 20 deprecation | NOTE-ICR-02；PR #10（歷史）；PR #14 |
 
 > **對照（1.1.0-template）**：上表「NOT_RUN」等為**歷史／證據用語**，予以保留不抹除。工程驗收層對未完成項使用 `PENDING`（見 `AGENT_INTEGRITY.md`）。Hooks 列中的 Cursor runtime **NOT_RUN** 同此對照（VP-003）。既有 **FAIL** 不得改寫。
 
