@@ -4,6 +4,28 @@
 
 > 文件規範字串仍為 `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）維持發布基準。下列為 master 後續治理文件合併追溯，**不得**冒充已打新 Tag／Release。
 
+### PR #10 — CI Actions 完整 Commit SHA pin（2026-12-14）
+
+- PR [#10](https://github.com/poyu88/python-engineering-template/pull/10) **MERGED**（merge commit；非 squash／rebase）。
+- Accepted Candidate：`52e335f649373d127ca6737df1ea9c1cb01c5bbe`（parent＝`995413c…`）；變更範圍僅 `.github/workflows/pytest.yml`（`actions/checkout@v4` → `@11d5960a326750d5838078e36cf38b85af677262` # v4.4.0；+3／−3）。
+- Trusted Ref Creation：Owner 以 GitHub API 建立遠端 `refs/heads/ci/pin-action-sha` 指向既有 Candidate SHA（B02-R3；非重造 commit）。
+- PR CI Run [`49274851432`](https://github.com/poyu88/python-engineering-template/actions/runs/49274851432) SUCCESS（`headSha`＝Candidate）。
+- Independent CR：**PASS WITH NOTES**；NOTE-ICR-01 **ACCEPTED**；NOTE-ICR-02 **ACCEPTED／OPEN**（Node.js 20 deprecation annotation；不阻擋 Merge；另案）。
+- Owner Final Acceptance：**APPROVED**；產品 UAT **N/A**。
+- Merge Commit：`d890eba38a7ffc32eda87efa737888ac7d9dabf9`（parents：`995413c…`＋`52e335f…`）。
+- master CI Run [`49278616258`](https://github.com/poyu88/python-engineering-template/actions/runs/49278616258) SUCCESS（`headSha`＝Merge）。
+- 永久封存／BACKUP_INDEX／Temp 清理：**PENDING**（Owner Archive Agent；非 Merge 阻擋）。
+- 正式 Tag／Release：仍為 **`v1.2.0`**（peeled `0d85473…`）；本項**不是**新版 Release。
+
+### PR #9 — PR #7／#8 Closeout 文件追溯（2026-12-14；歷史接續補登）
+
+- PR [#9](https://github.com/poyu88/python-engineering-template/pull/9) **MERGED**（merge commit）。
+- Closeout Candidate／Head：`38852d38b2d33496e51991445867c3afda6c1bb9`（文件同步 README／CHANGELOG／STANDARDS_VERSION；F-ICR-RS-01 **CLOSED（文件同步）**）。
+- Merge Commit：`995413c5043f7bbe35d0c305511d857be5744023`（parents：`56ba267…`＋`38852d…`）。
+- master CI Run [`49241540642`](https://github.com/poyu88/python-engineering-template/actions/runs/49241540642) SUCCESS（`headSha`＝Merge）。
+- 歷史接續說明：PR #8 Merge 後 tip＝`56ba267…`；**PR #9 Merge 後 tip＝`995413c…`**。先前文件若仍寫「最新 master tip＝`56ba267…`」屬 Closeout 接續遺漏，以本節與 README §11.4 為準。
+- 永久封存／BACKUP_INDEX／Temp 清理：維持 **PENDING**（與 #7／#8 一併移交 Archive）。
+
 ### PR #8 — 角色分工與工程證據封存清理（2026-12-14）
 
 - PR [#8](https://github.com/poyu88/python-engineering-template/pull/8) **MERGED**（merge commit；非 squash／rebase）。
