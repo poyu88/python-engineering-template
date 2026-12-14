@@ -361,18 +361,17 @@ doc：建立品質開發流程主文件
 
 ### 11.3 下一次接續位置（建議）
 
-1. **文件／溝通**：本輪 README 與共通中文品質規範之 Owner 審查與必要修訂（**不**自動改驗收結果）。
-2. **Adoption**：Owner 裁示後，優先於消費專案（建議 stock_analysis）辦理採用；**另授權**，本母版 Agent 不逕改他庫。
-3. **VP-002-D／VP-003**：取得外部契約或 runtime 授權後再重驗；通過前維持 `PENDING`。
-4. **發布**：若本輪文件變更需納入下一版母版，由 Owner 決定是否 Commit／Push／PR／Tag（Agent 不自行發布）。
+1. 依 [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) 辦理候選版本遠端提交、CI、Independent Code Review 與 Owner Final Acceptance（均須另授權）。
+2. 待驗證事項依 [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) 繼續（含 VP-002-D、VP-003）。
+3. 正式驗收完成前，不得宣稱 Release 或下游 Adoption 已完成；消費專案 Adoption 另授權，本母版 Agent 不逕改他庫。
 
-### 11.4 本輪文件工作範圍（進行中）
+### 11.4 資安治理文件實作進度
 
 | 項目 | 狀態 |
 |---|---|
-| `AGENTS.md` 中文品質／README 維護長期要求 | 已起草，待 Owner 文件審查 |
-| `docs/AGENT_INTEGRITY.md` 用語可讀化 | 已起草；狀態值與規則語意未改 |
-| 根目錄 `README.md` 手冊化 | 已起草，待 Owner 審查 |
+| PR #6 文件變更 | 已合併於 master |
+| 共通資安治理（`docs/SECURITY_POLICY.md` 及相關交叉引用） | **本機文件實作已完成**（見權威索引） |
+| 正式驗收／Release／下游 Adoption | **尚未完成** |
 
 ---
 
@@ -382,6 +381,7 @@ doc：建立品質開發流程主文件
 |---|---|
 | Agent 入口／禁令／中文與 README 要求 | [`AGENTS.md`](AGENTS.md) |
 | 開發流程／授權／CR／UAT／隔離 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) |
+| 資安政策 | [`docs/SECURITY_POLICY.md`](docs/SECURITY_POLICY.md) |
 | 編碼標準 | [`docs/CODING_STANDARDS.md`](docs/CODING_STANDARDS.md) |
 | 如實記錄原則／四種狀態／Anti-gaming | [`docs/AGENT_INTEGRITY.md`](docs/AGENT_INTEGRITY.md) |
 | 待驗證登記 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) |
@@ -393,9 +393,3 @@ doc：建立品質開發流程主文件
 | 變更紀錄 | [`CHANGELOG.md`](CHANGELOG.md) |
 | CI 行為 | [`.github/workflows/pytest.yml`](.github/workflows/pytest.yml) |
 | 依賴 | `pyproject.toml`／`uv.lock` |
-
----
-
-**STOP — AWAITING OWNER DOCUMENTATION REVIEW**
-
-Commit／Push／PR／Tag 由 Owner 另行決定。
