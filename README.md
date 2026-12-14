@@ -125,7 +125,7 @@ python-engineering-template/
 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) | 持久化待驗證事項 |
 | [`docs/ENGINEERING_BACKLOG.md`](docs/ENGINEERING_BACKLOG.md) | 延後／實驗性技術債（不得擅自啟動） |
 | [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) | 已知限制（不得假裝已完成） |
-| [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) | 備份／產物分類；暫存環境的管理與清理方案 B（§7） |
+| [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) | 備份／產物分類；Temp 任務目錄／產物命名（§3）；暫存環境的管理與清理方案 B（§7） |
 | [`docs/test/TDD.md`](docs/test/TDD.md) | RED → GREEN → REFACTOR → REGRESSION |
 | [`docs/prd/PRD.md`](docs/prd/PRD.md)／[`docs/spec/SPEC.md`](docs/spec/SPEC.md) | 產品需求／技術契約（新專案須重寫） |
 
@@ -293,7 +293,7 @@ doc：建立品質開發流程主文件
 1. 使用自然、流暢、符合台灣用語的繁體中文；避免英文逐字直譯。
 2. 必要時寫「自然中文（English Term）」；區分通用術語與母版制度名稱。
 3. 適用於 GUI、CLI、確認訊息、README、手冊、架構說明、工程報告、待辦與 UAT 指南。
-4. 重要功能完成、正式結案、架構變更、階段交接時，核對並更新本 README 的功能、進度、待辦與接續位置。
+4. 於適當時機更新本 README，使功能、進度、待辦、版本基準與接續位置與實際一致；階段性結案、永久封存及 Temp 清理時避免明顯過時狀態。以閱讀便利、正確性與維護成本為原則；不強制固定頻率／格式／檢查清單；不另建 README 專用流程，亦不為個別狀態變更反覆開 Closeout PR。
 5. README **不**取代權威文件；文字不一致先列待確認，**不得**擅自變更正式驗收狀態或覆寫歷史結果。
 
 ---
@@ -306,6 +306,7 @@ doc：建立品質開發流程主文件
 |---|---|
 | 唯一根 | Owner 指定**唯一**永久備份根與暫存根；Agent 不得擅自另建永久備份根 |
 | 長期授權 Temp 工作區 | Temp Root 下可設長期工作區；各專案專案子目錄再依任務建子目錄；免每次重申請目錄權限 |
+| 任務目錄／產物命名（§3） | 新任務目錄：`YYYYMMDD_任務識別_任務名稱`；檔案原則扁平：`YYYYMMDD_序號或階段_用途.ext`；僅必要時建子目錄；Temp 根／任務 README 僅導覽；歷史目錄不強制改名。權威全文見 Backup Policy **§3** |
 | 永久 vs 可重建 | Backup／正式 repo／共用 Cache／他專案 ≠ 可重建 Temp |
 | 證據移交 | Implementation／Independent CR → 授權 Temp；Owner／Owner Archive Agent → Backup＋`BACKUP_INDEX` |
 | 暫存環境的管理與清理方案 B | 僅當 §7.3 **全部**條件滿足時，由 **Owner** 或 **Owner Archive Agent** 對已登錄可重建 Temp 例行清理；Impl／ICR 只交清理清單 |
@@ -350,7 +351,8 @@ doc：建立品質開發流程主文件
 
 ## 11. 母版現況：已完成／待辦／接續位置
 
-> 以下為交接導覽；正式證據以 `STANDARDS_VERSION.md`、`CHANGELOG.md`、`VERIFICATION_PENDING.md`、`ENGINEERING_BACKLOG.md` 為準。
+> 以下為交接導覽；正式證據以 `STANDARDS_VERSION.md`、`CHANGELOG.md`、`VERIFICATION_PENDING.md`、`ENGINEERING_BACKLOG.md` 及 Owner Acceptance 報告為準。
+> **Temp 任務目錄／產物命名（Backup Policy §3）**：**自該文件變更正式合併進入預設分支後生效**，適用於合併後**新增**之工程產物；合併前不得提前適用為正式契約。歷史目錄不強制遷移。
 
 ### 11.1 已完成（母版 1.2 治理主線）
 
@@ -360,8 +362,9 @@ doc：建立品質開發流程主文件
 - 遠端 CI 實跑結案（VP-001 **PASS**）；Independent CR 閉環（VP-004 **PASS**）。
 - 共通資安治理（PR #7）：Owner Final Acceptance 後已 **MERGED**；master CI SUCCESS（見 §11.4）。
 - 角色分工與證據封存清理規範（PR #8）：Owner Final Acceptance 後已 **MERGED**；master CI SUCCESS（見 §11.4）。
-- PR #7／#8 Closeout 文件追溯（PR #9）：已 **MERGED**；Merge Commit `995413c5043f7bbe35d0c305511d857be5744023`（見 §11.4；修正歷史接續）。
-- CI Actions 完整 Commit SHA pin（PR #10）：Owner Final Acceptance 後已 **MERGED**；master CI SUCCESS（見 §11.4）。
+- PR #7／#8 Closeout 文件追溯（PR #9）：已 **MERGED**（見 §11.4）。
+- CI Actions 完整 Commit SHA pin（PR #10）及 Closeout 追溯（PR #11）：已 **MERGED**；已驗收 master `2c21753…`；master CI `49282126799` SUCCESS（見 §11.4）。
+- Owner 本機永久封存／BACKUP_INDEX／抽樣復原／Temp 清理：依 Owner 最終驗收報告登錄（見 §11.4；**未**於本輪存取私人 Backup 或重跑驗收）。
 
 ### 11.2 仍待驗證／已知限制（摘要）
 
@@ -373,22 +376,25 @@ doc：建立品質開發流程主文件
 | ENG-007／Hooks | EXPERIMENTAL／L3 | 非正式完整安全邊界 |
 | Python | 僅 3.11 | 未驗證其他版本 |
 | Node.js 20 deprecation（Actions） | OPEN（NOTE-ICR-02） | pinned `actions/checkout@11d5960a…`（v4.4.0）於 CI 出現 Node 20→24 強制執行 annotation；**不阻擋** PR #10 Merge；另案處理，本輪不升級 Actions／Runtime |
-| PR #7～#10 永久封存與 Temp 清理 | `PENDING` | 待 Owner／Owner Archive Agent；未完成前相關 Temp 不清理 |
+| B10 殘留 `.pytest_cache` | `PENDING` | Owner 清理 **PARTIAL PASS**（6／8 目錄完整清理）；兩處 pytest_cache 待後續處理 |
+| B12 | 待另行授權 | Owner 最終驗收報告列為待另授；本輪不啟動 |
 
 ### 11.3 下一次接續位置（建議）
 
-1. Owner 核對本 Closeout 文件 PR（合併另授權；**不得**直接 Push master）。
-2. PR #7～#10 永久證據封存、私人 `BACKUP_INDEX` 更新與相關 Temp 清理：待 Owner／Owner Archive Agent（**PENDING**；非 Merge 阻擋項）。
-3. NOTE-ICR-02／Node.js 20 deprecation：另案處理；本輪不升級 Actions 或 Node Runtime。
-4. 待驗證事項依 [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) 繼續（VP-002-D／VP-003 **PENDING**、暫停追加）；既有 DEFERRED 不啟動。
-5. 正式新版 Tag／Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。
+1. Temp 任務目錄／產物命名（Backup Policy §3）**自正式合併後生效**，適用合併後新增工程產物；歷史目錄不強制遷移；下游 Adoption 另授權。
+2. B10 殘留兩處 `.pytest_cache`：依 Owner 後續裁示處理（`PENDING`）。
+3. B12：待 Owner 另行授權（本輪不啟動）。
+4. NOTE-ICR-02／Node.js 20 deprecation：另案處理；本輪不升級 Actions 或 Node Runtime。
+5. 待驗證事項依 [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) 繼續（VP-002-D／VP-003 **PENDING**、暫停追加）；既有 Findings／DEFERRED 維持原裁決、不啟動。
+6. 正式新版 Tag／Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。
 
 ### 11.4 Closeout 與工程進度（實際）
 
 | 項目 | 狀態 |
 |---|---|
 | 正式 Release Tag `v1.2.0`（peeled） | `0d854731875fd058874e884b0bc94b7561ef0fcb`（Tag Object `65439cee…`）— **發布基準**；≠ 後續 master tip |
-| 已驗收 master tip（PR #10 Merge；本 Closeout Base） | `d890eba38a7ffc32eda87efa737888ac7d9dabf9`（**不**在本文件 Commit 預填自身 SHA） |
+| 已驗收 master tip | `2c2175396930ca07bf8a38fbd3da7a706fb64979`（PR #11 Merge；含 #7～#11；**不是**新版 Tag／Release） |
+| master CI（已驗收 tip） | Run [`49282126799`](https://github.com/poyu88/python-engineering-template/actions/runs/49282126799) SUCCESS |
 | PR #6 文件變更 | 已合併於 master |
 | PR #7 資安政策 Accepted Candidate | `7f4a332d29e49d31a5838ffefa7e409eee36a9b7`；Independent CR PASS WITH NOTES；F-ICR-01～03 **ACCEPTED／OPEN** |
 | PR #7 Merge／master CI | Merge Commit `4e54013c2b5893f3f529f6749bf6079950f3a149`；Run `49236745788` SUCCESS |
@@ -397,7 +403,7 @@ doc：建立品質開發流程主文件
 | PR #8 Merge | Merge Commit `56ba26793486a3f7df9a14da334c4eadd210b1fa`（parents：`4e54013…`＋`7d8a281…`；非 squash／rebase） |
 | PR #8 master CI | Run `49240334586` SUCCESS（headSha＝`56ba267…`）；ruff／mypy／pytest 皆 SUCCESS |
 | PR #9 Closeout（#7／#8 文件追溯） | **MERGED**；Merge Commit `995413c5043f7bbe35d0c305511d857be5744023`；master CI Run `49241540642` SUCCESS；Candidate／Head `38852d38b2d33496e51991445867c3afda6c1bb9` |
-| PR #9 歷史接續修正 | 前一版 §11.4 曾將「最新 master tip」停在 `56ba267…`（僅 PR #8 Merge）；**實際**於 PR #9 Merge 後 tip＝`995413c…`。本節補登 PR #9，避免接續斷層 |
+| PR #9 歷史接續修正 | 前一版曾將 tip 停在 `56ba267…`；PR #9 Merge 後 tip＝`995413c…`（歷史保留） |
 | F-ICR-RS-01 | **CLOSED（文件同步）**；原始 Finding 歷史保留於 ICR 報告 |
 | PR #10 Accepted Candidate | `52e335f649373d127ca6737df1ea9c1cb01c5bbe`；僅 `.github/workflows/pytest.yml` pin `actions/checkout` 完整 SHA |
 | Trusted Ref Creation | Owner 以 API 建立遠端 `refs/heads/ci/pin-action-sha` → 既有 Candidate SHA（非重造 commit；非 force） |
@@ -406,11 +412,14 @@ doc：建立品質開發流程主文件
 | PR #10 PR CI | Run `49274851432` SUCCESS（headSha＝Candidate） |
 | PR #10 Merge | Merge Commit `d890eba38a7ffc32eda87efa737888ac7d9dabf9`（parents：`995413c…`＋`52e335f…`；Merge Commit 方式） |
 | PR #10 master CI | Run `49278616258` SUCCESS（headSha＝Merge） |
-| NOTE／Finding 維持 | NOTE-ICR-01 **ACCEPTED**；NOTE-ICR-02 **ACCEPTED／OPEN**；F-ICR-01～03 **ACCEPTED／OPEN**；F-ICR-RS-01 **CLOSED**；VP-001／004 **PASS**；VP-002-D／003 **PENDING**（暫停追加） |
-| 永久封存（含 PR #10 ICR／Acceptance／Merge／CI） | **PENDING**（待 Owner Archive Agent） |
-| 私人 BACKUP_INDEX 更新 | **PENDING** |
-| 暫存清理 | **PENDING**（須封存與 §7.3 核對後；本輪未清理） |
+| PR #11 Closeout（PR #10 追溯） | **MERGED**；Merge Commit `2c2175396930ca07bf8a38fbd3da7a706fb64979`；Closeout 文件 Commit `3224fa8…` |
+| Owner 封存／清理批次（B01～B12；依 Acceptance 報告） | B01～B03 **CLOSED**；B04／B05 母版本身 **N/A**（產品 P8a 要求不變）；B06～B09 **PASS**；B10 **PARTIAL PASS**；B11 **PASS WITH NOTES／CLOSED**；B12 待另行授權 |
+| 永久封存 | **338** 檔（225 新增、113 去重）；私人 `BACKUP_INDEX` **已更新**（Owner 本機；本輪未存取 Backup） |
+| 實際抽樣復原 | **13／13 PASS**（抽樣；**非**全量復原） |
+| Temp 清理 | 6／8 目錄完整清理；兩處 `.pytest_cache` **PENDING**；額外建立之 Owner 專用 venv **已移除** |
+| NOTE／Finding 維持 | NOTE-ICR-01 **ACCEPTED**；NOTE-ICR-02 **ACCEPTED／OPEN**；F-ICR-01～03 **ACCEPTED／OPEN**；F-ICR-RS-01 **CLOSED**；VP-001／004 **PASS**；VP-002-D／003 **PENDING**（暫停追加）；既有 DEFERRED 不啟動 |
 | 正式新版 Tag／Release／下游 Adoption | **尚未完成**（`v1.2.0` 仍為正式發布基準） |
+| Temp 命名規範（§3） | **自正式合併後生效**（適用合併後新增產物；歷史不強制遷移；本列不預填文件 Commit 自身 SHA） |
 
 ---
 
@@ -426,7 +435,7 @@ doc：建立品質開發流程主文件
 | 待驗證登記 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) |
 | 技術債 | [`docs/ENGINEERING_BACKLOG.md`](docs/ENGINEERING_BACKLOG.md) |
 | 已知限制 | [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) |
-| 備份與暫存環境的管理與清理方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) |
+| 備份／Temp 命名（§3）／暫存清理方案 B（§7） | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) |
 | TDD | [`docs/test/TDD.md`](docs/test/TDD.md) |
 | 規範版本與發布證據 | [`STANDARDS_VERSION.md`](STANDARDS_VERSION.md) |
 | 變更紀錄 | [`CHANGELOG.md`](CHANGELOG.md) |

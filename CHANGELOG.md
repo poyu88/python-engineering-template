@@ -4,6 +4,36 @@
 
 > 文件規範字串仍為 `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）維持發布基準。下列為 master 後續治理文件合併追溯，**不得**冒充已打新 Tag／Release。
 
+### Temp 任務目錄／產物命名規範（Backup Policy §3；文件修訂）
+
+- 分支：`docs/temp-artifact-naming-convention`；Base＝已驗收 master `2c2175396930ca07bf8a38fbd3da7a706fb64979`。
+- 內容：擴充 [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) **§3**（任務目錄 `YYYYMMDD_任務識別_任務名稱`、檔案扁平命名、子資料夾原則、Temp README 導覽、歷史相容）；Workflow／AGENTS／README 僅加必要引用；同步本檔與 [`STANDARDS_VERSION.md`](STANDARDS_VERSION.md) 之 PR #11／Owner Final Closeout 追溯。
+- Owner 補充裁決：README 於適當時機與實際進度／待辦／基準／接續位置保持一致；階段性結案、永久封存及 Temp 清理時避免明顯過時狀態；不另建 README 專用流程、不強制固定頻率，亦不為個別狀態變更反覆建立 Closeout PR（已納入 [`AGENTS.md`](AGENTS.md)／README §8）。
+- **生效條件**：自本文件變更**正式合併**進入預設分支後生效；適用合併後**新增**工程產物；歷史目錄不強制遷移。
+- **不**提高 `STANDARDS_VERSION`；**不是**新版 Tag／Release；**不**放寬 §7.3、Independent CR 獨立性或角色權限。
+- 本節於合併後成為歷史追溯；文件 Commit 自身 SHA **不**預填於此。
+
+### Owner Final Closeout — 永久封存／INDEX／抽樣復原／Temp 清理（2026-12-14）
+
+- 依據：Owner 最終驗收報告（Implementation **未**存取私人 Backup、**未**重跑封存驗收）。
+- 基準：已驗收 master `2c2175396930ca07bf8a38fbd3da7a706fb64979`；master CI Run [`49282126799`](https://github.com/poyu88/python-engineering-template/actions/runs/49282126799) SUCCESS。
+- B01～B03：**CLOSED**；B04／B05：母版本身 **N/A**（產品 P8a 要求不變）；B06～B09：**PASS**。
+- 永久封存：**338** 檔（225 新增、113 去重）；私人 `BACKUP_INDEX`：**已更新**。
+- 實際抽樣復原：**13／13 PASS**（抽樣；**非**全量復原）。
+- B10：**PARTIAL PASS**（6／8 目錄完整清理；兩處 `.pytest_cache` **PENDING**）。
+- B11：**PASS WITH NOTES／CLOSED**；B12：待另行授權。
+- 額外建立之 Owner 專用 venv：**已移除**。
+- NOTE-ICR-02、VP-002-D／003、既有 Findings、DEFERRED：維持原裁決。
+
+### PR #11 — PR #10 Closeout 文件追溯（2026-12-14）
+
+- PR [#11](https://github.com/poyu88/python-engineering-template/pull/11) **MERGED**（merge commit）。
+- Closeout 文件 Commit：`3224fa8…`（README／CHANGELOG／STANDARDS_VERSION 等同步 PR #10 追溯）。
+- Merge Commit：`2c2175396930ca07bf8a38fbd3da7a706fb64979`。
+- master CI Run [`49282126799`](https://github.com/poyu88/python-engineering-template/actions/runs/49282126799) SUCCESS（`headSha`＝Merge）。
+- 正式 Tag／Release：仍為 **`v1.2.0`**（peeled `0d85473…`）；本項**不是**新版 Release。
+- 永久封存／清理結果見上一節 Owner Final Closeout（Merge 當下若仍標 PENDING，以 Owner 後續 Acceptance 為準，不覆寫歷史敘事）。
+
 ### PR #10 — CI Actions 完整 Commit SHA pin（2026-12-14）
 
 - PR [#10](https://github.com/poyu88/python-engineering-template/pull/10) **MERGED**（merge commit；非 squash／rebase）。

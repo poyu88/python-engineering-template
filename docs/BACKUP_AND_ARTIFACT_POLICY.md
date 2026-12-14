@@ -36,8 +36,88 @@
 
 ## 3. 命名與索引
 
-- 子目錄建議：`YYYYMMDD_phase_action`。
-- 既有歷史目錄**不強制改名**（避免路徑失效）；以 `BACKUP_INDEX.md` 記錄別名與對照。
+本節為**專案 Temp 工作區**之通用任務目錄／工程產物命名與導覽權威（精簡）。
+流程／角色／隔離仍以 [`DEVELOPMENT_WORKFLOW.md`](DEVELOPMENT_WORKFLOW.md) 為準；清理仍以本檔 **§7** 為準。
+**不得**另建第二套永久索引、自動分類服務或自訂管理工具。
+**不得**於通用規範硬編碼個別產品、Windows 帳號、私人絕對路徑、特定 IDE 或產品任務編號。
+
+### 3.1 任務目錄
+
+專案 Temp 工作區下，**後續新增**工程任務目錄統一採用：
+
+```text
+YYYYMMDD_任務識別_任務名稱
+```
+
+1. **日期**：任務實際開始日期（`YYYYMMDD`）。
+2. **任務識別**：沿用各專案既有制度；**不**新增強制編號制度。
+3. **集中原則**：同一任務之需求、實作、TDD、Regression、Independent CR、UAT、Acceptance、Closeout 及封存移交資料，原則上集中於同一任務目錄。
+4. **跨日／多階段**：維持原任務識別與目錄；**不得**因日期或工程階段改變而另建平行任務目錄。
+5. **獨立性不削弱**：本命名規範**不得**降低既有 Independent CR 獨立性、環境隔離及角色權限要求。
+
+歷史建議型式 `YYYYMMDD_phase_action` 僅適用既有目錄辨識；**新開任務**改採本節 `YYYYMMDD_任務識別_任務名稱`。
+
+### 3.2 檔案命名與扁平化
+
+任務目錄內原則上採**單層**結構。一般工程產物命名：
+
+```text
+YYYYMMDD_序號或階段_文件用途.副檔名
+```
+
+1. **日期**：該檔**實際產出日期**（跨日任務仍留在原任務目錄時，新增檔案日期取產出日，**不是**任務開始日）。
+2. **序號或階段**：可用流水號；多階段任務可使用 `S01`、`S02` 等識別，必要時附 PR、Candidate SHA、Reviewed SHA 或版本資訊。
+3. **固定檔名例外**：`README.md`、Manifest、Evidence Index、SHA-256 清單，以及工具契約要求之固定檔名，可維持原始名稱。
+4. **版本保留**：同名或不同版本證據須保留歷史，**禁止覆寫**。
+5. **扁平化界限**：單層檔名便於導覽與移交；**不得**因此合併 Independent CR 工作區、削弱隔離，或改變角色權限。
+6. **示例（非強制模板）**：下列僅說明扁平命名；**不**強制檔案數量、固定序號或全部階段皆齊。
+
+```text
+YYYYMMDD_TASK_工程任務/
+├── README.md
+├── YYYYMMDD_01_Requirements.md
+├── YYYYMMDD_02_Owner_Decision.md
+├── YYYYMMDD_03_Implementation.md
+├── YYYYMMDD_04_TDD_RED.txt
+├── YYYYMMDD_05_TDD_GREEN.txt
+├── YYYYMMDD_06_Regression.txt
+├── YYYYMMDD_07_Independent_CR.md
+├── YYYYMMDD_08_UAT.md
+├── YYYYMMDD_09_Final_Acceptance.md
+├── YYYYMMDD_10_Merge_CI.json
+├── YYYYMMDD_11_Closeout.md
+├── YYYYMMDD_12_Archive_Handoff.md
+├── EVIDENCE_INDEX.md
+└── SHA256SUMS.txt
+```
+
+### 3.3 子資料夾使用原則
+
+1. 能以檔名辨識用途者，**不**增加目錄層級。
+2. **不得**為各工程階段強制建立子資料夾。
+3. 僅於實際需要時建立，例如：Git Worktree／Clean Clone、獨立 venv 或隔離執行環境、大量測試產物、必須保留原始結構的證據包，或其他有實際結構需求的工程產物。
+4. **可重用執行環境**與一般工程文件應明確區分。
+5. **不**建立無用途空目錄。
+6. 本規範**不得**迫使 Agent 重建既有安全且適用的環境。
+
+### 3.4 Temp 根目錄 README 導覽
+
+1. 專案 Temp 工作區根目錄以 `README.md` 提供任務導覽。
+2. 個別任務必要時可建立 `README.md`，記錄任務及階段、重要文件、PR／SHA、工程狀態、封存狀態及後續接續位置。
+3. README **僅為導覽**，不取代私人 `BACKUP_INDEX`、Evidence Index 或正式驗收證據。
+4. **不**建立第二套永久索引。
+
+### 3.5 歷史相容性
+
+1. 本節於正式合併後，適用於**後續新增**工程產物。
+2. 既有歷史目錄**不強制**改名、搬移或重新分類（避免路徑失效）。
+3. 若未來需要整理，須另依 Owner 授權，核對原始路徑、引用、`BACKUP_INDEX`、SHA-256 Manifest、Canonical Evidence、Git Worktree、venv 路徑依賴及重用需求。
+4. **不得**拆散既有完整性證據包。
+5. 既有永久封存、去重、§7.3 清理八項條件及角色權限**維持不變**。
+
+### 3.6 索引（BACKUP_INDEX）
+
+- 既有歷史目錄以私人 `BACKUP_INDEX.md` 記錄別名與對照。
 - 每專案維護唯一 `BACKUP_INDEX.md`（Backup ID、Evidence ID、原路徑、Canonical 路徑、SHA、Retention、清理候選／TMP ID）。
 - Evidence ID 沿用既有制度；不平行發明第二套。
 - Temp 環境宜在 INDEX 登錄（TMP-*）：用途、對應任務、對應 Backup 證據、Retention=`temp`。

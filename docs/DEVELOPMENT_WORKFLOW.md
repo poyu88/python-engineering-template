@@ -14,7 +14,7 @@ Phase 3 Independent CR：**FAIL**（自訂 Quality Gate 已移出 v1.0 發布範
 | `docs/VERIFICATION_PENDING.md` | 持久化待驗證事項與後續增補／重驗條件 |
 | `docs/ENGINEERING_BACKLOG.md` | DEFERRED／EXPERIMENTAL 技術債 |
 | `docs/KNOWN_LIMITATIONS.md` | 已知限制 |
-| `docs/BACKUP_AND_ARTIFACT_POLICY.md` | 永久備份／暫存產物分類與 INDEX；**Temp Lifecycle 方案 B（§7 唯一權威）** |
+| `docs/BACKUP_AND_ARTIFACT_POLICY.md` | 永久備份／暫存產物分類與 INDEX；**Temp 任務目錄／產物命名（§3）**；**Temp Lifecycle 方案 B（§7 唯一權威）** |
 | `docs/prd/PRD.md` | 產品需求（專案填寫） |
 | `docs/spec/SPEC.md` | 技術規格（專案填寫） |
 | `docs/test/TDD.md` | TDD 方法 |
@@ -193,6 +193,7 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 
 任務規劃宜以**具獨立交付價值、可獨立驗收**的範圍拆分；完成必要驗收後**適時 Closeout**，再依 Backup Policy 辦理證據封存與（由 Owner／Owner Archive Agent 執行之）§7 Temp 清理。
 **禁止**為釋放硬碟而提前宣告 CLOSED；**不**強制固定每日／每週 Closeout 次數。
+授權 Temp 工作區之**任務目錄／工程產物命名與扁平化**見 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md) **§3**（本檔不重抄正文）。
 
 ### 2.12 Owner Final Acceptance、Merge、Closeout 與封存分界
 
@@ -205,6 +206,7 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 | Temp 清理 | §7.3 全滿足後由 Owner／Owner Archive Agent 清理 | 不代表歷史 Temp 已授權清理 |
 
 Closeout **必須**明確記錄永久封存及暫存清理狀態。尚未完成者應標工程四態之 **`PENDING`**（或等價待辦記述），**不得**以 `PASS` 或 `N/A` 掩蓋待辦。
+根目錄 README 導覽宜於適當時機與實際進度／待辦／基準一致（含封存與 Temp 清理後避免明顯過時狀態）；細節見 [`AGENTS.md`](../AGENTS.md)（**不**另建 README 專用流程，**不**為個別狀態變更反覆開 Closeout PR）。
 
 封存可提前或 Merge 後集中。未完成封存時相關 Temp **禁止**清理。
 
