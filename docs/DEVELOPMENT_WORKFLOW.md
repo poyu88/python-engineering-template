@@ -85,6 +85,13 @@ PRD / SPEC
 
 **最終決策權不得由任何 Agent 代行。**
 
+#### 執行帳號與 Git 操作分工（精簡）
+
+1. **開發帳號**（Owner 指定之日常開發身分）：在任務授權下執行一般開發、本機 Commit、Push、遠端分支、PR、CI 觀察、Independent CR，以及經 Owner 明確授權之 Merge。
+2. **不得**僅因變更 `.github/workflows` 或其他 CI／Hook 設定檔，就要求切換至 Owner 管理帳號或改由管理帳號代為 Push／開 PR。
+3. **Owner 管理帳號**主要用於：永久封存、私人 `BACKUP_INDEX`、復原驗證、Temp 清理，以及確實需要較高 NTFS／系統權限之操作（可由 Owner 本人或 Owner Archive Agent 於可信環境執行）。
+4. **憑證分界**：允許使用 **Owner 核發、限定於指定開發身分與授權 Git 操作**之開發憑證（[`SECURITY_POLICY.md`](SECURITY_POLICY.md) §3.3 Owner 裁決 2026-12-14 第 1 點）；**禁止** Agent 擅自取得、自製或擴大個人／高權限 Token（REQ-C2）；COND-C5 廣域／第二套制度仍 DEFERRED（同節第 2 點）。
+
 ---
 
 ## 2. 各階段要求
@@ -102,7 +109,8 @@ PRD / SPEC
 - Commit：`add|fix|restruct|test|doc`＋繁中（`commit-rule.mdc`）。
 - Agent 僅在明確授權時 Commit；不得自行 Push／PR／Merge。
 - **禁止 Force Push（無例外）**。
-- 不得擅自使用個人 Token 或擴大寫入權限。
+- 不得擅自使用**個人** Token，或擅自擴大寫入權限。Owner 核發之開發憑證、於指定開發帳號執行已授權之 Push／PR／Merge，**不**視為「擅自使用個人 Token」。
+- Workflow／CI YAML 變更之 Push／PR：仍由**開發帳號**在授權下執行；**不**因此改走 Owner 管理帳號。
 
 ### 2.6 GitHub Actions CI
 
@@ -222,7 +230,7 @@ Closeout **必須**明確記錄永久封存及暫存清理狀態。尚未完成�
 | Push | **禁止** | 使用者明確要求（仍不得 Force） |
 | Force Push／改寫遠端 Git 歷史 | **禁止** | **無例外** |
 | PR／Merge | **禁止** | 使用者明確要求 |
-| 個人 Token／擴大寫入 | **禁止** | 無例外 |
+| 擅自使用個人 Token／擅自擴大寫入 | **禁止** | 無例外（≠ 禁止使用 Owner 核發之開發憑證於已授權 Git 操作） |
 | 啟動 DEFERRED Backlog | **禁止** | Owner 明確授權 |
 | 讀寫正式／敏感生產資料 | **禁止** | 使用者明確本機驗收指示 |
 | 自行建立 Git Tag／冒充 Independent CR | **禁止** | Owner 明確授權（CR 另指派） |
@@ -234,9 +242,9 @@ Closeout **必須**明確記錄永久封存及暫存清理狀態。尚未完成�
 
 共通資安要求（資料分類、機密與憑證、安全程式設計、可信正式執行、事件處理）見 [`SECURITY_POLICY.md`](SECURITY_POLICY.md)。
 
-本節「個人 Token／擴大寫入｜禁止｜無例外」維持有效。**專案限定憑證例外**維持 **DEFERRED**（見該政策 COND-C5）；裁決開放前不得自行解釋為允許。
+本節「擅自使用個人 Token／擅自擴大寫入｜禁止｜無例外」維持有效。Owner 核發開發憑證於開發帳號執行已授權 Git，依 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) §3.3 **Owner 裁決（2026-12-14）**第 1 點（已開放窄範圍）；COND-C5 **其餘廣域／第二套制度**仍 **DEFERRED**（同節第 2 點）。不得以更名規避 DEFERRED；不得將 DEFERRED 解釋為禁止已核發開發憑證之授權 Push／PR／Merge。
 
-技術能力（環境上做得到）**不等於**任務授權；禁止繞過權限。正式／準正式執行須同時具備適用驗收，以及防止未授權修改之凍結／隔離條件（見該政策 REQ-P8／P8a）。資安事件**不得**擴大 Agent 權限。
+技術能力（環境上做得到）**不等於**任務授權；禁止繞過權限（含未授權切換管理帳號、另開高權限 Token）。正式／準正式執行須同時具備適用驗收，以及防止未授權修改之凍結／隔離條件（見該政策 REQ-P8／P8a）。資安事件**不得**擴大 Agent 權限。
 
 ---
 
