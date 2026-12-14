@@ -4,26 +4,50 @@
 
 > 文件規範字串仍為 `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）維持發布基準。下列為 master 後續治理文件合併追溯，**不得**冒充已打新 Tag／Release。
 
-### Temp 任務目錄／產物命名規範（Backup Policy §3；文件修訂）
+### PR #15 — NOTE-ICR-02 文件 CLOSED（2026-12-14）
 
-- 分支：`docs/temp-artifact-naming-convention`；Base＝已驗收 master `2c2175396930ca07bf8a38fbd3da7a706fb64979`。
-- 內容：擴充 [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) **§3**（任務目錄 `YYYYMMDD_任務識別_任務名稱`、檔案扁平命名、子資料夾原則、Temp README 導覽、歷史相容）；Workflow／AGENTS／README 僅加必要引用；同步本檔與 [`STANDARDS_VERSION.md`](STANDARDS_VERSION.md) 之 PR #11／Owner Final Closeout 追溯。
-- Owner 補充裁決：README 於適當時機與實際進度／待辦／基準／接續位置保持一致；階段性結案、永久封存及 Temp 清理時避免明顯過時狀態；不另建 README 專用流程、不強制固定頻率，亦不為個別狀態變更反覆建立 Closeout PR（已納入 [`AGENTS.md`](AGENTS.md)／README §8）。
-- **生效條件**：自本文件變更**正式合併**進入預設分支後生效；適用合併後**新增**工程產物；歷史目錄不強制遷移。
-- **不**提高 `STANDARDS_VERSION`；**不是**新版 Tag／Release；**不**放寬 §7.3、Independent CR 獨立性或角色權限。
-- 本節於合併後成為歷史追溯；文件 Commit 自身 SHA **不**預填於此。
+- PR [#15](https://github.com/poyu88/python-engineering-template/pull/15) **MERGED**（merge commit）。
+- Accepted Candidate：`00e881bedc8840948375eadde2c53cdbab3a843d`（僅 `README.md`、`docs/KNOWN_LIMITATIONS.md`）。
+- PR CI Run [`49326992072`](https://github.com/poyu88/python-engineering-template/actions/runs/49326992072) SUCCESS。
+- Merge Commit：`85fcb9e42f7d824a2639ab80bc99530dd7cf7dd1`（parents：`db31470…`＋`00e881b…`）。
+- master CI Run [`49327677813`](https://github.com/poyu88/python-engineering-template/actions/runs/49327677813) SUCCESS（`headSha`＝Merge）。
+- NOTE-ICR-02：**CLOSED**（文件同步；Runtime 證據見 PR #14）。
+
+### PR #14 — Actions Runtime／checkout v5.1.0（2026-12-14）
+
+- PR [#14](https://github.com/poyu88/python-engineering-template/pull/14) **MERGED**（merge commit）。
+- 原始 Candidate：`ade139c65789a364a9b8b45d6746a206afaba66a`（保留）；Integration Head：`e845085665769ae12445f8ae84bdb2d885a2a8b0`（merge master into runtime）。
+- 變更：`.github/workflows/pytest.yml` 三處 `actions/checkout` → `@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09`（v5.1.0／Node.js 24）；+3／−3。
+- Independent CR：**PASS WITH NOTES**；Owner Final Acceptance：**APPROVED**。
+- Merge Commit：`db314709588d72caaaba574d8d12f4c6ee6ca44e`（parents：`8df9866…`＋`e845085…`）。
+- master CI Run [`49325439269`](https://github.com/poyu88/python-engineering-template/actions/runs/49325439269) SUCCESS；annotations 0；Node.js 20 deprecation **未再出現**。
+
+### PR #13 — 開發帳號與 Owner 核發憑證分工（2026-12-14）
+
+- PR [#13](https://github.com/poyu88/python-engineering-template/pull/13) **MERGED**（merge commit）。
+- 文件釐清：dev 帳號日常 Git（含 workflow）；Owner 管理封存／INDEX／restore／Temp／高 NTFS；Owner 核發憑證 ≠ 擅自個人 PAT 擴大。
+- Merge Commit：`8df9866db89a68da08b4077fe8102225d519d414`。
+- master CI Run [`49314441736`](https://github.com/poyu88/python-engineering-template/actions/runs/49314441736) SUCCESS。
+
+### PR #12 — Temp 任務目錄／產物命名（Backup Policy §3）（2026-12-14）
+
+- PR [#12](https://github.com/poyu88/python-engineering-template/pull/12) **MERGED**（merge commit）。
+- 內容：擴充 [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) **§3**；Workflow／AGENTS／README 必要引用；Owner README 維護原則。
+- **生效條件**：自正式合併後生效；適用合併後新增產物；歷史目錄不強制遷移。
+- Merge Commit：`0bb512b1199e77a114def5e9bd6b7f62406becc2`。
+- master CI Run [`49302144408`](https://github.com/poyu88/python-engineering-template/actions/runs/49302144408) SUCCESS。
 
 ### Owner Final Closeout — 永久封存／INDEX／抽樣復原／Temp 清理（2026-12-14）
 
 - 依據：Owner 最終驗收報告（Implementation **未**存取私人 Backup、**未**重跑封存驗收）。
-- 基準：已驗收 master `2c2175396930ca07bf8a38fbd3da7a706fb64979`；master CI Run [`49282126799`](https://github.com/poyu88/python-engineering-template/actions/runs/49282126799) SUCCESS。
+- 基準（當時）：已驗收 master `2c2175396930ca07bf8a38fbd3da7a706fb64979`；master CI Run [`49282126799`](https://github.com/poyu88/python-engineering-template/actions/runs/49282126799) SUCCESS。
 - B01～B03：**CLOSED**；B04／B05：母版本身 **N/A**（產品 P8a 要求不變）；B06～B09：**PASS**。
 - 永久封存：**338** 檔（225 新增、113 去重）；私人 `BACKUP_INDEX`：**已更新**。
 - 實際抽樣復原：**13／13 PASS**（抽樣；**非**全量復原）。
 - B10：**PARTIAL PASS**（6／8 目錄完整清理；兩處 `.pytest_cache` **PENDING**）。
 - B11：**PASS WITH NOTES／CLOSED**；B12：待另行授權。
 - 額外建立之 Owner 專用 venv：**已移除**。
-- NOTE-ICR-02、VP-002-D／003、既有 Findings、DEFERRED：維持原裁決。
+- 後續更新：NOTE-ICR-02 經 PR #14／#15 **CLOSED**；VP-002-D／VP-003、既有 Findings、DEFERRED：維持原裁決（VP-003 見後續 Runtime 追加）。
 
 ### PR #11 — PR #10 Closeout 文件追溯（2026-12-14）
 

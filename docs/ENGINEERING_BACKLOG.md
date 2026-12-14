@@ -132,7 +132,7 @@
 | Required Preconditions | Hook stdin/stdout 契約驗證通過 |
 | Future Acceptance | locked 指令可跑且契約不變 |
 | Status | **IMPLEMENTED（小修）／待新一輪 CR VERIFIED** — 2026-11-27 本機 stdin/stdout 契約實測通過 |
-| Owner Decision | Decision 2 = A；CLI 契約證據已歸私人稽核（Evidence ID：`EV-F09-CLI-LOGS`）；Cursor runtime **NOT_RUN** |
+| Owner Decision | Decision 2 = A；CLI 契約證據已歸私人稽核（Evidence ID：`EV-F09-CLI-LOGS`）；Cursor runtime：allow／deny 已有證據；**Runtime fail-open 仍 PENDING**（見 VP-003） |
 
 ---
 

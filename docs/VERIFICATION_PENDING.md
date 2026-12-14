@@ -48,7 +48,7 @@
 |---|---|---|---|---|---|---|
 | VP-001 | 遠端 GitHub Actions CI 實跑結果 | YAML 必要 Job（ruff／mypy／pytest）皆有真實遠端執行證據且 SUCCESS | **PASS** | PR CI 與合併後 master CI 均 success；歷史用語 NOT_RUN 已由實跑取代（見下方 Stage C.6 證據）。**不**因此將 VP-002-D／VP-003 改為 PASS | 見「Stage C.6 — Remote CI 結案證據」 | 無（Remote CI 結案）；Tag／正式發布另授權 |
 | VP-002 | Evidence Manifest 相容性（完整範圍） | 見下方「VP-002 範圍」；**D 層**須有外部／私人消費者契約或 Schema／測資後才可 PASS | PENDING（**僅 D＝VP-002-D**） | 缺可信外部消費者契約／Schema／驗證資料；不得以 A／B／C 或 CI 綠燈推論 D；候選 PR 方案 A **≠** 正式發布／D PASS | `docs/test/evidence_manifest.template.json`；repo 內無 Python／CI 讀取 | 取得消費者清單或契約後重驗；通過前不得刪 `overall`；另授權才改 Manifest |
-| VP-003 | Cursor IDE runtime 下敏感 Hooks 行為 | 在真實 Cursor runtime 重驗 hooks 契約與 fail-open 行為 | PENDING | 既有證據僅 CLI stdin／stdout；runtime 歷史 NOT_RUN；**CI 通過不得**改本項為 PASS | KNOWN_LIMITATIONS／ENG-008；`EV-F09-CLI-LOGS`（若 Owner 提供） | Owner 授權 runtime 實測；不改 hooks 程式字串；結果追加登記 |
+| VP-003 | Cursor IDE runtime 下敏感 Hooks 行為 | 在真實 Cursor runtime 重驗 hooks 契約與 fail-open 行為 | PENDING | **部分進度**：CLI 契約 PASS；Runtime `beforeSubmitPrompt` allow／deny（Owner 2026-12-14）與 Runtime `beforeReadFile` 合成測資 allow／deny（2026-12-15 Read 工具）已有觸發證據。**仍缺**：Runtime fail-open 重現（方案 C 需另授權，或 Owner 風險接受）。**CI 通過不得**改本項為 PASS；非正式 Independent CR | KNOWN_LIMITATIONS／ENG-008；Temp `20261214_vp003_hooks_runtime/`；`20261215_POST-PR15_…/20261215_01_VP003_…` | Owner：裁決 Runtime fail-open（方案 C／風險接受）或 Independent CR；不改 hooks 程式字串 |
 | VP-004 | 治理 1.1 文件 Independent CR 閉環 | 非實作 Agent 之 Independent CR（含 B.2 局部複審）完成且結論可接受 | **PASS** | **僅**表示 Independent CR 閉環完成（B／B.2：PASS WITH NOTES；F-CR-01～06 複審 PASS）。**不**表示 VP-002-D／VP-003 或 Tag／正式發布已完成 | 見下方「Stage B.2 Independent CR 閉環紀錄」；原始報告不得覆寫 | 無（閉環完成）；Tag／正式發布另授權 |
 
 ### VP-002 範圍（至少）
@@ -151,6 +151,24 @@
 | 仍 PENDING | **VP-002-D**、**VP-003**（不變） |
 | Tag／Release | annotated Tag **`v1.2.0`**（Object `65439cee…` → peeled `0d85473…`）；Release https://github.com/poyu88/python-engineering-template/releases/tag/v1.2.0；Closeout CI `47050574954` SUCCESS |
 | Adoption | stock_analysis／trading_report：**尚未授權**；EB-TR-001 維持 DEFERRED |
+
+---
+
+## Stage E — Post PR#15／VP-003 Runtime 追加（2026-12-15；不抹史）
+
+> **來源**：Owner 授權 Post PR#15 Consolidation；Implementation Agent（dev_agent）嘗試。
+> **範圍**：追加 Runtime 證據；**不**改 hooks 程式／Allowlist／ACL；**不**將本節視為 Independent CR PASS。
+
+| 欄位 | 內容 |
+|---|---|
+| 已驗收 master（嘗試基準） | `85fcb9e42f7d824a2639ab80bc99530dd7cf7dd1`；master CI `49327677813` SUCCESS |
+| beforeSubmitPrompt（Runtime） | 既有 Owner 2026-12-14 觀察 × Hooks Log MATCH（clean allow／合成密碼 deny）— 見 `20261214_vp003_hooks_runtime` |
+| beforeReadFile（Runtime；合成測資） | 2026-12-15：Read `…/20261214_vp003_hooks_runtime/clean_readme.txt` → 內容 `TEST-ALLOW-READ`（allow）；Read 同目錄 `.env` → 工具阻擋「無法讀取敏感路徑…」（deny）；Hooks Log 有對應 `beforeReadFile` |
+| Shell 覆蓋缺口 | 維持已知：`Get-Content` 可不經 `beforeReadFile`（控制覆蓋限制 ≠ hook fail-open） |
+| Runtime fail-open | **未執行**（拋棄式方案 C 需另授權；正式 hooks 注入錯誤 **禁止**） |
+| VP-003 | **PENDING**（維持；Runtime allow／deny 證據已補強；fail-open／Independent CR 未完成） |
+| VP-002-D | **PENDING**（維持；暫停追加） |
+| NOTE-ICR-02 | **CLOSED**（PR #14／#15；見 CHANGELOG／README） |
 
 ---
 

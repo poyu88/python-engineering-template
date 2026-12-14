@@ -9,7 +9,7 @@
 | 無完整自動 Anti-gaming | 主要靠 Integrity（POLICY）、成熟工具、Independent CR | ENG-009 |
 | Coverage 範圍 | 強制 branch＋80% 僅針對 `src/app`；**不**覆蓋 hooks 全部執行路徑 | F-05；ENG-005 |
 | Cursor Hooks | **L3 EXPERIMENTAL／ADVISORY**；可 fail-open；非正式安全唯一依據；不宣稱完整路徑／symlink 防護 | F-07, F-08；ENG-007 |
-| Hooks 驗證範圍 | CLI stdin／stdout 契約已獨立驗證；**Cursor IDE runtime = NOT_RUN**；新專案須先 `uv sync`；不需要時可由 Owner 停用 hooks | F-09；ENG-008 |
+| Hooks 驗證範圍 | CLI stdin／stdout 契約已獨立驗證；Cursor IDE runtime：**beforeSubmitPrompt** allow／deny 與 **beforeReadFile** 合成測資 allow／deny 已有觸發證據（見 `VERIFICATION_PENDING` VP-003 追加）；**Runtime fail-open 仍 PENDING**（方案 C 需另授權）；新專案須先 `uv sync`；不需要時可由 Owner 停用 hooks | F-09；ENG-008；VP-003 |
 | Hooks 驗證未完成部分 | `main`／部分邊界、symlink、realpath、`..` 正規化等仍不足 | F-05（hooks 部分）、F-07、F-08 — **非**因移出 gate 而 FIXED |
 | Remote CI | **歷史**：曾為 NOT_RUN，工程層曾為 PENDING。**當前**：以 [`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md) 之 VP-001 為準（已 PASS 者不得寫回「尚未實跑」）。本列僅保留歷史對照，避免與 VP 表漂移 | VP-001 |
 | Python 版本 | 僅驗證 **3.11** | py-env |
