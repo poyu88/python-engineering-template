@@ -36,14 +36,54 @@ PRD / SPEC
     → Git Push
     → Pull Request
     → GitHub Actions CI
-    → Code Review
-    → UAT
+    → Independent Code Review（適用時）
+    → UAT／治理情境驗證（適用時）
+    → Owner Final Acceptance（適用時）
     → Merge
+    → master CI
+    → Closeout 文件
+    → 永久證據封存及 BACKUP_INDEX 核對（可集中／可提前；非每個 PR 強制前置）
+    → Temp 清理（僅 Owner 或 Owner Archive Agent；見 Backup Policy §7）
+    → 清理紀錄保存
 ```
 
-- **本機 pytest 通過 ≠ GitHub CI Success ≠ 人工 UAT 通過**。
+- **本機 pytest 通過 ≠ GitHub CI Success ≠ 人工 UAT 通過 ≠ Independent CR ≠ Owner Final Acceptance**。
 - 本機正式驗收＝成熟工具**逐項**通過（各記 exit code 與工程四態），**無**自訂 Overall PASS 聚合器。
 - 工程驗收四態：`PASS`｜`FAIL`｜`PENDING`｜`N/A`（定義見 Integrity）。
+- **Merge 完成 ≠ Closeout 文件完成 ≠ 永久封存與清理責任全部完成**；三者分列，不得混用。
+- 永久證據封存**不是**所有 PR Merge 的強制前置條件。封存未完成時：如實記錄待辦；保留必要 Temp；不得宣稱封存完成；不得清理相關 Temp；**不**因此否定已完成之 Independent CR、CI 或 Owner Final Acceptance。
+- 允許 Owner 於方便時集中封存及清理多個已完成任務。
+- 正式角色見 **§1.1**；Temp 清理執行者見 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md) §7。
+
+### 1.1 正式角色與責任
+
+本節定義跨專案通用之工程角色。不另建第二套驗收制度；四態、Independent CR、Owner Acceptance、SHA 追溯仍以既有權威為準。
+
+#### Implementation Agent（實作角色）
+
+**負責：** 需求與規格分析；文件／程式實作；TDD、Regression 與必要品質檢查；經授權之 Commit、Push、PR；經 Owner 正式授權之 Merge；Merge 後 master CI 核對；Closeout 文件及工程狀態更新（含永久封存與暫存清理狀態欄，見 §2.12）；將必要工程證據輸出至**授權 Temp 工作區**；提出待清理目錄清單與封存需求說明。
+
+**不得：** 以自我檢查冒充 Independent CR；擅自更新私人 `BACKUP_INDEX` 或寫入私人 Backup Root；執行正式結案後之例行 Temp 清理（移交 Owner／Owner Archive Agent）。
+
+#### Independent CR Agent（獨立審查角色）
+
+**負責：** 獨立 Code Review；依風險選擇隔離環境；必要獨立 Regression；治理情境及適用驗收條件核對；Findings、Notes、剩餘風險及審查結論；完整審查報告與執行證據；Evidence Index、受驗 SHA、環境資訊、必要檔案及 SHA-256 清單；將審查證據輸出至授權 Temp 供移交。
+
+**不得：** 擅自修復 Findings；修改受審 Repository；代替 Owner 作正式驗收裁決；因審查而取得私人 Backup 存取權；執行結案 Temp 清理。
+
+#### Owner Archive Agent（Owner 授權封存與清理角色）
+
+於 Owner 指定之**可信執行環境**啟用，屬既有 Owner 授權下之**執行角色**，**不是**新的工程驗收或決策角色。沿用 Owner 可信執行環境及既有 Backup 權限，不另建立憑證或存取制度。
+
+**負責：** 接收 Implementation／Independent CR 產出之工程證據；核對報告、索引、受驗版本及完整性；使用 Owner 指定之唯一 Backup Root；依 SHA-256 去重與 Canonical Evidence 完成永久封存；逐檔核對來源與目的地 SHA-256；追加／更新私人 `BACKUP_INDEX`；保存 Merge、master CI、Final Acceptance、Closeout 等必要證據；依 Backup Policy §7 核對清理條件並執行符合條件之可重建 Temp 清理；保存清理紀錄及容量觀察。
+
+**不得：** 代替 Owner 作 Final Acceptance、風險接受、正式發布或其他授權裁決；因具較高技術權限即推論已取得所有操作授權；直接執行低權限開發身分可任意修改之未受信任程式、Hooks 或 venv 作為正式封存／清理依據（對齊 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) REQ-P8／P8a）。
+
+#### Owner 本人
+
+**負責：** 工程契約與規格裁決；Final Acceptance；Findings 與剩餘風險裁決；Git 與各階段授權；指定可信執行環境；指定唯一 Temp Root 與 Backup Root；核准延後項目、正式 Release 及下游 Adoption。
+
+**最終決策權不得由任何 Agent 代行。**
 
 ---
 
@@ -85,6 +125,18 @@ Reviewer 未授權不得改碼或 Merge。
 實作 Agent **不得**以自我檢查冒充 Independent CR。
 涉及 I/O、Web、SQL、匯出、路徑、憑證或部署之變更，Reviewer 應對照 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) §6／§3 列出適用 Finding（引用控制 ID）。
 
+### 2.7.1 Independent CR 證據移交
+
+Independent CR 完成後，審查方應於授權 Temp 工作區交付至少：
+
+1. 審查報告（結論、Findings、Notes、剩餘風險）。
+2. Evidence Index（含受驗 SHA、環境、命令摘要）。
+3. 必要原始執行紀錄或可追溯引用。
+4. 檔案清單與各檔 SHA-256。
+5. 待 Owner／Owner Archive Agent 封存之說明（含是否可重建環境）。
+
+移交後，**不得**由 Implementation／Independent CR Agent 自行刪除該 Temp 中待封存證據。封存與清理見 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md)。
+
 ### 2.8 UAT
 
 pytest 全綠不能取代 UAT。隔離：`output/uat_<主題>/`、`data/uat/<主題>/`；禁止寫正式資料路徑。
@@ -97,7 +149,7 @@ UAT 個別項目結果使用工程四態；整體結論欄位語意見 UAT 範�
 
 ### 2.10 風險導向獨立驗收環境（Isolated Verification）
 
-依**風險**選擇隔離程度；**不**預設一律 Full Clean Clone。  
+依**風險**選擇隔離程度；**不**預設一律 Full Clean Clone。
 UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/UAT_TEMPLATE.md)；TDD 測資見 [`test/TDD.md`](test/TDD.md)；Temp／Backup／清理權威見 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md)（含 **§7 方案 B**；本檔不重寫清理正文）。
 
 | 驗證目的 | 建議隔離 | 必要內容 | 明確限制 |
@@ -113,34 +165,48 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 
 共通強制：
 
-- Worktree／Clean Clone／Temp **≠** OS 安全沙箱。  
-- **禁止**未授權讀寫正式／敏感生產資料庫或正式資料路徑；**禁止**未授權對正式 DB 執行 Migration。  
-- 驗收前檢查：外部路徑、環境變數、私人測資、獨立 venv、DB／產出路徑是否隔離。  
-- 空間成本主要常在 `.venv`：優先用共用 uv Cache＋驗後依 Backup Policy §7 清理 Temp；**不得**為省少量原始碼而降低正式 CR／UAT 範圍或獨立性，或增加無益複雜度。  
-- 邏輯目錄大小加總（尤 hardlink）**≠** 可釋放實際磁碟空間（見 Backup Policy §7.4）。  
-- 缺環境或權限 → 相關項 **`PENDING`**（[`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md)）；不停止其他可完成工作。  
+- Worktree／Clean Clone／Temp **≠** OS 安全沙箱。
+- **禁止**未授權讀寫正式／敏感生產資料庫或正式資料路徑；**禁止**未授權對正式 DB 執行 Migration。
+- 驗收前檢查：外部路徑、環境變數、私人測資、獨立 venv、DB／產出路徑是否隔離。
+- 空間成本主要常在 `.venv`：優先用共用 uv Cache＋驗後依 Backup Policy §7 清理 Temp；**不得**為省少量原始碼而降低正式 CR／UAT 範圍或獨立性，或增加無益複雜度。
+- 邏輯目錄大小加總（尤 hardlink）**≠** 可釋放實際磁碟空間（見 Backup Policy §7.4）。
+- 缺環境或權限 → 相關項 **`PENDING`**（[`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md)）；不停止其他可完成工作。
 - 局部驗證 **不得**冒充完整 Regression、Independent CR 或正式 UAT。
 
 ### 2.11 任務現況摘要、版本識別與文件同步
 
 跨任務共通規則（通用治理；不含產品業務內容）：
 
-1. **現況摘要一致性**：任務／TDD／CR 現況摘要須反映**最新已驗證**之工程狀態（含通過數、覆蓋率、任務狀態、是否已 Commit／Push／PR）。過時摘要不得假裝為當前狀態。  
-2. **歷史證據保留**：RED／FAIL／CR／UAT／修復紀錄採**追加**；不得以最新 PASS 覆寫或刪除歷史 FAIL／證據列。  
-3. **階段同步**：授權完成 Commit、Push、PR、Merge 時，應同步相關任務與驗收文件；缺同步則文件層標不一致並於報告中明示。  
-4. **版本識別（用語）**｜適用時點：  
-   - **Implementation SHA**：實作（含必要修復）已落地之 Commit。  
-   - **Reviewed SHA**：Independent CR／Owner 明確指定之受審 Commit。  
-   - **Candidate HEAD**／**Candidate SHA**：準備送審／開 PR／正式驗收之分支 tip（可含後續文件 Closeout tip；須與受驗產品 Candidate 區分）。  
-   - **CI Head SHA**：遠端 CI 實際建置之 `headSha`（須與 Candidate／PR Head 核對）。  
-   - **Merge SHA**：合併進預設分支後之 Merge Commit。  
-   - **Final master／Closeout SHA**（適用時）：Closeout 文件同步後之 master tip（≠ 自動等於受驗產品 Candidate）。  
-5. **正式驗收追溯**：Independent CR／UAT／產品驗收證據須能指向實際受驗版本（通常為 Candidate／Reviewed／CI Head）；本機通過或 Development CR **≠** 上述正式驗收完成。不得將不同 Candidate 的驗證結果混用。  
-6. **避免自指循環**：文件**不得**要求在「即將建立的同一 Commit」內容中預填該 Commit 自身 SHA。可先記錄既有 Implementation／Reviewed SHA；Candidate／Closeout SHA 於 Commit 完成後以 PR、後續附記或報告登錄。  
+1. **現況摘要一致性**：任務／TDD／CR 現況摘要須反映**最新已驗證**之工程狀態（含通過數、覆蓋率、任務狀態、是否已 Commit／Push／PR）。過時摘要不得假裝為當前狀態。
+2. **歷史證據保留**：RED／FAIL／CR／UAT／修復紀錄採**追加**；不得以最新 PASS 覆寫或刪除歷史 FAIL／證據列。
+3. **階段同步**：授權完成 Commit、Push、PR、Merge 時，應同步相關任務與驗收文件；缺同步則文件層標不一致並於報告中明示。
+4. **版本識別（用語）**｜適用時點：
+   - **Implementation SHA**：實作（含必要修復）已落地之 Commit。
+   - **Reviewed SHA**：Independent CR／Owner 明確指定之受審 Commit。
+   - **Candidate HEAD**／**Candidate SHA**：準備送審／開 PR／正式驗收之分支 tip（可含後續文件 Closeout tip；須與受驗產品 Candidate 區分）。
+   - **CI Head SHA**：遠端 CI 實際建置之 `headSha`（須與 Candidate／PR Head 核對）。
+   - **Merge SHA**：合併進預設分支後之 Merge Commit。
+   - **Final master／Closeout SHA**（適用時）：Closeout 文件同步後之 master tip（≠ 自動等於受驗產品 Candidate）。
+5. **正式驗收追溯**：Independent CR／UAT／產品驗收證據須能指向實際受驗版本（通常為 Candidate／Reviewed／CI Head）；本機通過或 Development CR **≠** 上述正式驗收完成。不得將不同 Candidate 的驗證結果混用。
+6. **避免自指循環**：文件**不得**要求在「即將建立的同一 Commit」內容中預填該 Commit 自身 SHA。可先記錄既有 Implementation／Reviewed SHA；Candidate／Closeout SHA 於 Commit 完成後以 PR、後續附記或報告登錄。
 7. **文件-only tip**：相對已受驗產品 Candidate 之 diff 應可證明僅含授權文件／追溯差異；不得夾帶未審查產品變更。
 
-任務規劃宜以**具獨立交付價值、可獨立驗收**的範圍拆分；完成必要驗收後**適時 Closeout**，再依 Backup Policy §7 清理可重建 Temp。  
+任務規劃宜以**具獨立交付價值、可獨立驗收**的範圍拆分；完成必要驗收後**適時 Closeout**，再依 Backup Policy 辦理證據封存與（由 Owner／Owner Archive Agent 執行之）§7 Temp 清理。
 **禁止**為釋放硬碟而提前宣告 CLOSED；**不**強制固定每日／每週 Closeout 次數。
+
+### 2.12 Owner Final Acceptance、Merge、Closeout 與封存分界
+
+| 階段 | 完成意義 | 不代表 |
+|---|---|---|
+| Owner Final Acceptance | Owner 接受候選進入合併／發布路徑（依任務契約） | 不代表已封存或已清 Temp |
+| Merge | 變更進入預設分支 | 不代表 Closeout 文件或封存完成 |
+| Closeout 文件 | 工程狀態／文件已同步到結案點 | 不代表永久封存或 Temp 已清 |
+| 永久封存＋INDEX 核對 | 必要證據在唯一 Backup Root 且 INDEX 一致 | 不代表 Temp 已清；完整性核對 ≠ 復原驗證 |
+| Temp 清理 | §7.3 全滿足後由 Owner／Owner Archive Agent 清理 | 不代表歷史 Temp 已授權清理 |
+
+Closeout **必須**明確記錄永久封存及暫存清理狀態。尚未完成者應標工程四態之 **`PENDING`**（或等價待辦記述），**不得**以 `PASS` 或 `N/A` 掩蓋待辦。
+
+封存可提前或 Merge 後集中。未完成封存時相關 Temp **禁止**清理。
 
 ---
 
@@ -158,8 +224,9 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 | 啟動 DEFERRED Backlog | **禁止** | Owner 明確授權 |
 | 讀寫正式／敏感生產資料 | **禁止** | 使用者明確本機驗收指示 |
 | 自行建立 Git Tag／冒充 Independent CR | **禁止** | Owner 明確授權（CR 另指派） |
-| 例行清理可重建 Temp | **禁止**（預設） | 僅當 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md) §7 條件**全部**滿足（方案 B 預授權） |
-| 清理 Backup／歷史 Temp／他專案 | **禁止** | Owner 明示授權（歷史 Temp 須清單授權） |
+| 例行清理可重建 Temp（結案／方案 B） | **禁止**（Implementation／Independent CR Agent） | 僅 **Owner** 或 Owner 明確指定之 **Owner Archive Agent**，且 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md) §7.3 **全部**滿足 |
+| 清理 Backup／歷史 Temp／他專案 | **禁止** | Owner 明示授權（歷史 Temp 須 §7.5 清單授權） |
+| 寫入私人 Backup Root／更新私人 BACKUP_INDEX | **禁止**（Implementation／Independent CR） | Owner 或 Owner Archive Agent（任務授權範圍內） |
 
 ### 3.1 資安政策
 
@@ -192,7 +259,7 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 7. [ ] `TDD_STATUS.md` 已更新真實結果
 8. [ ] 無法完成的驗證已寫入 `VERIFICATION_PENDING.md`
 9. [ ] 使用者授權後才 Commit／Push／PR／Merge
-10. [ ] **Temp Cleanup**（Closeout／Completion 適用時）：已依 Backup Policy §7 完成例行清理，或標 **`N/A`** 並說明原因（例如任務未 CLOSED、證據未封存、非本輪自建 Temp）
+10. [ ] **證據移交／清理清單**（Closeout 適用時）：已將必要證據輸出至授權 Temp；已列出待清理路徑、用途、可否重建、對應 SHA 與尚未完成事項；Closeout 已記錄永久封存與暫存清理狀態（未完成者不得以 `PASS`／`N/A` 掩蓋）；**未**自行執行結案 Temp 清理（清理由 Owner／Owner Archive Agent 依 Backup Policy §7 辦理）
 11. [ ] 已對照 [`SECURITY_POLICY.md`](SECURITY_POLICY.md)：無機密入庫；適用威脅面已在測試或 Code Review 覆蓋，或已依四態如實記錄（未授權掃描不得充當通過）
 
 ---
