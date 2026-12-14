@@ -15,6 +15,7 @@
 | 待驗證事項登記 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) |
 | 技術債／成熟度 | [`docs/ENGINEERING_BACKLOG.md`](docs/ENGINEERING_BACKLOG.md)、[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) |
 | 備份／產物分類／暫存環境的管理與清理方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md)（§7 唯一權威） |
+| 資安政策（機密／憑證／威脅類別／事件） | [`docs/SECURITY_POLICY.md`](docs/SECURITY_POLICY.md) |
 | 風險導向隔離／文件與 SHA 追溯 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §2.10／§2.11 |
 | 產品需求 | [`docs/prd/PRD.md`](docs/prd/PRD.md) |
 | 技術契約 | [`docs/spec/SPEC.md`](docs/spec/SPEC.md) |

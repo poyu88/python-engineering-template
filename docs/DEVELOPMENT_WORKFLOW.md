@@ -83,11 +83,13 @@ PRD / SPEC
 Finding 欄位：Finding ID、Severity、File、Line、Evidence、Violated Rule、Risk、Required Fix、Verification Method。
 Reviewer 未授權不得改碼或 Merge。
 實作 Agent **不得**以自我檢查冒充 Independent CR。
+涉及 I/O、Web、SQL、匯出、路徑、憑證或部署之變更，Reviewer 應對照 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) §6／§3 列出適用 Finding（引用控制 ID）。
 
 ### 2.8 UAT
 
 pytest 全綠不能取代 UAT。隔離：`output/uat_<主題>/`、`data/uat/<主題>/`；禁止寫正式資料路徑。
 UAT 個別項目結果使用工程四態；整體結論欄位語意見 UAT 範本（不得與工程四態混用為 Overall 聚合器）。
+凡涉及資料、登入、匯入匯出、本機／遠端服務者，UAT 清單應對照 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) 含適用資安列（見 `test/templates/UAT_TEMPLATE.md`）。
 
 ### 2.9 Merge
 
@@ -159,6 +161,14 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 | 例行清理可重建 Temp | **禁止**（預設） | 僅當 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md) §7 條件**全部**滿足（方案 B 預授權） |
 | 清理 Backup／歷史 Temp／他專案 | **禁止** | Owner 明示授權（歷史 Temp 須清單授權） |
 
+### 3.1 資安政策
+
+共通資安要求（資料分類、機密與憑證、安全程式設計、可信正式執行、事件處理）見 [`SECURITY_POLICY.md`](SECURITY_POLICY.md)。
+
+本節「個人 Token／擴大寫入｜禁止｜無例外」維持有效。**專案限定憑證例外**維持 **DEFERRED**（見該政策 COND-C5）；裁決開放前不得自行解釋為允許。
+
+技術能力（環境上做得到）**不等於**任務授權；禁止繞過權限。正式／準正式執行須同時具備適用驗收，以及防止未授權修改之凍結／隔離條件（見該政策 REQ-P8／P8a）。資安事件**不得**擴大 Agent 權限。
+
 ---
 
 ## 4. 三種「通過」的定義
@@ -183,10 +193,11 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 8. [ ] 無法完成的驗證已寫入 `VERIFICATION_PENDING.md`
 9. [ ] 使用者授權後才 Commit／Push／PR／Merge
 10. [ ] **Temp Cleanup**（Closeout／Completion 適用時）：已依 Backup Policy §7 完成例行清理，或標 **`N/A`** 並說明原因（例如任務未 CLOSED、證據未封存、非本輪自建 Temp）
+11. [ ] 已對照 [`SECURITY_POLICY.md`](SECURITY_POLICY.md)：無機密入庫；適用威脅面已在測試或 Code Review 覆蓋，或已依四態如實記錄（未授權掃描不得充當通過）
 
 ---
 
 ## 6. 文件維護
 
 權威不雙重維護。表格與 YAML 衝突時以 YAML 為準並修正本檔。Class C 證據不覆寫史實，僅追加後補。
-工程驗收狀態模型以 [`AGENT_INTEGRITY.md`](AGENT_INTEGRITY.md) 為準；待驗證清單以 [`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md) 為準。
+工程驗收狀態模型以 [`AGENT_INTEGRITY.md`](AGENT_INTEGRITY.md) 為準；待驗證清單以 [`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md) 為準；資安政策以 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) 為準。

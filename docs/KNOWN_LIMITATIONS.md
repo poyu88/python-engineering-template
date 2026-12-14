@@ -11,7 +11,7 @@
 | Cursor Hooks | **L3 EXPERIMENTAL／ADVISORY**；可 fail-open；非正式安全唯一依據；不宣稱完整路徑／symlink 防護 | F-07, F-08；ENG-007 |
 | Hooks 驗證範圍 | CLI stdin／stdout 契約已獨立驗證；**Cursor IDE runtime = NOT_RUN**；新專案須先 `uv sync`；不需要時可由 Owner 停用 hooks | F-09；ENG-008 |
 | Hooks 驗證未完成部分 | `main`／部分邊界、symlink、realpath、`..` 正規化等仍不足 | F-05（hooks 部分）、F-07、F-08 — **非**因移出 gate 而 FIXED |
-| Remote CI | 尚未對遠端 Actions 實跑 | 歷史用語 **NOT_RUN**；工程驗收層歸 **PENDING**（`VERIFICATION_PENDING` VP-001） |
+| Remote CI | **歷史**：曾為 NOT_RUN，工程層曾為 PENDING。**當前**：以 [`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md) 之 VP-001 為準（已 PASS 者不得寫回「尚未實跑」）。本列僅保留歷史對照，避免與 VP 表漂移 | VP-001 |
 | Python 版本 | 僅驗證 **3.11** | py-env |
 | Mutation framework | 未安裝；in-repo 說明性測試 ≠ mutation | F-06；ENG-006 |
 | Phase 3 CR | 結論 **FAIL**；報告與證據不得改寫為 PASS | Evidence ID：`EV-P3-CR-FAIL`（私人稽核） |
@@ -24,7 +24,7 @@
 
 | Level | 名稱 | 本版 |
 |---|---|---|
-| L1 | ENFORCED | Ruff／format／Mypy／pytest／cov；CI YAML（遠端執行仍為歷史 NOT_RUN／工程 PENDING） |
+| L1 | ENFORCED | Ruff／format／Mypy／pytest／cov；CI YAML（遠端實跑狀態以 `VERIFICATION_PENDING.md` VP-001 為準；歷史 NOT_RUN 用語不抹除） |
 | L2 | POLICY | TDD、PRD／SPEC、Commit、Integrity 四態、Pending 登記、UAT／CR、權限、風險隔離 |
 | L3 | EXPERIMENTAL | Sensitive hooks（輔助；原生 detection_status 非工程四態） |
 | L4 | DEFERRED | 自訂 gate、狀態聚合、自動 anti-gaming、mutation framework |
