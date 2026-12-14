@@ -86,7 +86,7 @@
 ### 3.1 必要禁令
 
 - **REQ-C1**：密鑰、Token、密碼、憑證檔**不得**提交 Git（對齊 `spec/SPEC.md` §5、`.gitignore` 之 `.env` 規則）。
-- **REQ-C2**：**禁止**擅自使用**個人** Token，或擴大寫入權限（`DEVELOPMENT_WORKFLOW.md` §2.3–2.5、§3；**現行無例外**）。
+- **REQ-C2**：**禁止**擅自使用**個人** Token，或**擅自**擴大寫入權限（`DEVELOPMENT_WORKFLOW.md` §2.3–2.5、§3；**現行無例外**）。本項**不禁止**使用 **Owner 核發、限定於指定開發身分**、且用途限於當次／任務已授權 Git 操作（Commit／Push／遠端分支／PR／經授權 Merge 等）之開發憑證。
 - **REQ-C3**：Agent **不得**在回報、Log、Commit message、Pull Request 內輸出實際憑證或正式機密值。
 - **REQ-C4**：發現疑似機密入庫 → 依 §10 事件處理；不得默認忽略。
 
@@ -96,15 +96,19 @@
 |---|---|
 | 產生 | Owner 或經授權管道產生；Agent 不得自製長期個人憑證 |
 | 存放 | 本機環境變數、作業系統／CI 密鑰庫等；**不**進 repo；Backup 若含機密須 Owner 明示並與程式碼分離 |
-| 使用 | 最小權限、最短時間；用途寫入任務授權範圍 |
+| 使用 | 最小權限、最短時間；用途寫入任務授權範圍；開發帳號使用 Owner 核發之開發憑證做已授權 Git 操作屬此列 |
 | 輪替／撤銷 | 外洩或人員／專案結束時撤銷；紀錄不寫入明文密鑰 |
 | 銷毀 | 暫存複本隨**暫存資料生命週期**清理（`BACKUP_AND_ARTIFACT_POLICY.md` §7）；Backup 內機密依 Owner 授權 |
 
 單次 API 認證失敗（例如 HTTP 401）**僅**表示該次呼叫失敗，**不得**推論「環境無憑證」或「無寫入權限」。
 
-### 3.3 專案限定憑證（延後）
+### 3.3 專案限定憑證與 Owner 裁決
 
-- **COND-C5／DEF（Owner 裁決）**：**專案限定憑證例外維持 DEFERRED**。在 Owner 另以書面開放並寫明核發者、範圍、存放、是否允許 Agent、稽核方式之前，**不得**將任何憑證使用解釋為已核准例外；**不**解除 REQ-C2。
+- **Owner 裁決（2026-12-14；明確列出，非更名規避）**：
+  1. **已裁決開放（窄範圍）**：Owner **核發並授權**、限定於指定**開發帳號**之開發憑證，得於任務授權下執行正常 Git 操作（Commit／Push／遠端分支／PR／經授權 Merge／CI 觀察相關遠端作業）。**不得**以切換 Owner 管理帳號取代上述開發流程；僅因變更 Workflow／CI YAML **不**改由管理帳號代操作。
+  2. **仍維持 DEFERRED（COND-C5 其餘範圍）**：另立範圍更廣、制度性或第二套「專案限定憑證例外框架」（含未核發之自行發明例外、擴大 scope、管理帳號日常代 Push 等）**仍為 DEFERRED**。未另裁前不得自行發明第二套憑證管理制度，亦不得擅自擴大權限。
+  3. **不解除**：REQ-C2 對「擅自使用個人 Token／擅自擴大寫入」之禁令；不修改 ACL／P8a／封存制度／驗收門檻。
+- **COND-C5 狀態**：上列第 1 點為 Owner 對「開發憑證用於授權 Git」之**明示裁決**；第 2 點為 COND-C5 剩餘之 **DEFERRED**。二者分列，禁止以措辭置換規避 DEFERRED。
 
 ### 3.4 Hooks
 
@@ -323,7 +327,7 @@ Ruff／Mypy／pytest 為 L1 工程門檻，有助品質但**不**等同上述威
 | COND-D6 | Private Fixture／Golden Case | 條件 | C | C | C | C |
 | DEF-D5 | 分類自動化／DLP | 延後 | — | — | — | — |
 | REQ-C1–C4 | 機密與個人 Token 禁令 | 必要 | Y | Y | Y | Y |
-| COND-C5 | 專案限定憑證例外 | **DEFERRED** | — | — | — | — |
+| COND-C5 | 專案限定憑證例外（廣域／第二套制度） | **DEFERRED**（剩餘範圍）；開發憑證授權 Git＝**Owner 已裁決**（§3.3） | — | — | — | — |
 | COND-C6 | Hooks ≠ 安全 PASS | 條件 | C† | C† | C† | — |
 | REQ-P1–P8a | 權限／可信正式執行 | 必要 | Y | Y | Y | Y |
 | COND-P5 | Loopback 預設 | 條件 | — | Y | — | — |
@@ -367,7 +371,8 @@ Y＝適用；C＝條件適用；—＝通常不適用；\*＝有對應攻擊表�
 | 本政策可讀且交叉引用有效 | 文件 | 與 Workflow／Integrity／Backup／VP 不自相矛盾 | 斷鏈或與較嚴條款衝突 → 文件 `FAIL` |
 | `.gitignore` 含 `.env` | 配置 | 規則存在 | 缺失 → `FAIL` |
 | CI 最小權限（現行） | 配置 | `contents: read`；`persist-credentials: false` | 未授權放寬 → `FAIL` |
-| REQ-C2 個人 Token 禁令 | 文件 | 與 Workflow §3 同向；COND-C5 為 DEFERRED | 未裁決即寫入例外 → `FAIL` |
+| REQ-C2 個人 Token 禁令 | 文件 | 與 Workflow §3 同向；禁止擅自個人 Token／擅自擴大；Owner 核發開發憑證＋授權 Git＝§3.3 已裁決 | 未裁決即寫入例外、或以更名規避 COND-C5 DEFERRED → `FAIL` |
+| COND-C5 剩餘範圍 | 文件 | 廣域／第二套憑證例外框架仍 DEFERRED（§3.3 第 2 點） | 未裁決自行發明第二套制度 → `FAIL` |
 | REQ-P6／P7／P8a | 文件＋審查 | 無越權；正式執行同時具適用驗收與防未授權修改 | 缺一 → `FAIL` |
 | 路徑越界 | 實際 | 合成 `../` 等被拒或限制於允許根 | 有表面未證 → 依任務 `PENDING`／`FAIL` |
 | SQL／識別名 | 實際 | 參數化；動態名僅允許清單或安全 API | 同上 |

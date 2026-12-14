@@ -33,10 +33,10 @@ Cursor Rules（`.cursor/rules/*.mdc`）與 [`BUGBOT.md`](.cursor/BUGBOT.md) 僅�
 
 | 角色 | 責任（摘要） | 不得 |
 |---|---|---|
-| Implementation Agent | 實作、測試、授權下之 Git 操作、Closeout 文件、證據輸出至授權 Temp、提出清理清單 | 冒充 Independent CR；寫私人 Backup／`BACKUP_INDEX`；自行結案 Temp 清理 |
+| Implementation Agent | 實作、測試、授權下之 Git 操作（開發帳號：Commit／Push／PR／經授權 Merge）、Closeout 文件、證據輸出至授權 Temp、提出清理清單 | 冒充 Independent CR；寫私人 Backup／`BACKUP_INDEX`；自行結案 Temp 清理；擅自個人 Token／擴大權限 |
 | Independent CR Agent | 獨立審查、隔離驗證、報告與 Evidence Index／SHA-256、證據移交至授權 Temp | 擅自修碼或代 Final Acceptance；取得私人 Backup；結案 Temp 清理 |
 | Owner Archive Agent | 永久封存、SHA-256 核對、`BACKUP_INDEX`、§7 結案 Temp 清理與清理紀錄（**執行角色，非決策角色**） | 代 Final Acceptance／風險接受／發布裁決；執行未受信任之開發程式／Hooks／venv 作為正式依據 |
-| Owner | 契約與 Final Acceptance、風險裁決、各階段授權、指定 Temp／Backup Root 與可信環境 | —（最終決策不得由 Agent 代行） |
+| Owner | 契約與 Final Acceptance、風險裁決、各階段授權、指定 Temp／Backup Root 與可信環境；核發開發憑證（非代行日常 Push） | —（最終決策不得由 Agent 代行） |
 
 ## 中文品質與 README 維護（長期要求）
 
