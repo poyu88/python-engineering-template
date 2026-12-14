@@ -1,37 +1,62 @@
 # Changelog
 
+## 治理文件演進（1.2.0-template 正式 Tag 之後；**非**新版 Release）
+
+> 文件規範字串仍為 `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）維持發布基準。下列為 master 後續治理文件合併追溯，**不得**冒充已打新 Tag／Release。
+
+### PR #8 — 角色分工與工程證據封存清理（2026-12-14）
+
+- PR [#8](https://github.com/poyu88/python-engineering-template/pull/8) **MERGED**（merge commit；非 squash／rebase）。
+- Accepted Candidate：`7d8a28189ac8a20a48e1eb67c4deee0d6de87ac3`；PR CI Run [`49237805415`](https://github.com/poyu88/python-engineering-template/actions/runs/49237805415) SUCCESS。
+- Independent CR：**PASS WITH NOTES**；F-ICR-RS-01 經 Owner 裁 **ACCEPTED／OPEN**，於 Closeout 文件同步處理（原始 Finding 歷史保留）。
+- Owner Final Acceptance：正式接受上述 Candidate。
+- Merge Commit：`56ba26793486a3f7df9a14da334c4eadd210b1fa`（parents：`4e54013…`＋`7d8a281…`）。
+- master CI Run [`49240334586`](https://github.com/poyu88/python-engineering-template/actions/runs/49240334586) SUCCESS（`headSha`＝Merge）。
+- 內容：Workflow／Backup Policy／AGENTS／README — 四角色、證據移交、Merge／Closeout／封存／清理分界；§7.3 八條件不放寬；清理執行者＝Owner／Owner Archive Agent。
+- 永久封存／BACKUP_INDEX／Temp 清理：**PENDING**（Owner Archive Agent；非 Merge 阻擋）。
+
+### PR #7 — 共通資安治理政策（2026-12-14）
+
+- PR [#7](https://github.com/poyu88/python-engineering-template/pull/7) **MERGED**（merge commit）。
+- Accepted Candidate：`7f4a332d29e49d31a5838ffefa7e409eee36a9b7`；PR CI Run [`49227167824`](https://github.com/poyu88/python-engineering-template/actions/runs/49227167824) SUCCESS。
+- Independent CR：**PASS WITH NOTES**；F-ICR-01～03 **ACCEPTED／OPEN**（維持）。
+- Merge Commit：`4e54013c2b5893f3f529f6749bf6079950f3a149`。
+- master CI Run [`49236745788`](https://github.com/poyu88/python-engineering-template/actions/runs/49236745788) SUCCESS（`headSha`＝Merge）。
+- 內容：新增 `docs/SECURITY_POLICY.md` 及交叉引用；KNOWN_LIMITATIONS Remote CI 與 VP-001 對照（不抹史）。
+- 永久封存／Temp 清理：**PENDING**（Owner Archive Agent）。
+
 ## 1.2.0-template — 2026-12-02／03（已 Merge；Tag `v1.2.0`）
 
 ### Tag／Release（2026-12-03）
 
-- annotated Tag **`v1.2.0`**：Tag Object `65439ceea65f7e04d3af849b4836564874465bd2` → peeled Commit `0d854731875fd058874e884b0bc94b7561ef0fcb`。  
-- Closeout master CI Run [`47050574954`](https://github.com/poyu88/python-engineering-template/actions/runs/47050574954) **SUCCESS**（`headSha`＝peeled Commit）。  
-- GitHub Release：https://github.com/poyu88/python-engineering-template/releases/tag/v1.2.0  
+- annotated Tag **`v1.2.0`**：Tag Object `65439ceea65f7e04d3af849b4836564874465bd2` → peeled Commit `0d854731875fd058874e884b0bc94b7561ef0fcb`。
+- Closeout master CI Run [`47050574954`](https://github.com/poyu88/python-engineering-template/actions/runs/47050574954) **SUCCESS**（`headSha`＝peeled Commit）。
+- GitHub Release：https://github.com/poyu88/python-engineering-template/releases/tag/v1.2.0
 - Upstream Template Evolution Phase 1：**CLOSED**；stock_analysis／trading_report Adoption：**尚未授權**；EB-TR-001 維持 **DEFERRED**。
 
 ### Merge 與 master CI（2026-12-03）
 
-- PR [#3](https://github.com/poyu88/python-engineering-template/pull/3) **MERGED**（merge commit；非 squash／rebase／auto-merge）。  
-- Merge Commit：`9a2aa8f2a0061558d1c2e63f1aa3790e48e48426`。  
-- master push CI Run [`47050204632`](https://github.com/poyu88/python-engineering-template/actions/runs/47050204632) **SUCCESS**（`headSha`＝Merge Commit；ruff／mypy／pytest 皆 SUCCESS）。  
-- Accepted Candidate：`e66b23b8c623c9783ea14ca0884bdd1078e54fa1`；Feature CI `46828348144` SUCCESS；Final Acceptance tip：`67581306ff425348aa1bcac9bc5ddad11f0fa36e`（CI `47049865129` SUCCESS）。  
+- PR [#3](https://github.com/poyu88/python-engineering-template/pull/3) **MERGED**（merge commit；非 squash／rebase／auto-merge）。
+- Merge Commit：`9a2aa8f2a0061558d1c2e63f1aa3790e48e48426`。
+- master push CI Run [`47050204632`](https://github.com/poyu88/python-engineering-template/actions/runs/47050204632) **SUCCESS**（`headSha`＝Merge Commit；ruff／mypy／pytest 皆 SUCCESS）。
+- Accepted Candidate：`e66b23b8c623c9783ea14ca0884bdd1078e54fa1`；Feature CI `46828348144` SUCCESS；Final Acceptance tip：`67581306ff425348aa1bcac9bc5ddad11f0fa36e`（CI `47049865129` SUCCESS）。
 - Closeout 紀錄 PR [#4](https://github.com/poyu88/python-engineering-template/pull/4) Merge＝Tag peeled target `0d85473…`。
 
 ### Owner Final Acceptance（2026-12-03）
 
-- Owner 正式接受 Governance Gap Review、Development CR／Owner Review PASS WITH NOTES、Candidate Freeze／PR／CI、Independent CR PASS WITH NOTES、Governance Acceptance Scenarios **12／12**、§7.3 等價矩陣 **8／8**、Independent Quality Gate **26 passed／100% cover**。  
+- Owner 正式接受 Governance Gap Review、Development CR／Owner Review PASS WITH NOTES、Candidate Freeze／PR／CI、Independent CR PASS WITH NOTES、Governance Acceptance Scenarios **12／12**、§7.3 等價矩陣 **8／8**、Independent Quality Gate **26 passed／100% cover**。
 - Notes（DEV-GOV-N1～N3、OR-GOV-N1～N3、ICR-GOV-N1～N3）維持 **ACCEPTED／OPEN／非阻擋**（≠ RESOLVED）。
 
 ### 治理內容（ENG-GOV-ISO-LIFECYCLE Phase 1）
 
-- **Temp Lifecycle 方案 B**：`BACKUP_AND_ARTIFACT_POLICY` 新增 §7（例行 Temp 預授權、§7.3 安全條件、清理紀錄、歷史清單授權）；§1–6 交叉引用對齊，消除「一律逐次刪除授權」與例行預授權之衝突。  
-- **授權分層／容量誠實／Closeout Cleanup**：吸收 consuming 專案已成熟之共通原則（例行暫存 vs 歷史私人；邏輯大小 ≠ Free Space Delta；Evidence 封存後不無理由保留整套可重建環境）。  
-- **Risk-based Isolation**：`DEVELOPMENT_WORKFLOW` §2.10 強化（Final Independent CR＝shallow Clean Clone＋獨立 `.venv`＋可共用 uv Cache；不得為省空間降低 CR／UAT 獨立性）。  
-- **文件與 SHA 追溯**：新增 §2.11（Implementation／Reviewed／Candidate／CI／Merge／Closeout SHA；禁自指循環；文件-only tip 可追溯）。  
-- **AGENTS.md／檢查表**：指針至 §7／§2.10／§2.11；Closeout 增加 Temp Cleanup 完成／N/A。  
-- **不**新增階段性清理、自動清理引擎、固定 Closeout 頻率條文；**不**放寬 Git／Owner 授權或歷史 Temp 權限。  
-- **版本**：文件規範 → `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）。  
-- **Adoption**：consuming projects 各自授權採用；建議 stock_analysis 優先、trading_report 延後；EB-TR-001／ENG-GOV 共用上游成果但各自保留 Adoption 驗收義務。  
+- **Temp Lifecycle 方案 B**：`BACKUP_AND_ARTIFACT_POLICY` 新增 §7（例行 Temp 預授權、§7.3 安全條件、清理紀錄、歷史清單授權）；§1–6 交叉引用對齊，消除「一律逐次刪除授權」與例行預授權之衝突。
+- **授權分層／容量誠實／Closeout Cleanup**：吸收 consuming 專案已成熟之共通原則（例行暫存 vs 歷史私人；邏輯大小 ≠ Free Space Delta；Evidence 封存後不無理由保留整套可重建環境）。
+- **Risk-based Isolation**：`DEVELOPMENT_WORKFLOW` §2.10 強化（Final Independent CR＝shallow Clean Clone＋獨立 `.venv`＋可共用 uv Cache；不得為省空間降低 CR／UAT 獨立性）。
+- **文件與 SHA 追溯**：新增 §2.11（Implementation／Reviewed／Candidate／CI／Merge／Closeout SHA；禁自指循環；文件-only tip 可追溯）。
+- **AGENTS.md／檢查表**：指針至 §7／§2.10／§2.11；Closeout 增加 Temp Cleanup 完成／N/A。
+- **不**新增階段性清理、自動清理引擎、固定 Closeout 頻率條文；**不**放寬 Git／Owner 授權或歷史 Temp 權限。
+- **版本**：文件規範 → `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）。
+- **Adoption**：consuming projects 各自授權採用；建議 stock_analysis 優先、trading_report 延後；EB-TR-001／ENG-GOV 共用上游成果但各自保留 Adoption 驗收義務。
 - Baseline：`9bb9cb2a8bb4689533c4b1a3cbf517f2af1fb704`（`v1.1.0`）。
 
 ## 1.1.0-template — 2026-11-27／28（已 Merge；Tag `v1.1.0`）

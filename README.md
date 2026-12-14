@@ -359,6 +359,7 @@ doc：建立品質開發流程主文件
 - 正式 Tag／Release **`v1.2.0`**。
 - 遠端 CI 實跑結案（VP-001 **PASS**）；Independent CR 閉環（VP-004 **PASS**）。
 - 共通資安治理（PR #7）：Owner Final Acceptance 後已 **MERGED**；master CI SUCCESS（見 §11.4）。
+- 角色分工與證據封存清理規範（PR #8）：Owner Final Acceptance 後已 **MERGED**；master CI SUCCESS（見 §11.4）。
 
 ### 11.2 仍待驗證／已知限制（摘要）
 
@@ -369,25 +370,34 @@ doc：建立品質開發流程主文件
 | ENG-001～004 等 | DEFERRED | 自訂 Quality Gate／聚合器等；不得擅自重啟 |
 | ENG-007／Hooks | EXPERIMENTAL／L3 | 非正式完整安全邊界 |
 | Python | 僅 3.11 | 未驗證其他版本 |
+| PR #7／#8 永久封存與 Temp 清理 | `PENDING` | 待 Owner／Owner Archive Agent；未完成前相關 Temp 不清理 |
 
 ### 11.3 下一次接續位置（建議）
 
-1. 本分支 `docs/role-separation-governance`：角色分工／封存清理規範文件實作待 Owner 審查與 Commit／Push／PR 授權。
-2. PR #7 永久證據封存與相關 Temp 清理：待 Owner／Owner Archive Agent（**PENDING**；非 Merge 阻擋項）。
+1. Owner 核對本 Closeout 文件 PR（合併另授權；不得直接 Push master）。
+2. PR #7／#8 永久證據封存、私人 `BACKUP_INDEX` 更新與相關 Temp 清理：待 Owner／Owner Archive Agent（**PENDING**；非 Merge 阻擋項）。
 3. 待驗證事項依 [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) 繼續（含 VP-002-D、VP-003）。
-4. 正式 Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。
+4. 正式新版 Tag／Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。
 
 ### 11.4 Closeout 與工程進度（實際）
 
 | 項目 | 狀態 |
 |---|---|
 | PR #6 文件變更 | 已合併於 master |
-| PR #7 資安政策（Candidate `7f4a332`） | **MERGED**；Merge Commit 見 Git／`origin/master`；Independent CR PASS WITH NOTES；遠端 CI SUCCESS |
-| PR #7 master CI | Run `49236745788` SUCCESS（headSha＝Merge Commit） |
-| 永久封存（PR #7 ICR／Acceptance 證據） | **PENDING**（待 Owner Archive Agent；未完成前相關 Temp 不清理） |
-| 暫存清理（PR #7 相關） | **PENDING**（須封存與 §7.3 核對後） |
-| 角色分工規範文件實作 | 本機候選分支進行中（尚未授權 Commit） |
-| 正式 Release／下游 Adoption | **尚未完成** |
+| PR #7 資安政策 Accepted Candidate | `7f4a332d29e49d31a5838ffefa7e409eee36a9b7`；Independent CR PASS WITH NOTES；F-ICR-01～03 **ACCEPTED／OPEN** |
+| PR #7 Merge／master CI | Merge Commit `4e54013c2b5893f3f529f6749bf6079950f3a149`；Run `49236745788` SUCCESS |
+| PR #8 角色分工 Accepted Candidate | `7d8a28189ac8a20a48e1eb67c4deee0d6de87ac3`；Independent CR **PASS WITH NOTES**；Owner Final Acceptance **已接受** |
+| PR #8 Reviewed／CI Head | Candidate＝CI headSha；PR CI Run `49237805415` SUCCESS |
+| PR #8 Merge | Merge Commit `56ba26793486a3f7df9a14da334c4eadd210b1fa`（parents：`4e54013…`＋`7d8a281…`；非 squash／rebase） |
+| PR #8 master CI | Run `49240334586` SUCCESS（headSha＝`56ba267…`）；ruff／mypy／pytest 皆 SUCCESS |
+| 最新 master tip（Merge 後） | `56ba26793486a3f7df9a14da334c4eadd210b1fa`（≠ Tag `v1.2.0` Release Target） |
+| F-ICR-RS-01（原始 Finding） | README §11 於 Candidate 時仍寫「尚未授權 Commit」等過時交接語（NOTE／非阻擋） |
+| F-ICR-RS-01（Owner 裁決） | **ACCEPTED／OPEN** → 於本 Closeout 文件同步處理 |
+| F-ICR-RS-01（Closeout 處理） | 本節已更新為 PR #8 MERGED／Acceptance／CI 實際狀態；Finding **CLOSED（文件同步）**；原始 Finding 歷史保留於 ICR 報告，不刪除 |
+| 永久封存（PR #7／#8 ICR／Acceptance／Merge／CI） | **PENDING**（待 Owner Archive Agent） |
+| 私人 BACKUP_INDEX 更新 | **PENDING** |
+| 暫存清理（PR #7／#8 相關 Temp） | **PENDING**（須封存與 §7.3 核對後；本輪未清理） |
+| 正式新版 Tag／Release／下游 Adoption | **尚未完成**（`v1.2.0` 仍為正式發布基準） |
 
 ---
 
