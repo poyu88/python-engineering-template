@@ -364,7 +364,8 @@ doc：建立品質開發流程主文件
 - 角色分工與證據封存清理規範（PR #8）：Owner Final Acceptance 後已 **MERGED**；master CI SUCCESS（見 §11.4）。
 - PR #7／#8 Closeout 文件追溯（PR #9）：已 **MERGED**（見 §11.4）。
 - CI Actions 完整 Commit SHA pin（PR #10）及 Closeout 追溯（PR #11）：已 **MERGED**；歷史 tip `2c21753…`／CI `49282126799` SUCCESS（見 §11.4）。
-- Actions Runtime／NOTE-ICR-02（PR #14）：`actions/checkout` 升級 v5.1.0（Node.js 24）已 **MERGED**；已驗收 master `db31470…`；master CI `49325439269` SUCCESS；NOTE-ICR-02 **CLOSED**（見 §11.4）。
+- Temp 任務目錄／產物命名（PR #12）與帳號／憑證分工（PR #13）：已 **MERGED**（見 §11.4）。
+- Actions Runtime（PR #14）與 NOTE-ICR-02 文件同步（PR #15）：`actions/checkout` v5.1.0（Node.js 24）；NOTE-ICR-02 **CLOSED**；已驗收 master `85fcb9e…`；master CI `49327677813` SUCCESS（見 §11.4）。
 - Owner 本機永久封存／BACKUP_INDEX／抽樣復原／Temp 清理：依 Owner 最終驗收報告登錄（見 §11.4；**未**於本輪存取私人 Backup 或重跑驗收）。
 
 ### 11.2 仍待驗證／已知限制（摘要）
@@ -372,7 +373,7 @@ doc：建立品質開發流程主文件
 | ID／項目 | 狀態 | 說明 |
 |---|---|---|
 | VP-002-D | `PENDING` | Evidence Manifest 外部消費者相容（不得以 A／B／C 或 CI 綠燈推論）；**暫停追加** |
-| VP-003 | `PENDING` | Cursor IDE runtime 下敏感 Hooks 行為（CLI 契約 ≠ runtime）；**暫停追加** |
+| VP-003 | `PENDING` | Runtime allow／deny 已有證據（prompt＋合成 beforeReadFile）；**Runtime fail-open 仍缺**（方案 C 另授或風險接受）；非正式 Independent CR |
 | ENG-001～004 等 | DEFERRED | 自訂 Quality Gate／聚合器等；不得擅自重啟 |
 | ENG-007／Hooks | EXPERIMENTAL／L3 | 非正式完整安全邊界 |
 | Python | 僅 3.11 | 未驗證其他版本 |
@@ -385,17 +386,18 @@ doc：建立品質開發流程主文件
 1. Temp 任務目錄／產物命名（Backup Policy §3）**自正式合併後生效**，適用合併後新增工程產物；歷史目錄不強制遷移；下游 Adoption 另授權。
 2. B10 殘留兩處 `.pytest_cache`：依 Owner 後續裁示處理（`PENDING`）。
 3. B12：待 Owner 另行授權（本輪不啟動）。
-4. NOTE-ICR-02／Node.js 20 deprecation：**CLOSED**（PR #14；見 §11.4）；後續若 Actions Runtime 再變動另案處理。
-5. 待驗證事項依 [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) 繼續（VP-002-D／VP-003 **PENDING**、暫停追加）；既有 Findings／DEFERRED 維持原裁決、不啟動。
-6. 正式新版 Tag／Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。
+4. NOTE-ICR-02／Node.js 20 deprecation：**CLOSED**（PR #14／#15；見 §11.4）；後續若 Actions Runtime 再變動另案處理。
+5. VP-003：Owner 裁決 Runtime fail-open（方案 C／風險接受）或 Independent CR；VP-002-D 維持 **PENDING**（暫停追加）；既有 Findings／DEFERRED 不啟動。
+6. 正式新版 Tag／Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。Release Readiness 見 Temp Consolidation 產物（非本檔權威）。
 
 ### 11.4 Closeout 與工程進度（實際）
 
 | 項目 | 狀態 |
 |---|---|
 | 正式 Release Tag `v1.2.0`（peeled） | `0d854731875fd058874e884b0bc94b7561ef0fcb`（Tag Object `65439cee…`）— **發布基準**；≠ 後續 master tip |
-| 已驗收 master tip | `db314709588d72caaaba574d8d12f4c6ee6ca44e`（PR #14 Merge；含 #7～#14；**不是**新版 Tag／Release） |
-| master CI（已驗收 tip） | Run [`49325439269`](https://github.com/poyu88/python-engineering-template/actions/runs/49325439269) SUCCESS |
+| 已驗收 master tip | `85fcb9e42f7d824a2639ab80bc99530dd7cf7dd1`（PR #15 Merge；含 #7～#15；**不是**新版 Tag／Release） |
+| master CI（已驗收 tip） | Run [`49327677813`](https://github.com/poyu88/python-engineering-template/actions/runs/49327677813) SUCCESS |
+| 歷史已驗收 tip（PR #14） | `db314709588d72caaaba574d8d12f4c6ee6ca44e`；master CI [`49325439269`](https://github.com/poyu88/python-engineering-template/actions/runs/49325439269) SUCCESS（追溯保留） |
 | 歷史已驗收 tip（PR #11） | `2c2175396930ca07bf8a38fbd3da7a706fb64979`；當時 master CI [`49282126799`](https://github.com/poyu88/python-engineering-template/actions/runs/49282126799) SUCCESS（追溯保留） |
 | PR #6 文件變更 | 已合併於 master |
 | PR #7 資安政策 Accepted Candidate | `7f4a332d29e49d31a5838ffefa7e409eee36a9b7`；Independent CR PASS WITH NOTES；F-ICR-01～03 **ACCEPTED／OPEN** |
@@ -419,11 +421,14 @@ doc：建立品質開發流程主文件
 | 永久封存 | **338** 檔（225 新增、113 去重）；私人 `BACKUP_INDEX` **已更新**（Owner 本機；本輪未存取 Backup） |
 | 實際抽樣復原 | **13／13 PASS**（抽樣；**非**全量復原） |
 | Temp 清理 | 6／8 目錄完整清理；兩處 `.pytest_cache` **PENDING**；額外建立之 Owner 專用 venv **已移除** |
-| NOTE／Finding 維持 | NOTE-ICR-01 **ACCEPTED**；NOTE-ICR-02 **CLOSED**（PR #14）；F-ICR-01～03 **ACCEPTED／OPEN**；F-ICR-RS-01 **CLOSED**；VP-001／004 **PASS**；VP-002-D／003 **PENDING**（暫停追加）；既有 DEFERRED 不啟動 |
+| NOTE／Finding 維持 | NOTE-ICR-01 **ACCEPTED**；NOTE-ICR-02 **CLOSED**（PR #14／#15）；F-ICR-01～03 **ACCEPTED／OPEN**；F-ICR-RS-01 **CLOSED**；VP-001／004 **PASS**；VP-002-D **PENDING**；VP-003 **PENDING**（Runtime allow／deny 已補強；fail-open 仍缺）；既有 DEFERRED 不啟動 |
+| PR #12 Temp 命名 §3 | **MERGED**；Merge `0bb512b1199e77a114def5e9bd6b7f62406becc2`；master CI [`49302144408`](https://github.com/poyu88/python-engineering-template/actions/runs/49302144408) SUCCESS |
+| PR #13 帳號／憑證分工 | **MERGED**；Merge `8df9866db89a68da08b4077fe8102225d519d414`；master CI [`49314441736`](https://github.com/poyu88/python-engineering-template/actions/runs/49314441736) SUCCESS |
 | PR #14 Runtime（checkout v5.1.0） | **MERGED**；Accepted／Integration Head `e845085665769ae12445f8ae84bdb2d885a2a8b0`（原始 Candidate `ade139c…` 保留）；Independent CR **PASS WITH NOTES**；Owner Final Acceptance **APPROVED** |
 | PR #14 Merge | Merge Commit `db314709588d72caaaba574d8d12f4c6ee6ca44e`（parents：`8df9866…`＋`e845085…`；Merge Commit 方式） |
 | PR #14 master CI | Run [`49325439269`](https://github.com/poyu88/python-engineering-template/actions/runs/49325439269) SUCCESS（headSha＝Merge）；ruff／mypy／pytest 皆 SUCCESS；annotations 0；Node.js 20 deprecation **未再出現**；`actions/checkout@fbc6f399…`（v5.1.0／Node.js 24） |
-| NOTE-ICR-02 | **CLOSED**（PR CI `49320604472`＋master CI `49325439269`；見上列） |
+| PR #15 NOTE-ICR-02 文件 | **MERGED**；Candidate `00e881bedc8840948375eadde2c53cdbab3a843d`；Merge `85fcb9e42f7d824a2639ab80bc99530dd7cf7dd1`；master CI [`49327677813`](https://github.com/poyu88/python-engineering-template/actions/runs/49327677813) SUCCESS |
+| NOTE-ICR-02 | **CLOSED**（PR #14 Runtime＋PR #15 文件；見上列） |
 | 正式新版 Tag／Release／下游 Adoption | **尚未完成**（`v1.2.0` 仍為正式發布基準） |
 | Temp 命名規範（§3） | **自正式合併後生效**（適用合併後新增產物；歷史不強制遷移；本列不預填文件 Commit 自身 SHA） |
 
