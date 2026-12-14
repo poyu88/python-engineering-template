@@ -14,7 +14,7 @@
 | 測試與驗收結果的如實記錄原則、工程驗證結果的四種狀態、禁止以不正當方式讓測試或驗收通過 | [`docs/AGENT_INTEGRITY.md`](docs/AGENT_INTEGRITY.md) |
 | 待驗證事項登記 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) |
 | 技術債／成熟度 | [`docs/ENGINEERING_BACKLOG.md`](docs/ENGINEERING_BACKLOG.md)、[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) |
-| 備份／產物分類／暫存環境的管理與清理方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md)（§7 唯一權威；結案例行清理由 Owner 或 Owner Archive Agent 執行） |
+| 備份／產物分類／Temp 任務目錄與產物命名／暫存環境的管理與清理方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md)（§3 命名權威；§7 清理唯一權威；結案例行清理由 Owner 或 Owner Archive Agent 執行） |
 | 正式角色與證據移交 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §1.1／§2.7.1／§2.12 |
 | 資安政策（機密／憑證／威脅類別／事件） | [`docs/SECURITY_POLICY.md`](docs/SECURITY_POLICY.md) |
 | 風險導向隔離／文件與 SHA 追溯 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §2.10／§2.11 |
@@ -46,7 +46,7 @@ Cursor Rules（`.cursor/rules/*.mdc`）與 [`BUGBOT.md`](.cursor/BUGBOT.md) 僅�
 2. **專有名詞**：必要時採「自然中文說明（English Term）」；區分通用專業術語（如 Code Review、pytest）與母版自行定義的制度名稱（如工程驗證結果的四種狀態、待驗證事項）。
 3. **適用範圍**：圖形介面（GUI）、命令列介面（CLI）、確認訊息、README、使用手冊、架構說明、工程報告、待辦事項及使用者驗收（UAT）指南均適用。
 4. **README 角色**：根目錄 [`README.md`](README.md) 應兼具使用手冊、架構導覽與工程交接用途，讓使用者與 Agent 能理解並接續整套工程制度。
-5. **何時更新 README**：重要功能完成、正式結案、架構變更及階段性交接時，應核對並更新 README 的功能說明、工程進度、待辦與下一次接續位置。
+5. **何時更新 README**：於適當時機更新，使內容與實際工程進度、已完成事項、剩餘待辦、版本基準及後續接續位置保持一致。重要功能完成、正式結案、架構變更、階段性交接，以及**永久封存／Temp 清理**等階段性結案時，應避免仍保留明顯過時的工程狀態。以閱讀便利、資訊正確及維護成本為原則；**不**強制固定更新時機、更新頻率、角色分類、章節格式或額外檢查清單；**不**為 README 更新另建獨立工程流程，亦**不**為個別狀態變更反覆建立 Closeout PR。
 6. **權威邊界**：README **不**取代本檔或其他權威文件。README 與權威來源／證據的**文字不一致**時，應先列為**待確認事項**，**不得**擅自改變正式驗收狀態（`PASS`／`FAIL`／`PENDING`／`N/A`），也**不得**覆寫歷史驗收結果。狀態分類、規則語意、正式檔名與程式識別名稱須保留；僅改善難懂用語時，不得削弱既有約束。
 
 ## 核心禁止事項（強制）
