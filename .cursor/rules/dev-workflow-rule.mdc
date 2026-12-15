@@ -44,5 +44,6 @@ docs/ENGINEERING_BACKLOG.md
 16. 獨立驗收依風險選擇隔離（三層：OS／ACL ≠ Git 工作區 ≠ 可信正式環境）；Worktree／Clone ≠ OS 沙箱；禁未授權寫正式 DB；合格環境優先重用。
 17. 不得盲目全庫替換狀態字串；不得改寫歷史 FAIL 或 hooks 原生 detection_status。
 18. 執行身分依資料接觸／執行物可信度／權限／副作用決定；不得為形式化角色分離強制切換 OS 帳號；不放寬正式資料保護或 P8／P8a。
+19. 工作區辨識／用途分界／存取確認：Backup Policy §1.1；執行階段路徑確認：Workflow §2.9.2。Temp Root ≠ 可寫入工作區；工具暫存 ≠ 正式證據移交；Access Denied 不得逕自等同隔離驗收通過／失敗，亦不得自行改 ACL／提權。
 
 若權威檔不存在或衝突，先報告，不得自行假定。

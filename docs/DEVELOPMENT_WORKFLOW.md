@@ -14,7 +14,7 @@ Phase 3 Independent CR：**FAIL**（自訂 Quality Gate 已移出 v1.0 發布範
 | `docs/VERIFICATION_PENDING.md` | 持久化待驗證事項與後續增補／重驗條件 |
 | `docs/ENGINEERING_BACKLOG.md` | DEFERRED／EXPERIMENTAL 技術債 |
 | `docs/KNOWN_LIMITATIONS.md` | 已知限制 |
-| `docs/BACKUP_AND_ARTIFACT_POLICY.md` | 永久備份／暫存產物分類與 INDEX；**Temp 任務目錄／產物命名（§3）**；**Temp Lifecycle 方案 B（§7 唯一權威）** |
+| `docs/BACKUP_AND_ARTIFACT_POLICY.md` | 永久備份／暫存產物分類與 INDEX；**工作區辨識／用途分界／存取確認（§1.1）**；**Temp 任務目錄／產物命名（§3）**；**Temp Lifecycle 方案 B（§7 唯一權威）** |
 | `docs/prd/PRD.md` | 產品需求（專案填寫） |
 | `docs/spec/SPEC.md` | 技術規格（專案填寫） |
 | `docs/test/TDD.md` | TDD 方法 |
@@ -188,6 +188,18 @@ UAT 個別項目結果使用工程四態；整體結論欄位語意見 UAT 範�
 3. **不得**僅因更換帳號、Agent 或工作階段，即要求無必要的重新 Clone、重建 venv、重跑全部測試或重複驗證。
 4. 必要 Independent CR 的獨立驗證仍應完成；不同 Candidate 的驗收證據**不得**任意混用。
 5. **禁止**以 OS／ACL 帳號隔離取代版本核對、測試執行證據或 Candidate 一致性驗證。
+
+### 2.9.2 執行階段工作區與路徑確認
+
+建立目錄、寫入工程產物、隔離驗證、複製證據、封存移交或清理前，應依當次風險確認實際目標路徑屬於 Owner 授權範圍，且必要存取條件足夠。完整原則（用途分界、優先重用授權 Workspace、Access Denied 處置、非指定暫存邊界、避免形式化檢查、技術中立）以 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md) **§1.1** 為權威；存取證據分層見 [`AGENT_INTEGRITY.md`](AGENT_INTEGRITY.md) §2.5。
+
+執行要點（不重抄 §1.1 全文）：
+
+1. 核對實際執行身分、Repository、工作區與資料夾用途；**不得**僅依目錄名稱、慣例或目前路徑推測操作位置。
+2. **先確認**既有 Owner 授權專案 Workspace，再操作；**Temp Root ≠** 可寫入工作區；父目錄拒絕列舉 ≠ 授權子目錄不可存取。
+3. ACL 配置 ≠ 運行時存取 ≠ 整體隔離驗收 ≠ 封存完整性；依任務需要驗證讀寫／列舉，不做無關探測；**不得**自行改 ACL／提權／另建永久儲存根。
+4. 工程證據與跨角色交接**優先**使用 Owner 指定且交接角色可存取之既有 Workspace；工具私有暫存**不是**唯一交付位置或永久備份。
+5. 優先重用合格環境與仍有效之路徑／存取資訊；避免不必要的帳號切換、重複驗證、重複文件及多餘資料夾。
 
 ### 2.10 風險導向獨立驗收環境（Isolated Verification）
 

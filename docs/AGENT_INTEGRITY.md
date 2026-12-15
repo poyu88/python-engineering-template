@@ -136,9 +136,10 @@ Phase 3 Independent CR：**FAIL**（保留；自訂 Quality Gate 已移出發布
 - ACL 配置**不等於**運行時存取測試。
 - `git diff` 為空**不代表**正式資料完整性已驗證。
 - 權限不足、路徑不可用、或 OS／ACL／IDE 拒絕存取時：相關項標 **`PENDING`**（或缺條件之同等登記）；**禁止**繞過存取控制；**禁止**假稱 `PASS`。
+- **不得**僅因某一父目錄／根目錄存取拒絕，即推論其下已授權子目錄全部不可用；亦**不得**將單次存取拒絕逕自等同整體隔離驗收 `PASS` 或 `FAIL`（處置見 Backup Policy §1.1.5；執行階段見 Workflow §2.9.2）。
 - **禁止**事後覆寫、刪改或降級歷史 Independent CR／Owner Acceptance／Regression／UAT 等審查與驗收證據；後續結果應**追加**記錄。
 
-本節不新增工程驗證結果狀態，不新增工具，不建立 Overall PASS 聚合器。細節見 Workflow §1.1／§2.10／§3；Temp／Backup 邊界見 Backup Policy §7。
+本節不新增工程驗證結果狀態，不新增工具，不建立 Overall PASS 聚合器。細節見 Workflow §1.1／§2.9.2／§2.10／§3；Temp／Backup／工作區辨識見 Backup Policy §1.1／§7。
 
 ### 2.6 禁止 Overall 聚合器；驗收證據分層
 
