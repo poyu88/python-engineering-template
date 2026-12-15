@@ -4,6 +4,18 @@
 
 > 文件規範字串仍為 `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）維持發布基準。下列為 master 後續治理文件合併追溯，**不得**冒充已打新 Tag／Release。
 
+### PR #19 — Workspace Governance WS-01～WS-08（2026-12-15；**已** Merge）
+
+- PR [#19](https://github.com/poyu88/python-engineering-template/pull/19) **MERGED**（`mergedAt` 2026-12-15T11:08:38Z）。
+- Base：`df648aebe7f1390b3059a3f9ad45fcb55bb2d9ea`；Reviewed Candidate：`64b882b06d32df88923d734d18b1581389425dcc`。
+- 內容：Backup Policy **§1.1**（工作區辨識／用途分界／存取確認）；Workflow **§2.9.2**；Integrity §2.5 存取分層補強；AGENTS／README／dev-workflow-rule 指針。
+- PR CI Run [`49511805141`](https://github.com/poyu88/python-engineering-template/actions/runs/49511805141) SUCCESS（`headSha`＝Reviewed）。
+- Independent CR：**PASS WITH NOTES**；Owner Final Acceptance：**ACCEPTED**；F-ICR-19-01～03：**ACCEPTED**（非阻擋）；WS-01～WS-08：**PASS**；阻擋項：無。
+- Merge Commit：`c72db8bb8482a27b96002459dae2ad349b4bb47e`（parents：`df648ae…`＋`64b882b…`）。
+- master CI Run [`49526097731`](https://github.com/poyu88/python-engineering-template/actions/runs/49526097731) SUCCESS（`headSha`＝Merge）。
+- VP-006：**PASS**（Owner 正式裁定；接受歷史缺件限制；**≠** Full Restore；不放寬 §7.3／未來證據要求）。
+- PR #19 永久封存／BACKUP_INDEX：**PENDING**（待 billh）；正式 Tag／Release：仍 **`v1.2.0`**。
+
 ### PR #17 — Governance Refinement P0／P1（2026-12-15；**已** Merge）
 
 - PR [#17](https://github.com/poyu88/python-engineering-template/pull/17) **MERGED**（`mergedAt` 2026-12-15T08:11:36Z）。
