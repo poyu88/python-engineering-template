@@ -14,10 +14,10 @@
 | 測試與驗收結果的如實記錄原則、工程驗證結果的四種狀態、禁止以不正當方式讓測試或驗收通過 | [`docs/AGENT_INTEGRITY.md`](docs/AGENT_INTEGRITY.md) |
 | 待驗證事項登記 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) |
 | 技術債／成熟度 | [`docs/ENGINEERING_BACKLOG.md`](docs/ENGINEERING_BACKLOG.md)、[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) |
-| 備份／產物分類／Temp 任務目錄與產物命名／暫存環境的管理與清理方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md)（§3 命名權威；§7 清理唯一權威；結案例行清理由 Owner 或 Owner Archive Agent 執行） |
+| 備份／產物分類／工作區辨識與存取確認／Temp 任務目錄與產物命名／暫存環境的管理與清理方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md)（**§1.1** 工作區辨識／用途分界／存取確認；§3 命名權威；§7 清理唯一權威；結案例行清理由 Owner 或 Owner Archive Agent 執行） |
 | 正式角色與證據移交 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §1.1／§2.7.1／§2.12 |
 | 資安政策（機密／憑證／威脅類別／事件） | [`docs/SECURITY_POLICY.md`](docs/SECURITY_POLICY.md) |
-| 風險導向隔離／三層隔離／文件與 SHA 追溯 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §2.9.1／§2.10／§2.10.1／§2.11 |
+| 風險導向隔離／三層隔離／執行階段路徑確認／文件與 SHA 追溯 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §2.9.1／§2.9.2／§2.10／§2.10.1／§2.11 |
 | 執行身分／可信管理環境／ICR 獨立性 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §1.1／§2.7；[`docs/SECURITY_POLICY.md`](docs/SECURITY_POLICY.md) REQ-P5a |
 | 產品需求 | [`docs/prd/PRD.md`](docs/prd/PRD.md) |
 | 技術契約 | [`docs/spec/SPEC.md`](docs/spec/SPEC.md) |

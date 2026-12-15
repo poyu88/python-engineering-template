@@ -125,7 +125,7 @@ python-engineering-template/
 | [`docs/VERIFICATION_PENDING.md`](docs/VERIFICATION_PENDING.md) | 持久化待驗證事項 |
 | [`docs/ENGINEERING_BACKLOG.md`](docs/ENGINEERING_BACKLOG.md) | 延後／實驗性技術債（不得擅自啟動） |
 | [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) | 已知限制（不得假裝已完成） |
-| [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) | 備份／產物分類；Temp 任務目錄／產物命名（§3）；暫存環境的管理與清理方案 B（§7） |
+| [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md) | 備份／產物分類；工作區辨識／用途分界／存取確認（§1.1）；Temp 任務目錄／產物命名（§3）；暫存環境的管理與清理方案 B（§7） |
 | [`docs/test/TDD.md`](docs/test/TDD.md) | RED → GREEN → REFACTOR → REGRESSION |
 | [`docs/prd/PRD.md`](docs/prd/PRD.md)／[`docs/spec/SPEC.md`](docs/spec/SPEC.md) | 產品需求／技術契約（新專案須重寫） |
 
@@ -306,6 +306,7 @@ doc：建立品質開發流程主文件
 |---|---|
 | 唯一根 | Owner 指定**唯一**永久備份根與暫存根；Agent 不得擅自另建永久備份根 |
 | 長期授權 Temp 工作區 | Temp Root 下可設長期工作區；各專案專案子目錄再依任務建子目錄；免每次重申請目錄權限 |
+| 工作區辨識／存取確認（§1.1） | 辨識身分／Repo／授權範圍；Temp Root ≠ 可寫入工作區；優先重用授權 Workspace；工具暫存 ≠ 正式移交；Access Denied 分層處置（權威全文見 Backup Policy **§1.1**；執行階段見 Workflow §2.9.2） |
 | 任務目錄／產物命名（§3） | 新任務目錄：`YYYYMMDD_任務識別_任務名稱`；檔案原則扁平：`YYYYMMDD_序號或階段_用途.ext`；僅必要時建子目錄；Temp 根／任務 README 僅導覽；歷史目錄不強制改名。權威全文見 Backup Policy **§3** |
 | 永久 vs 可重建 | Backup／正式 repo／共用 Cache／他專案 ≠ 可重建 Temp |
 | 證據移交 | Implementation／Independent CR → 授權 Temp；Owner／Owner Archive Agent → Backup＋`BACKUP_INDEX` |

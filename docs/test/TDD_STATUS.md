@@ -67,3 +67,20 @@
 | 本輪文件同步 | README／CHANGELOG／STANDARDS_VERSION／VERIFICATION_PENDING／本檔追加；本 Commit 為文件同步（部分封存紀錄；≠ VP-006 PASS） |
 | VP-004／005／006 | PASS／PASS／**PENDING**（未覆寫歷史 VP-004） |
 | 範圍 | 不重開 P0／P1／ICR／Final Acceptance；不改業務程式／CI／Hooks／ACL |
+
+### 2026-12-15 — Workspace Governance WS-01～WS-08（文件候選；追加）
+
+| 階段 | 指令 | Exit | 結果 |
+|---|---|---|---|
+| SYNC | `uv sync --locked --dev` | 0 | Checked 16 packages |
+| LINT | `uv run --locked ruff check .` | 0 | All checks passed |
+| FORMAT | `uv run --locked ruff format --check .` | 0 | 37 files already formatted |
+| MYPY | `uv run --locked mypy` | 0 | Success: no issues found in 8 source files |
+| REGRESSION | `uv run --locked pytest -q` | 0 | **26 passed**；branch cov 100%（門檻 80%）；1× PytestCacheWarning（`.pytest_cache` Access Denied） |
+| Base | `df648aebe7f1390b3059a3f9ad45fcb55bb2d9ea`（origin/master；含 PR #18 tip） | — | — |
+| 範圍 | Backup §1.1／Workflow §2.9.2／Integrity §2.5／AGENTS／README／dev-workflow-rule；無業務程式／CI／Hooks／ACL／DEFERRED；**未**用尚未生效新條款豁免本輪 | — | — |
+| Owner 對齊重跑 | Owner Authorization 後微調 §1.1／§2.9.2 用語；完整本機五項再跑均 exit 0／26 passed（同上） | — | — |
+| Remote CI | 授權後於 PR 執行（見 PR／Actions；本列 Commit 前仍記待遠端） | — | — |
+| Independent CR | **未執行**（不得自稱為 ICR；待 PR 後獨立審查） | — | — |
+| Commit／PR | 授權進行中（見 Git／PR） | — | — |
+| VP-006 | **PENDING**（維持；本輪不改 PASS；Task A 移交≠完整封存） | — | — |
