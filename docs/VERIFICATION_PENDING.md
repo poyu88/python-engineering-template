@@ -180,7 +180,7 @@
 
 | ID | Requirement | Acceptance Criteria | Status | Reason | Evidence | Next Action |
 |---|---|---|---|---|---|---|
-| VP-005 | 本輪（Governance Refinement）遠端 CI | GitHub Actions 必要 Job Success 且 `headSha`＝本輪 Candidate／PR Head | PENDING | 授權前未跑遠端 CI；Push／PR 後依實際 Run 更新（不得套用歷史 VP-001 證據） | none（待本輪 PR CI） | Push／PR 後核對 Run ID／Head SHA／結論 |
+| VP-005 | 本輪（Governance Refinement）遠端 CI | GitHub Actions 必要 Job Success 且 `headSha`＝本輪 Candidate／PR Head | **PASS** | PR [#17](https://github.com/poyu88/python-engineering-template/pull/17) CI Run [`49493502452`](https://github.com/poyu88/python-engineering-template/actions/runs/49493502452) SUCCESS；jobs ruff／mypy／pytest 皆 success；`headSha`＝`84ef3ca2c41cc21c0da247ed544cc0c75502efb4`＝Candidate／PR Head。**僅**本輪遠端 CI；**≠** Independent CR／Final Acceptance；**≠** 覆寫歷史 VP-001 | Run 49493502452；PR #17 | 無（本輪 CI）；後續 tip 若變更須重核 |
 | VP-006 | 本輪工程證據移交至 Owner 指定授權 Temp／封存路徑 | Gap Matrix／品質檢查摘要已置於授權 Temp（或 Owner 指定可寫入移交位置）且可追溯 | PENDING | **實際觀測**：目前開發身分對既有授權 Temp Root（`…/_temp`）`New-Item`／`icacls` 得到 **Access Denied**（運行時拒絕存取）。**不可推論**：整體帳號隔離驗收已通過；ACL 設計文件≠本項 PASS；亦≠正式資料完整性已驗證。未改 ACL、未擴大權限、未碰私人 Backup | Agent store 摘要（可寫入暫存證據，**≠**授權 Temp 移交完成）；工作區未提交 diff／本機品質檢查紀錄 | Owner／可信管理環境集中接收 diff 與報告後寫入授權 Temp／封存；本輪不要求切換帳號 |
 | — | 既有 VP-004 | 治理 1.1 Independent CR 閉環 | **PASS**（歷史維持） | **未改動**；本輪不得覆寫 | 見主表／Stage B.2 | 無 |
 | — | VP-002-D／VP-003 | （既有） | PENDING | 維持原裁決；本輪不處理 | 見 Stage E | 另案 |

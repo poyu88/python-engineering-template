@@ -4,13 +4,14 @@
 
 > 文件規範字串仍為 `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）維持發布基準。下列為 master 後續治理文件合併追溯，**不得**冒充已打新 Tag／Release。
 
-### 本輪候選 — Governance Refinement P0／P1（2026-12-15）
+### PR #17 — Governance Refinement P0／P1（2026-12-15；**未** Merge）
 
-- Base：`origin/master`＝`8d69dfaaa9cb22542f019293714e2997134ddea8`（PR #16 Merge）。
-- Owner P0：執行身分依風險／資料接觸；開發身分隔離目的＝技術權限防護正式資料；可信管理環境（抽象，不硬編碼帳號）；ICR 獨立性不以 OS 帳號為唯一標準；避免形式化帳號切換；P8／P8a／正式資料保護維持。
-- P1 增量：三層安全隔離（§2.10.1）、風險／變更影響導向驗證與合格環境重用（§2.9.1）、驗收／權限證據分層（Integrity §2.5／§2.6）、避免重開已完成驗收。
-- VP 編號：既有 **VP-004＝PASS**（1.1 ICR 閉環）未覆寫；本輪新增 **VP-005**（遠端 CI）、**VP-006**（授權 Temp 證據移交；Access Denied≠隔離驗收 PASS）。
-- 下游 Adoption／Merge／Tag：**未**執行；Independent CR／Final Acceptance：**待**。
+- PR [#17](https://github.com/poyu88/python-engineering-template/pull/17) **OPEN**（待 Independent CR／Owner Acceptance；**未**授權 Merge）。
+- Base：`8d69dfaaa9cb22542f019293714e2997134ddea8`（PR #16 Merge）。
+- Governance Candidate：`84ef3ca2c41cc21c0da247ed544cc0c75502efb4`（`doc：抽象化執行身分與風險導向工程治理`）。
+- Owner P0／P1：執行身分依風險；可信管理環境；ICR 獨立性；三層隔離；風險／影響導向驗證；證據分層；P8／P8a 維持（詳見 PR 與 Workflow／Integrity／Security）。
+- VP：既有 **VP-004＝PASS** 未覆寫；**VP-005＝PASS**（本輪 PR CI `49493502452`，`headSha`＝Candidate）；**VP-006＝PENDING**（授權 Temp 移交；Access Denied≠隔離驗收 PASS）。
+- 下游 Adoption／Merge／Tag：**未**執行。
 
 ### PR #16 — Post PR#15 工程整合（2026-12-14）
 

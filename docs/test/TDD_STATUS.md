@@ -53,6 +53,6 @@
 | REGRESSION | `uv run --locked pytest`／`-q`（Commit 前重跑） | 0 | **26 passed**；branch cov 100%（門檻 80%）；1× PytestCacheWarning（`.pytest_cache` Access Denied） |
 | 範圍 | 僅治理文件／Rules／範本；無業務程式／CI／Hooks／ACL／DEFERRED 啟動；**未**用 §2.9.1 新例外豁免本輪 | — | — |
 | VP 編號修正 | 誤用歷史 VP-004 → 改 **VP-006**（Temp 移交）；本輪 CI＝**VP-005**；歷史 VP-004＝PASS **未覆寫** | — | — |
-| Remote CI | 見 **VP-005**（Push／PR 後更新） | — | — |
+| Remote CI | **VP-005＝PASS**：PR #17 Run `49493502452` SUCCESS；`headSha`＝`84ef3ca…`＝Candidate／PR Head | — | — |
 | Independent CR | **未執行**（不得自稱為 ICR） | — | — |
-| Commit | Owner 已授權本輪 Commit／Push／PR | — | — |
+| Commit／PR | Candidate `84ef3ca…`；PR [#17](https://github.com/poyu88/python-engineering-template/pull/17) OPEN；**未** Merge | — | — |
