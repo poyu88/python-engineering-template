@@ -41,3 +41,18 @@
 | 範圍 | 僅 N-01～N-07 衛生整理；無新功能／無 DEFERRED 啟動 |
 | Remote CI | **NOT_RUN** |
 | Commit | **NOT_COMMITTED**（待 Owner 授權 Phase 4） |
+
+### 2026-12-15 — Governance Refinement P0／P1（文件）
+
+| 階段 | 指令 | Exit | 結果 |
+|---|---|---|---|
+| SYNC | `uv sync --locked --dev` | 0 | Checked 16 packages |
+| LINT | `uv run --locked ruff check .` | 0 | All checks passed |
+| FORMAT | `uv run --locked ruff format --check .` | 0 | 37 files already formatted |
+| MYPY | `uv run --locked mypy` | 0 | Success: no issues found in 8 source files |
+| REGRESSION | `uv run --locked pytest`／`-q`（Commit 前重跑） | 0 | **26 passed**；branch cov 100%（門檻 80%）；1× PytestCacheWarning（`.pytest_cache` Access Denied） |
+| 範圍 | 僅治理文件／Rules／範本；無業務程式／CI／Hooks／ACL／DEFERRED 啟動；**未**用 §2.9.1 新例外豁免本輪 | — | — |
+| VP 編號修正 | 誤用歷史 VP-004 → 改 **VP-006**（Temp 移交）；本輪 CI＝**VP-005**；歷史 VP-004＝PASS **未覆寫** | — | — |
+| Remote CI | 見 **VP-005**（Push／PR 後更新） | — | — |
+| Independent CR | **未執行**（不得自稱為 ICR） | — | — |
+| Commit | Owner 已授權本輪 Commit／Push／PR | — | — |

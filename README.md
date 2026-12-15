@@ -182,13 +182,13 @@ flowchart LR
 
 | 角色 | 責任 |
 |---|---|
-| **Owner** | Final Acceptance、風險裁決、Commit／Push／PR／Merge／Tag **授權**、核發開發憑證、啟動 DEFERRED、指定備份／暫存根與可信環境；管理帳號側重封存／INDEX／復原／Temp 清理／高 NTFS |
-| **Implementation Agent** | 依 TDD 實作；誠實標示四態；於**開發帳號**授權下 Git（含 Workflow 變更之 Push／PR）；Closeout；證據至授權 Temp；提出清理清單 |
-| **Independent CR Agent** | 非實作者審查；隔離驗證；報告與 Evidence Index／SHA-256；證據移交 Temp；未授權不得改碼或 Merge |
+| **Owner** | Final Acceptance、風險裁決、Commit／Push／PR／Merge／Tag **授權**、核發開發憑證、啟動 DEFERRED、指定備份／暫存根與可信管理／執行環境；高權限操作（封存／INDEX／復原／Temp 清理／高系統權限）於可信環境 |
+| **Implementation Agent** | 依 TDD 實作；誠實標示四態；於**開發身分**授權下 Git（含 Workflow 變更之 Push／PR）；Closeout；證據至授權 Temp；提出清理清單 |
+| **Independent CR Agent** | 非實作者審查；隔離驗證；報告與 Evidence Index／SHA-256；證據移交 Temp；未授權不得改碼或 Merge；獨立性不以 OS 帳號不同為唯一標準 |
 | **Owner Archive Agent** | 永久封存、SHA-256／INDEX、§7 結案 Temp 清理與清理紀錄（**執行角色，非決策**） |
 | **UAT 執行者** | 依範本做使用者場景驗收；產出進隔離路徑；不得寫正式資料路徑 |
 
-細節見 [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §1.1／§2.12。Implementation／Independent CR **不得**自行結案 Temp 清理或寫私人 Backup。**不得**僅因改 CI YAML 就改切 Owner 管理帳號。
+細節見 [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §1.1／§2.12。Implementation／Independent CR **不得**自行結案 Temp 清理或寫私人 Backup。**不得**僅因改 CI YAML 就改切較高權限管理身分；亦**不得**為形式化角色分離增加不必要帳號切換。開發身分隔離目的為技術權限防護正式資料，**非**依工作名稱強制分配 OS 帳號。
 
 ### 5.3 各階段授權（強制）
 

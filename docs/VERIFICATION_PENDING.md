@@ -172,6 +172,21 @@
 
 ---
 
+## Stage F — Governance Refinement P0／P1（2026-12-15；不抹史）
+
+> **來源**：Owner TASK Governance Refinement；Implementation 於開發身分執行。  
+> **範圍**：母版治理文件增量；**不**改業務程式／CI／Hooks／ACL／憑證；**不**代 Independent CR／Final Acceptance。  
+> **編號核對**：既有主表 **VP-004＝PASS**（治理 1.1 Independent CR 閉環）**維持不變、不得覆寫**。本輪新增使用未占用之 **VP-005**（本輪遠端 CI）、**VP-006**（本輪授權 Temp 證據移交）。Base 無 VP-005／VP-006。
+
+| ID | Requirement | Acceptance Criteria | Status | Reason | Evidence | Next Action |
+|---|---|---|---|---|---|---|
+| VP-005 | 本輪（Governance Refinement）遠端 CI | GitHub Actions 必要 Job Success 且 `headSha`＝本輪 Candidate／PR Head | PENDING | 授權前未跑遠端 CI；Push／PR 後依實際 Run 更新（不得套用歷史 VP-001 證據） | none（待本輪 PR CI） | Push／PR 後核對 Run ID／Head SHA／結論 |
+| VP-006 | 本輪工程證據移交至 Owner 指定授權 Temp／封存路徑 | Gap Matrix／品質檢查摘要已置於授權 Temp（或 Owner 指定可寫入移交位置）且可追溯 | PENDING | **實際觀測**：目前開發身分對既有授權 Temp Root（`…/_temp`）`New-Item`／`icacls` 得到 **Access Denied**（運行時拒絕存取）。**不可推論**：整體帳號隔離驗收已通過；ACL 設計文件≠本項 PASS；亦≠正式資料完整性已驗證。未改 ACL、未擴大權限、未碰私人 Backup | Agent store 摘要（可寫入暫存證據，**≠**授權 Temp 移交完成）；工作區未提交 diff／本機品質檢查紀錄 | Owner／可信管理環境集中接收 diff 與報告後寫入授權 Temp／封存；本輪不要求切換帳號 |
+| — | 既有 VP-004 | 治理 1.1 Independent CR 閉環 | **PASS**（歷史維持） | **未改動**；本輪不得覆寫 | 見主表／Stage B.2 | 無 |
+| — | VP-002-D／VP-003 | （既有） | PENDING | 維持原裁決；本輪不處理 | 見 Stage E | 另案 |
+
+---
+
 ## 登記示例（範本列，非本輪主張已驗證）
 
 | ID | Requirement | Acceptance Criteria | Status | Reason | Evidence | Next Action |

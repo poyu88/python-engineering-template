@@ -4,6 +4,19 @@
 
 > 文件規範字串仍為 `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）維持發布基準。下列為 master 後續治理文件合併追溯，**不得**冒充已打新 Tag／Release。
 
+### 本輪候選 — Governance Refinement P0／P1（2026-12-15）
+
+- Base：`origin/master`＝`8d69dfaaa9cb22542f019293714e2997134ddea8`（PR #16 Merge）。
+- Owner P0：執行身分依風險／資料接觸；開發身分隔離目的＝技術權限防護正式資料；可信管理環境（抽象，不硬編碼帳號）；ICR 獨立性不以 OS 帳號為唯一標準；避免形式化帳號切換；P8／P8a／正式資料保護維持。
+- P1 增量：三層安全隔離（§2.10.1）、風險／變更影響導向驗證與合格環境重用（§2.9.1）、驗收／權限證據分層（Integrity §2.5／§2.6）、避免重開已完成驗收。
+- VP 編號：既有 **VP-004＝PASS**（1.1 ICR 閉環）未覆寫；本輪新增 **VP-005**（遠端 CI）、**VP-006**（授權 Temp 證據移交；Access Denied≠隔離驗收 PASS）。
+- 下游 Adoption／Merge／Tag：**未**執行；Independent CR／Final Acceptance：**待**。
+
+### PR #16 — Post PR#15 工程整合（2026-12-14）
+
+- PR [#16](https://github.com/poyu88/python-engineering-template/pull/16) **MERGED**（merge commit `8d69dfaaa9cb22542f019293714e2997134ddea8`）。
+- 內容：整合 PR#12～#15 與 VP-003 Runtime 進度之文件追溯（詳見該 PR）。
+
 ### PR #15 — NOTE-ICR-02 文件 CLOSED（2026-12-14）
 
 - PR [#15](https://github.com/poyu88/python-engineering-template/pull/15) **MERGED**（merge commit）。

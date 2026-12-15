@@ -17,7 +17,8 @@
 | 備份／產物分類／Temp 任務目錄與產物命名／暫存環境的管理與清理方案 B | [`docs/BACKUP_AND_ARTIFACT_POLICY.md`](docs/BACKUP_AND_ARTIFACT_POLICY.md)（§3 命名權威；§7 清理唯一權威；結案例行清理由 Owner 或 Owner Archive Agent 執行） |
 | 正式角色與證據移交 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §1.1／§2.7.1／§2.12 |
 | 資安政策（機密／憑證／威脅類別／事件） | [`docs/SECURITY_POLICY.md`](docs/SECURITY_POLICY.md) |
-| 風險導向隔離／文件與 SHA 追溯 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §2.10／§2.11 |
+| 風險導向隔離／三層隔離／文件與 SHA 追溯 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §2.9.1／§2.10／§2.10.1／§2.11 |
+| 執行身分／可信管理環境／ICR 獨立性 | [`docs/DEVELOPMENT_WORKFLOW.md`](docs/DEVELOPMENT_WORKFLOW.md) §1.1／§2.7；[`docs/SECURITY_POLICY.md`](docs/SECURITY_POLICY.md) REQ-P5a |
 | 產品需求 | [`docs/prd/PRD.md`](docs/prd/PRD.md) |
 | 技術契約 | [`docs/spec/SPEC.md`](docs/spec/SPEC.md) |
 | 工具與依賴 | `pyproject.toml`／`uv.lock` |
@@ -33,10 +34,12 @@ Cursor Rules（`.cursor/rules/*.mdc`）與 [`BUGBOT.md`](.cursor/BUGBOT.md) 僅�
 
 | 角色 | 責任（摘要） | 不得 |
 |---|---|---|
-| Implementation Agent | 實作、測試、授權下之 Git 操作（開發帳號：Commit／Push／PR／經授權 Merge）、Closeout 文件、證據輸出至授權 Temp、提出清理清單 | 冒充 Independent CR；寫私人 Backup／`BACKUP_INDEX`；自行結案 Temp 清理；擅自個人 Token／擴大權限 |
-| Independent CR Agent | 獨立審查、隔離驗證、報告與 Evidence Index／SHA-256、證據移交至授權 Temp | 擅自修碼或代 Final Acceptance；取得私人 Backup；結案 Temp 清理 |
-| Owner Archive Agent | 永久封存、SHA-256 核對、`BACKUP_INDEX`、§7 結案 Temp 清理與清理紀錄（**執行角色，非決策角色**） | 代 Final Acceptance／風險接受／發布裁決；執行未受信任之開發程式／Hooks／venv 作為正式依據 |
-| Owner | 契約與 Final Acceptance、風險裁決、各階段授權、指定 Temp／Backup Root 與可信環境；核發開發憑證（非代行日常 Push） | —（最終決策不得由 Agent 代行） |
+| Implementation Agent | 實作、測試、授權下之 Git 操作（開發身分：Commit／Push／PR／經授權 Merge）、Closeout 文件、證據輸出至授權 Temp、提出清理清單 | 冒充 Independent CR；寫私人 Backup／`BACKUP_INDEX`；自行結案 Temp 清理；擅自個人 Token／擴大權限 |
+| Independent CR Agent | 獨立審查、隔離驗證、報告與 Evidence Index／SHA-256、證據移交至授權 Temp（獨立性＝角色／工作階段／證據；不以 OS 帳號不同為唯一標準） | 擅自修碼或代 Final Acceptance；取得私人 Backup；結案 Temp 清理 |
+| Owner Archive Agent | 永久封存、SHA-256 核對、`BACKUP_INDEX`、§7 結案 Temp 清理與清理紀錄（**執行角色，非決策角色**；於 Owner 指定可信環境） | 代 Final Acceptance／風險接受／發布裁決；執行未受信任之開發程式／Hooks／venv 作為正式依據 |
+| Owner | 契約與 Final Acceptance、風險裁決、各階段授權、指定 Temp／Backup Root 與可信管理／執行環境；核發開發憑證（非代行日常 Push） | —（最終決策不得由 Agent 代行） |
+
+執行身分與隔離程度依資料接觸、執行物可信度、權限與副作用決定；開發身分隔離目的為技術權限防護正式資料，**非**依工作名稱強制分配 OS 帳號。低風險文件／紀錄／證據核對／Closeout 得由 Owner 授權於**可信管理環境**完成。細節見 Workflow §1.1／§2.7／§2.10.1；**不**放寬正式資料保護或 REQ-P8／P8a。
 
 ## 中文品質與 README 維護（長期要求）
 

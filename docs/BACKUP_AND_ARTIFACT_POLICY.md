@@ -41,6 +41,8 @@
 **不得**另建第二套永久索引、自動分類服務或自訂管理工具。
 **不得**於通用規範硬編碼個別產品、Windows 帳號、私人絕對路徑、特定 IDE 或產品任務編號。
 
+執行身分與隔離程度依資料接觸範圍、執行物可信程度、權限需求及副作用決定（見 [`DEVELOPMENT_WORKFLOW.md`](DEVELOPMENT_WORKFLOW.md) §1.1）。對不涉及正式資料、不執行未受信任程式且風險可控的文件維護、工程紀錄、證據核對與 Closeout，得由 Owner 授權於其指定之**可信管理環境**完成；**不**要求僅為形式化角色分離而切換 OS 帳號。永久封存、`BACKUP_INDEX`、復原驗證與 §7 Temp 清理之執行者與條件**不因**本段而放寬。
+
 ### 3.1 任務目錄
 
 專案 Temp 工作區下，**後續新增**工程任務目錄統一採用：
@@ -232,5 +234,5 @@ NTFS hardlink／junction／symlink 可能使「刪除邏輯 MB」遠大於「實
 1. Implementation／Independent CR Agent 將必要證據置於授權 Temp，並提供交接清單。
 2. Owner／Owner Archive Agent 核對後封存至唯一 Backup Root，並更新私人 `BACKUP_INDEX`。
 3. **封存與 INDEX 核對完成前，不得清理對應 Temp。**
-4. Owner 可集中處理多個已完成任務之封存與清理，以減少反覆切換執行環境。
+4. Owner 可集中處理多個已完成任務之封存與清理，以減少反覆切換執行環境。當既有正式驗收、Merge、Closeout、永久封存或 INDEX 核對已完成，**不應**僅因角色分工或文件同步需求重新開啟已完成的工程驗收；必要更新依實際差異做適當程度核對（對齊 Workflow §2.12）。
 5. 永久封存**不是**每個 PR Merge 的強制前置條件；允許 Merge 後集中封存。

@@ -85,12 +85,16 @@ PRD / SPEC
 
 **最終決策權不得由任何 Agent 代行。**
 
-#### 執行帳號與 Git 操作分工（精簡）
+#### 執行身分、隔離程度與 Git 操作分工
 
-1. **開發帳號**（Owner 指定之日常開發身分）：在任務授權下執行一般開發、本機 Commit、Push、遠端分支、PR、CI 觀察、Independent CR，以及經 Owner 明確授權之 Merge。
-2. **不得**僅因變更 `.github/workflows` 或其他 CI／Hook 設定檔，就要求切換至 Owner 管理帳號或改由管理帳號代為 Push／開 PR。
-3. **Owner 管理帳號**主要用於：永久封存、私人 `BACKUP_INDEX`、復原驗證、Temp 清理，以及確實需要較高 NTFS／系統權限之操作（可由 Owner 本人或 Owner Archive Agent 於可信環境執行）。
-4. **憑證分界**：允許使用 **Owner 核發、限定於指定開發身分與授權 Git 操作**之開發憑證（[`SECURITY_POLICY.md`](SECURITY_POLICY.md) §3.3 Owner 裁決 2026-12-14 第 1 點）；**禁止** Agent 擅自取得、自製或擴大個人／高權限 Token（REQ-C2）；COND-C5 廣域／第二套制度仍 DEFERRED（同節第 2 點）。
+**目的（強制）**：開發／作業身分隔離的核心目的，是以**技術權限**防止 Agent 未經授權接觸、修改或破壞正式資料，**不是**依工作名稱強制分配作業系統帳號。
+
+1. **依風險選擇執行身分與隔離程度**：應依實際資料接觸範圍、執行物可信程度、權限需求及可能副作用決定（與 §2.10 風險導向隔離一致）；不得僅依角色職稱或工作名稱機械切換帳號。
+2. **開發身分**（Owner 指定之日常開發身分）：在任務授權下執行一般開發、本機 Commit、Push、遠端分支、PR、CI 觀察，以及經 Owner 明確授權之 Merge。必要 Independent CR 另依 §2.7 獨立性條件指派。
+3. **不得**僅因變更 `.github/workflows` 或其他 CI／Hook 設定檔，就要求切換至較高權限管理身分或改由該身分代為 Push／開 PR。
+4. **Owner 指定的可信管理環境**：對不涉及正式資料、不執行未受信任程式，且風險可控的文件維護、工程紀錄、Git 操作、證據核對與 Closeout，得由 Owner 授權於其指定之**可信管理環境**直接完成。通用正文**不得**硬編碼個別 OS 使用者名稱。永久封存、私人 `BACKUP_INDEX`、復原驗證、Temp 清理，以及確實需要較高系統／檔案系統權限之操作，仍由 Owner 本人或 Owner Archive Agent 於可信環境執行（見 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md) §7；對齊 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) REQ-P8／P8a）。
+5. **避免形式化成本**：不得為形式上的角色分離，增加不必要的帳號切換、重複驗證或管理成本。既有正式資料保護、最小權限、憑證管理、REQ-P8／P8a 及必要 Independent CR **維持有效**；本節**不**放寬正式資料存取，亦**不**構成 Agent 擴大權限之授權。
+6. **憑證分界**：允許使用 **Owner 核發、限定於指定開發身分與授權 Git 操作**之開發憑證（[`SECURITY_POLICY.md`](SECURITY_POLICY.md) §3.3 Owner 裁決 2026-12-14 第 1 點）；**禁止** Agent 擅自取得、自製或擴大個人／高權限 Token（REQ-C2）；COND-C5 廣域／第二套制度仍 DEFERRED（同節第 2 點）。
 
 ---
 
@@ -109,8 +113,8 @@ PRD / SPEC
 - Commit：`add|fix|restruct|test|doc`＋繁中（`commit-rule.mdc`）。
 - Agent 僅在明確授權時 Commit；不得自行 Push／PR／Merge。
 - **禁止 Force Push（無例外）**。
-- 不得擅自使用**個人** Token，或擅自擴大寫入權限。Owner 核發之開發憑證、於指定開發帳號執行已授權之 Push／PR／Merge，**不**視為「擅自使用個人 Token」。
-- Workflow／CI YAML 變更之 Push／PR：仍由**開發帳號**在授權下執行；**不**因此改走 Owner 管理帳號。
+- 不得擅自使用**個人** Token，或擅自擴大寫入權限。Owner 核發之開發憑證、於指定開發身分執行已授權之 Push／PR／Merge，**不**視為「擅自使用個人 Token」。
+- Workflow／CI YAML 變更之 Push／PR：仍由**開發身分**在授權下執行；**不**因此改走較高權限管理身分。
 
 ### 2.6 GitHub Actions CI
 
@@ -131,6 +135,7 @@ PRD / SPEC
 Finding 欄位：Finding ID、Severity、File、Line、Evidence、Violated Rule、Risk、Required Fix、Verification Method。
 Reviewer 未授權不得改碼或 Merge。
 實作 Agent **不得**以自我檢查冒充 Independent CR。
+Independent CR 之獨立性以**實際審查角色、工作階段及證據獨立性**判定；**不以**作業系統帳號不同作為唯一標準。**禁止**實作者僅藉由切換角色名稱、重新開啟工作階段或切換帳號，將自我檢查冒充 Independent CR。
 涉及 I/O、Web、SQL、匯出、路徑、憑證或部署之變更，Reviewer 應對照 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) §6／§3 列出適用 Finding（引用控制 ID）。
 
 ### 2.7.1 Independent CR 證據移交
@@ -155,17 +160,56 @@ UAT 個別項目結果使用工程四態；整體結論欄位語意見 UAT 範�
 
 規格＋TDD／本機成熟工具＋CI＋CR＋UAT（適用時）＋**使用者明確授權**。合併後核對 SHA／PR／master／CI。
 
+### 2.9.1 風險及變更影響導向的驗證
+
+依實際變更內容及影響範圍，決定適用的驗證項目及驗證程度。**不得**僅依副檔名為 Markdown（或位於 `docs/`）即判定低風險。**不得**取消適用的必要品質門檻；**不得**以尚未生效的新規則豁免本輪自身驗收。一般工程變更**保留**既有本機完整成熟工具／Regression 合併門檻。
+
+#### 有條件之純文件／工程紀錄例外
+
+在**不降低**既有必要驗收門檻之前提下，若變更同時滿足下列**全部**條件，可評估是否豁免**本機完整產品／全庫 Regression**（該項工程驗證結果標 **`N/A`** 並附依據；其餘適用檢查仍須完成）：
+
+1. `git diff`（相對已受驗 Base／Candidate）可證明變更**僅**涉及授權文件、說明文字或工程追溯紀錄。
+2. **不**影響產品行為、測試契約、依賴、CI、部署或正式資料操作。
+3. Owner 已於**該次任務授權**中明確同意適用本例外。
+4. Independent CR（或明示 Delta Review）核對實際差異符合上述條件。
+
+強制邊界：
+
+- **不得**僅因檔案副檔名為 Markdown（或位於 `docs/`）即認定適用。
+- 豁免**僅**限本機完整產品／全庫 Regression；**不**取消其他適用品質檢查（例如 ruff／format／mypy、遠端 CI、Independent CR／Delta、SHA 一致性與證據追溯、Owner Final Acceptance）。
+- 條件已主張適用但尚未完成 Independent CR 核對／尚未裁決者：維持 **`PENDING`**；**禁止**將未執行測試標為 `PASS`；**禁止**覆寫歷史測試／驗收證據。
+- Candidate 或變更範圍改變時，須**重新**核對豁免適用性。
+- 修訂本驗收制度本身之變更，在新條款生效前仍依**當時有效**規則完成適用驗證。
+
+#### 合格環境及既有證據重用
+
+1. **優先重用**已符合本輪風險之合格環境（受驗版本明確、工作區狀態符合驗收要求、依賴版本可追溯、資料與執行環境符合隔離要求、既有證據對目前驗收範圍仍有效）。
+2. 若無合格環境，**經任務授權後**，僅得於 Owner 指定之唯一 Temp Root／專案子目錄建立 Worktree 或 Clean Clone；**不得**擅自另闢或擴張「授權工作區」。
+3. **不得**僅因更換帳號、Agent 或工作階段，即要求無必要的重新 Clone、重建 venv、重跑全部測試或重複驗證。
+4. 必要 Independent CR 的獨立驗證仍應完成；不同 Candidate 的驗收證據**不得**任意混用。
+5. **禁止**以 OS／ACL 帳號隔離取代版本核對、測試執行證據或 Candidate 一致性驗證。
+
 ### 2.10 風險導向獨立驗收環境（Isolated Verification）
 
 依**風險**選擇隔離程度；**不**預設一律 Full Clean Clone。
 UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/UAT_TEMPLATE.md)；TDD 測資見 [`test/TDD.md`](test/TDD.md)；Temp／Backup／清理權威見 [`BACKUP_AND_ARTIFACT_POLICY.md`](BACKUP_AND_ARTIFACT_POLICY.md)（含 **§7 方案 B**；本檔不重寫清理正文）。
 
+#### 2.10.1 三層安全隔離（增補；原情境表仍適用）
+
+明確區分下列三層；各層目的不同，**不得互相取代**：
+
+| 層 | 含義 | 強制要點 |
+|---|---|---|
+| A. OS／ACL／身分與存取權限隔離 | 作業系統身分與檔案／資源存取控制 | Agent **不得**繞過；不可用 → `PENDING`。目的為技術權限防護正式資料，**非**形式化帳號分配（見 §1.1） |
+| B. Git 工作區／Worktree／Clean Clone／venv 隔離 | 工程驗收用版本與執行環境隔離 | ≠ OS 沙箱；Temp 僅限 Owner 指定之唯一 Temp Root／專案子目錄 |
+| C. 已驗收、受保護的可信正式執行環境 | 正式／準正式作業入口 | 須使用已經驗收、經核准且可追溯版本之可信程式，以及低權限開發身分無權任意修改之執行環境（對齊 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) REQ-P8／P8a）。**不得**以仍可任意修改之工作樹、Git Hooks 或 venv 作為正式入口。正式部署具體實作另案 |
+
 | 驗證目的 | 建議隔離 | 必要內容 | 明確限制 |
 |---|---|---|---|
 | 日常 Development／TDD／局部 RED–GREEN | 開發工作區＋`tmp_path`／合成測資 | 受測程式＋測試 | ≠ Independent CR／正式 UAT |
 | Development CR／局部診斷 | 輕量抽出、Targeted Copy，或 Worktree | 相關路徑＋鎖定依賴版本 | 不可冒充 Full Independent CR |
-| 本機完整工具回歸（非 CR） | Worktree 或 clone；獨立 `.venv`；**可**共用 uv Cache | 全樹必要原始碼＋`uv.lock`＋成熟工具 | 須記錄 SHA；≠ 遠端 CI |
-| **Final Independent CR** | **優先 Clean Clone**（允許 **shallow** @ Candidate）；獨立 `.venv`；共用 uv Cache 可接受 | 完整必要程式／測試／文件／鎖定依賴；Base→Candidate 比對；與 CI Head 核對 | **局部抽樣 ≠ Full CR**；不得與正式專案共用正在使用的 venv |
+| 本機完整工具回歸（非 CR） | Worktree 或 clone；獨立 `.venv`；**可**共用 uv Cache；**優先重用**合格環境（§2.9.1） | 全樹必要原始碼＋`uv.lock`＋成熟工具 | 須記錄 SHA；≠ 遠端 CI |
+| **Final Independent CR** | **優先重用**合格獨立環境；否則 Clean Clone（允許 **shallow** @ Candidate）；獨立 `.venv`；共用 uv Cache 可接受 | 完整必要程式／測試／文件／鎖定依賴；Base→Candidate 比對；與 CI Head 核對 | **局部抽樣 ≠ Full CR**；不得與正式專案共用正在使用的 venv |
 | Formal／真實資料 UAT | 隔離環境＋**經授權**之必要測資；產出進 Backup 或既有 UAT 隔離路徑（§2.8） | 受驗 SHA、獨立預期／oracle、報告、Manifest | **不得**直接操作正式資料；不得把私人／敏感測資提交 PUBLIC repo |
 | CI | 遠端 Job 各自環境 | 以 YAML 為準 | **不代表**本機已完成安全隔離 |
 | 平行開發 | Git Worktree | 共享 `.git` 物件 | ≠ OS 沙箱；正式 CR 仍宜另建 Clean Clone |
@@ -173,10 +217,11 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 
 共通強制：
 
-- Worktree／Clean Clone／Temp **≠** OS 安全沙箱。
+- Worktree／Clean Clone／Temp **≠** OS 安全沙箱（對齊 §2.10.1 層 B ≠ 層 A）。
 - **禁止**未授權讀寫正式／敏感生產資料庫或正式資料路徑；**禁止**未授權對正式 DB 執行 Migration。
+- `git diff` 為空僅證明所涵蓋 Git 路徑未異動，**不代表**正式資料庫或私人備份內容完整性已驗證。
 - 驗收前檢查：外部路徑、環境變數、私人測資、獨立 venv、DB／產出路徑是否隔離。
-- 空間成本主要常在 `.venv`：優先用共用 uv Cache＋驗後依 Backup Policy §7 清理 Temp；**不得**為省少量原始碼而降低正式 CR／UAT 範圍或獨立性，或增加無益複雜度。
+- 空間成本主要常在 `.venv`：優先重用合格環境與共用 uv Cache＋驗後依 Backup Policy §7 清理 Temp；**不得**為省少量原始碼而降低正式 CR／UAT 範圍或獨立性，或增加無益複雜度；**禁止**無必要每輪強制重建 Clean Clone。
 - 邏輯目錄大小加總（尤 hardlink）**≠** 可釋放實際磁碟空間（見 Backup Policy §7.4）。
 - 缺環境或權限 → 相關項 **`PENDING`**（[`VERIFICATION_PENDING.md`](VERIFICATION_PENDING.md)）；不停止其他可完成工作。
 - 局部驗證 **不得**冒充完整 Regression、Independent CR 或正式 UAT。
@@ -216,7 +261,9 @@ UAT 路徑細節見 §2.8 與 [`test/templates/UAT_TEMPLATE.md`](test/templates/
 Closeout **必須**明確記錄永久封存及暫存清理狀態。尚未完成者應標工程四態之 **`PENDING`**（或等價待辦記述），**不得**以 `PASS` 或 `N/A` 掩蓋待辦。
 根目錄 README 導覽宜於適當時機與實際進度／待辦／基準一致（含封存與 Temp 清理後避免明顯過時狀態）；細節見 [`AGENTS.md`](../AGENTS.md)（**不**另建 README 專用流程，**不**為個別狀態變更反覆開 Closeout PR）。
 
-封存可提前或 Merge 後集中。未完成封存時相關 Temp **禁止**清理。
+當既有正式驗收、Merge、Closeout、永久封存或 INDEX 核對**已完成**，**不應**僅因角色分工或文件同步需求，重新開啟已完成的工程驗收。必要更新應依實際差異，使用適當程度的核對與審查。**不**要求低風險工作必須切換 OS 帳號。Canonical Evidence、歷史 `FAIL`、Backup Policy §7.3 八項清理條件及 Owner 授權要求均維持不變。
+
+封存可提前或 Merge 後集中。未完成封存時相關 Temp **禁止**清理。合格隔離環境**優先重用**（§2.9.1）；永久封存與 INDEX 核對完成前，不得刪除必要 Temp 證據。
 
 ---
 
@@ -242,19 +289,28 @@ Closeout **必須**明確記錄永久封存及暫存清理狀態。尚未完成�
 
 共通資安要求（資料分類、機密與憑證、安全程式設計、可信正式執行、事件處理）見 [`SECURITY_POLICY.md`](SECURITY_POLICY.md)。
 
-本節「擅自使用個人 Token／擅自擴大寫入｜禁止｜無例外」維持有效。Owner 核發開發憑證於開發帳號執行已授權 Git，依 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) §3.3 **Owner 裁決（2026-12-14）**第 1 點（已開放窄範圍）；COND-C5 **其餘廣域／第二套制度**仍 **DEFERRED**（同節第 2 點）。不得以更名規避 DEFERRED；不得將 DEFERRED 解釋為禁止已核發開發憑證之授權 Push／PR／Merge。
+本節「擅自使用個人 Token／擅自擴大寫入｜禁止｜無例外」維持有效。Owner 核發開發憑證於開發身分執行已授權 Git，依 [`SECURITY_POLICY.md`](SECURITY_POLICY.md) §3.3 **Owner 裁決（2026-12-14）**第 1 點（已開放窄範圍）；COND-C5 **其餘廣域／第二套制度**仍 **DEFERRED**（同節第 2 點）。不得以更名規避 DEFERRED；不得將 DEFERRED 解釋為禁止已核發開發憑證之授權 Push／PR／Merge。
 
-技術能力（環境上做得到）**不等於**任務授權；禁止繞過權限（含未授權切換管理帳號、另開高權限 Token）。正式／準正式執行須同時具備適用驗收，以及防止未授權修改之凍結／隔離條件（見該政策 REQ-P8／P8a）。資安事件**不得**擴大 Agent 權限。
+技術能力（環境上做得到）**不等於**任務授權；禁止繞過權限（含**未授權**切換管理身分、另開高權限 Token）。Owner 依 §1.1 授權於可信管理環境完成低風險文件／紀錄／證據核對／Closeout，**不**視為本項所禁止之繞過；亦**不得**以切換帳號或角色名稱冒充 Independent CR 或擴大未授權權限。正式／準正式執行須同時具備適用驗收，以及防止未授權修改之凍結／隔離條件（見該政策 REQ-P8／P8a）。資安事件**不得**擴大 Agent 權限。
 
 ---
 
-## 4. 三種「通過」的定義
+## 4. 三種「通過」的定義與驗收證據分層
 
 | 名稱 | 意義 | 不代表 |
 |---|---|---|
 | 本機成熟工具通過 | 上列 ruff／format／mypy／pytest 各 exit 0，且各項工程狀態可標 `PASS` | 不代表 CI；不代表 UAT；不是 Overall 聚合 |
 | GitHub CI Success | YAML 必要 Job 皆過 | 不代表 UAT；不代表可自動 Merge |
 | 人工 UAT | 使用者驗收並留證據 | 不因工具全綠自動成立 |
+
+驗收證據尚須區分（細節見 [`AGENT_INTEGRITY.md`](AGENT_INTEGRITY.md) §2.5／§2.6）：
+
+1. 工具執行成功（程序 Exit Code）
+2. 個別測試案例通過
+3. 特定需求及契約驗收通過
+4. 真實資料或使用者業務驗收通過
+
+上層成功**不得**自動推論下一層通過。**禁止**新建 Overall PASS 聚合器。
 
 ---
 
