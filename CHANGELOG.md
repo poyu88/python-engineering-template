@@ -4,14 +4,18 @@
 
 > 文件規範字串仍為 `1.2.0-template`；正式 annotated Tag **`v1.2.0`**（peeled `0d85473…`）維持發布基準。下列為 master 後續治理文件合併追溯，**不得**冒充已打新 Tag／Release。
 
-### PR #17 — Governance Refinement P0／P1（2026-12-15；**未** Merge）
+### PR #17 — Governance Refinement P0／P1（2026-12-15；**已** Merge）
 
-- PR [#17](https://github.com/poyu88/python-engineering-template/pull/17) **OPEN**（待 Independent CR／Owner Acceptance；**未**授權 Merge）。
+- PR [#17](https://github.com/poyu88/python-engineering-template/pull/17) **MERGED**（`mergedAt` 2026-12-15T08:11:36Z）。
 - Base：`8d69dfaaa9cb22542f019293714e2997134ddea8`（PR #16 Merge）。
-- Governance Candidate：`84ef3ca2c41cc21c0da247ed544cc0c75502efb4`（`doc：抽象化執行身分與風險導向工程治理`）。
-- Owner P0／P1：執行身分依風險；可信管理環境；ICR 獨立性；三層隔離；風險／影響導向驗證；證據分層；P8／P8a 維持（詳見 PR 與 Workflow／Integrity／Security）。
-- VP：既有 **VP-004＝PASS** 未覆寫；**VP-005＝PASS**（本輪 PR CI `49493502452`，`headSha`＝Candidate）；**VP-006＝PENDING**（授權 Temp 移交；Access Denied≠隔離驗收 PASS）。
-- 下游 Adoption／Merge／Tag：**未**執行。
+- Governance Candidate：`84ef3ca2c41cc21c0da247ed544cc0c75502efb4`；Candidate／PR CI Run [`49493502452`](https://github.com/poyu88/python-engineering-template/actions/runs/49493502452) SUCCESS（`headSha`＝Candidate）。
+- Reviewed Head：`8b0780a49ebcf087c08534dabd048a81d43cd83f`；Reviewed CI Run [`49493841695`](https://github.com/poyu88/python-engineering-template/actions/runs/49493841695) SUCCESS。
+- Independent CR：**PASS WITH NOTES**；Owner Final Acceptance：**ACCEPTED**；CR-01：**ACCEPTED**（非阻擋 NOTE）；P0／P1：**PASS**；阻擋項：無。
+- Merge Commit：`92e71539a5deb22cb5ad0ef31e3c03dca8fe2291`（parents：`8d69dfa…`＋`8b0780a…`）。
+- master CI Run [`49494951032`](https://github.com/poyu88/python-engineering-template/actions/runs/49494951032) SUCCESS（`headSha`＝Merge）。
+- VP：既有 **VP-004＝PASS** 未覆寫；**VP-005＝PASS**（維持）；**VP-006＝PENDING**（Owner Archive：來源證據 Access Denied；Session 紀錄≠移交完成；未改 ACL）。
+- 部分封存／BACKUP_INDEX：Archive Session 已追加（≠完整永久封存）；Implementation 原始證據包／ICR 全文封存 **PENDING**；Restore **未**執行；Temp 清理 **未**執行（§7.3 未全滿）。
+- 正式 Tag／Release：仍為 **`v1.2.0`**（peeled `0d85473…`）；下游 Adoption／新 Tag：**未**執行。
 
 ### PR #16 — Post PR#15 工程整合（2026-12-14）
 

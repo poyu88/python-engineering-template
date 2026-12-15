@@ -56,3 +56,14 @@
 | Remote CI | **VP-005＝PASS**：PR #17 Run `49493502452` SUCCESS；`headSha`＝`84ef3ca…`＝Candidate／PR Head | — | — |
 | Independent CR | **未執行**（不得自稱為 ICR） | — | — |
 | Commit／PR | Candidate `84ef3ca…`；PR [#17](https://github.com/poyu88/python-engineering-template/pull/17) OPEN；**未** Merge | — | — |
+
+
+### 2026-12-15 — PR #17 Merge／Owner Archive Closeout（文件；追加）
+
+| 項目 | 內容 |
+|---|---|
+| 工程任務 | PR [#17](https://github.com/poyu88/python-engineering-template/pull/17) **MERGED**；Merge `92e7153…`；master CI `49494951032` SUCCESS |
+| Independent CR／Acceptance | PASS WITH NOTES／ACCEPTED（Owner 結案；原始報告封存 PENDING） |
+| 本輪文件同步 | README／CHANGELOG／STANDARDS_VERSION／VERIFICATION_PENDING／本檔追加；本 Commit 為文件同步（部分封存紀錄；≠ VP-006 PASS） |
+| VP-004／005／006 | PASS／PASS／**PENDING**（未覆寫歷史 VP-004） |
+| 範圍 | 不重開 P0／P1／ICR／Final Acceptance；不改業務程式／CI／Hooks／ACL |
