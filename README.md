@@ -365,8 +365,9 @@ doc：建立品質開發流程主文件
 - PR #7／#8 Closeout 文件追溯（PR #9）：已 **MERGED**（見 §11.4）。
 - CI Actions 完整 Commit SHA pin（PR #10）及 Closeout 追溯（PR #11）：已 **MERGED**；歷史 tip `2c21753…`／CI `49282126799` SUCCESS（見 §11.4）。
 - Temp 任務目錄／產物命名（PR #12）與帳號／憑證分工（PR #13）：已 **MERGED**（見 §11.4）。
-- Actions Runtime（PR #14）與 NOTE-ICR-02 文件同步（PR #15）：`actions/checkout` v5.1.0（Node.js 24）；NOTE-ICR-02 **CLOSED**；已驗收 master `85fcb9e…`；master CI `49327677813` SUCCESS（見 §11.4）。
-- Owner 本機永久封存／BACKUP_INDEX／抽樣復原／Temp 清理：依 Owner 最終驗收報告登錄（見 §11.4；**未**於本輪存取私人 Backup 或重跑驗收）。
+- Actions Runtime（PR #14）與 NOTE-ICR-02 文件同步（PR #15）：`actions/checkout` v5.1.0（Node.js 24）；NOTE-ICR-02 **CLOSED**（見 §11.4）。
+- Governance Refinement P0／P1（PR #17）：Independent CR **PASS WITH NOTES**；Owner Final Acceptance **ACCEPTED**；CR-01 **ACCEPTED**；已 **MERGED**；master tip `92e7153…`；master CI `49494951032` SUCCESS（見 §11.4）。
+- Owner 本機永久封存／BACKUP_INDEX：歷史批次見既有；PR #17 Archive Session 已追加，Implementation 原始證據封存 **PENDING**（來源 Access Denied；見 §11.4）。
 
 ### 11.2 仍待驗證／已知限制（摘要）
 
@@ -374,6 +375,7 @@ doc：建立品質開發流程主文件
 |---|---|---|
 | VP-002-D | `PENDING` | Evidence Manifest 外部消費者相容（不得以 A／B／C 或 CI 綠燈推論）；**暫停追加** |
 | VP-003 | `PENDING` | Runtime allow／deny 已有證據（prompt＋合成 beforeReadFile）；**Runtime fail-open 仍缺**（方案 C 另授或風險接受）；非正式 Independent CR |
+| VP-006 | `PENDING` | PR #17 工程證據移交／永久封存未完成（來源 Access Denied；Session≠PASS）；**≠**隔離驗收通過 |
 | ENG-001～004 等 | DEFERRED | 自訂 Quality Gate／聚合器等；不得擅自重啟 |
 | ENG-007／Hooks | EXPERIMENTAL／L3 | 非正式完整安全邊界 |
 | Python | 僅 3.11 | 未驗證其他版本 |
@@ -388,15 +390,17 @@ doc：建立品質開發流程主文件
 3. B12：待 Owner 另行授權（本輪不啟動）。
 4. NOTE-ICR-02／Node.js 20 deprecation：**CLOSED**（PR #14／#15；見 §11.4）；後續若 Actions Runtime 再變動另案處理。
 5. VP-003：Owner 裁決 Runtime fail-open（方案 C／風險接受）或 Independent CR；VP-002-D 維持 **PENDING**（暫停追加）；既有 Findings／DEFERRED 不啟動。
-6. 正式新版 Tag／Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。Release Readiness 見 Temp Consolidation 產物（非本檔權威）。
+6. VP-006：提供可讀之 PR #17 原始證據移交後完成封存／重評；Temp 清理僅在 §7.3 全滿時執行。
+7. 正式新版 Tag／Release／下游 Adoption 另授權；本母版 Agent 不逕改他庫。
 
 ### 11.4 Closeout 與工程進度（實際）
 
 | 項目 | 狀態 |
 |---|---|
 | 正式 Release Tag `v1.2.0`（peeled） | `0d854731875fd058874e884b0bc94b7561ef0fcb`（Tag Object `65439cee…`）— **發布基準**；≠ 後續 master tip |
-| 已驗收 master tip | `85fcb9e42f7d824a2639ab80bc99530dd7cf7dd1`（PR #15 Merge；含 #7～#15；**不是**新版 Tag／Release） |
-| master CI（已驗收 tip） | Run [`49327677813`](https://github.com/poyu88/python-engineering-template/actions/runs/49327677813) SUCCESS |
+| 已驗收 master tip | `92e71539a5deb22cb5ad0ef31e3c03dca8fe2291`（PR #17 Merge；含 #7～#17；**不是**新版 Tag／Release） |
+| master CI（已驗收 tip） | Run [`49494951032`](https://github.com/poyu88/python-engineering-template/actions/runs/49494951032) SUCCESS |
+| 歷史已驗收 tip（PR #15） | `85fcb9e42f7d824a2639ab80bc99530dd7cf7dd1`；master CI [`49327677813`](https://github.com/poyu88/python-engineering-template/actions/runs/49327677813) SUCCESS（追溯保留） |
 | 歷史已驗收 tip（PR #14） | `db314709588d72caaaba574d8d12f4c6ee6ca44e`；master CI [`49325439269`](https://github.com/poyu88/python-engineering-template/actions/runs/49325439269) SUCCESS（追溯保留） |
 | 歷史已驗收 tip（PR #11） | `2c2175396930ca07bf8a38fbd3da7a706fb64979`；當時 master CI [`49282126799`](https://github.com/poyu88/python-engineering-template/actions/runs/49282126799) SUCCESS（追溯保留） |
 | PR #6 文件變更 | 已合併於 master |
@@ -421,7 +425,7 @@ doc：建立品質開發流程主文件
 | 永久封存 | **338** 檔（225 新增、113 去重）；私人 `BACKUP_INDEX` **已更新**（Owner 本機；本輪未存取 Backup） |
 | 實際抽樣復原 | **13／13 PASS**（抽樣；**非**全量復原） |
 | Temp 清理 | 6／8 目錄完整清理；兩處 `.pytest_cache` **PENDING**；額外建立之 Owner 專用 venv **已移除** |
-| NOTE／Finding 維持 | NOTE-ICR-01 **ACCEPTED**；NOTE-ICR-02 **CLOSED**（PR #14／#15）；F-ICR-01～03 **ACCEPTED／OPEN**；F-ICR-RS-01 **CLOSED**；VP-001／004 **PASS**；VP-002-D **PENDING**；VP-003 **PENDING**（Runtime allow／deny 已補強；fail-open 仍缺）；既有 DEFERRED 不啟動 |
+| NOTE／Finding 維持 | NOTE-ICR-01 **ACCEPTED**；NOTE-ICR-02 **CLOSED**（PR #14／#15）；F-ICR-01～03 **ACCEPTED／OPEN**；F-ICR-RS-01 **CLOSED**；VP-001／004／005 **PASS**；VP-002-D／VP-003／VP-006 **PENDING**；既有 DEFERRED 不啟動 |
 | PR #12 Temp 命名 §3 | **MERGED**；Merge `0bb512b1199e77a114def5e9bd6b7f62406becc2`；master CI [`49302144408`](https://github.com/poyu88/python-engineering-template/actions/runs/49302144408) SUCCESS |
 | PR #13 帳號／憑證分工 | **MERGED**；Merge `8df9866db89a68da08b4077fe8102225d519d414`；master CI [`49314441736`](https://github.com/poyu88/python-engineering-template/actions/runs/49314441736) SUCCESS |
 | PR #14 Runtime（checkout v5.1.0） | **MERGED**；Accepted／Integration Head `e845085665769ae12445f8ae84bdb2d885a2a8b0`（原始 Candidate `ade139c…` 保留）；Independent CR **PASS WITH NOTES**；Owner Final Acceptance **APPROVED** |
@@ -429,6 +433,14 @@ doc：建立品質開發流程主文件
 | PR #14 master CI | Run [`49325439269`](https://github.com/poyu88/python-engineering-template/actions/runs/49325439269) SUCCESS（headSha＝Merge）；ruff／mypy／pytest 皆 SUCCESS；annotations 0；Node.js 20 deprecation **未再出現**；`actions/checkout@fbc6f399…`（v5.1.0／Node.js 24） |
 | PR #15 NOTE-ICR-02 文件 | **MERGED**；Candidate `00e881bedc8840948375eadde2c53cdbab3a843d`；Merge `85fcb9e42f7d824a2639ab80bc99530dd7cf7dd1`；master CI [`49327677813`](https://github.com/poyu88/python-engineering-template/actions/runs/49327677813) SUCCESS |
 | NOTE-ICR-02 | **CLOSED**（PR #14 Runtime＋PR #15 文件；見上列） |
+| PR #16 Post PR#15 整合 | **MERGED**；Merge `8d69dfaaa9cb22542f019293714e2997134ddea8`（PR #17 Base） |
+| PR #17 Governance Candidate | `84ef3ca2c41cc21c0da247ed544cc0c75502efb4`；Candidate CI [`49493502452`](https://github.com/poyu88/python-engineering-template/actions/runs/49493502452) SUCCESS |
+| PR #17 Reviewed Head | `8b0780a49ebcf087c08534dabd048a81d43cd83f`；Reviewed CI [`49493841695`](https://github.com/poyu88/python-engineering-template/actions/runs/49493841695) SUCCESS |
+| PR #17 Independent CR／Acceptance | **PASS WITH NOTES**／**ACCEPTED**；CR-01 **ACCEPTED**（非阻擋）；P0／P1 **PASS** |
+| PR #17 Merge | Merge Commit `92e71539a5deb22cb5ad0ef31e3c03dca8fe2291`（parents：`8d69dfa…`＋`8b0780a…`） |
+| PR #17 master CI | Run [`49494951032`](https://github.com/poyu88/python-engineering-template/actions/runs/49494951032) SUCCESS（headSha＝Merge） |
+| VP-005／VP-006 | VP-005 **PASS**；VP-006 **PENDING**（來源 Access Denied；Archive Session≠移交完成） |
+| PR #17 部分封存／清理 | INDEX Session 已追加（≠完整永久封存）；原始證據／ICR 全文 **PENDING**；Temp 清理 **未**執行；Restore **未**執行 |
 | 正式新版 Tag／Release／下游 Adoption | **尚未完成**（`v1.2.0` 仍為正式發布基準） |
 | Temp 命名規範（§3） | **自正式合併後生效**（適用合併後新增產物；歷史不強制遷移；本列不預填文件 Commit 自身 SHA） |
 
